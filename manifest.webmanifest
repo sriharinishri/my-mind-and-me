@@ -1,0 +1,13 @@
+{
+  "name": "My Mind & Me",
+  "short_name": "Mind & Me",
+  "description": "A private self-care diary: daily, monthly and yearly diary, to-do, cycle, events, vision board and money.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#bfe6f8",
+  "theme_color": "#83587F",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
