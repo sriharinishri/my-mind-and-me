@@ -1,0 +1,178 @@
+<div class="dgrid">
+
+  <!-- Challenge -->
+  <app-qcard pose="flag" title="Today's challenge" q="Do you want to take a challenge today?" class="c-chal">
+    <div class="seg yn" role="radiogroup" aria-label="Take a challenge?">
+      <button type="button" role="radio" [attr.aria-checked]="wantsChallenge() === 'yes'" [class.on]="wantsChallenge() === 'yes'" (click)="setChallenge('yes')">Yes, I'm in!</button>
+      <button type="button" role="radio" [attr.aria-checked]="wantsChallenge() === 'no'" [class.on]="wantsChallenge() === 'no'" (click)="setChallenge('no')">Not today</button>
+    </div>
+    @if (wantsChallenge() === 'yes') {
+      <label class="f" for="chal">My challenge</label>
+      <input id="chal" [appBind]="id()" path="challenge.t" placeholder="e.g. No sugar today">
+      @if (!o().challenge?.t) {
+        <div class="sugg">@for (c of challengeIdeas; track c) { <button type="button" class="chip-btn" (click)="pickChallenge(c)">{{ c }}</button> }</div>
+      }
+      <label class="check big"><input type="checkbox" [appBind]="id()" path="challenge.done"><span>I completed my challenge 🏆</span></label>
+    } @else if (wantsChallenge() === 'no') {
+      <p class="muted small">That's okay. Rest is part of growing.</p>
+    }
+  </app-qcard>
+
+  <!-- Manifest & affirmation -->
+  <app-qcard pose="star" title="Manifest" q="Enna manifest pandra?" class="c-man">
+    <textarea [appBind]="id()" path="manifest" rows="2" aria-label="What am I manifesting today?" placeholder="What I am calling into my life…"></textarea>
+    <div class="sub-q"><span class="q">Affirmation for today</span></div>
+    <textarea [appBind]="id()" path="affirm" rows="2" aria-label="Today's affirmation" placeholder="I am calm, confident and capable…"></textarea>
+    @if (s().affirm.length) {
+      <div class="sugg">@for (a of s().affirm.slice(0, 4); track a) { <button type="button" class="chip-btn" (click)="store.patch(id(), 'affirm', a)">{{ a }}</button> }</div>
+    }
+  </app-qcard>
+
+  <!-- To-do -->
+  <app-qcard pose="checklist" title="Today's to-do" q="Innaiku enna plan?" class="c-todo wide">
+    <a qc-action routerLink="/todo" class="link">To-do ›</a>
+    <app-task-add kind="daily" [date]="date()" />
+    <div class="tlist">
+      @for (t of dayTasks(); track t.id) { <app-task-row [task]="t" [day]="date()" (edit)="editing.set($event)" /> }
+      @empty { <p class="empty">No tasks for this day.</p> }
+    </div>
+    @if (moved().length) {
+      <p class="muted small">Moved to the next day: @for (t of moved(); track t.id) { <span class="chip mv">{{ t.t }}</span> }</p>
+    }
+  </app-qcard>
+
+  <!-- Mood -->
+  <app-qcard pose="heart" title="Mood & energy" q="Ippo mood epdi irukku?" class="c-mood wide">
+    <app-mood-picker [docId]="id()" />
+    <input [appBind]="id()" path="moodNote" placeholder="Why I feel this way" aria-label="Mood note" class="mt">
+    <div class="rates">
+      <app-rating [docId]="id()" path="energy" label="Energy" />
+      <app-rating [docId]="id()" path="stress" label="Stress" />
+      <app-rating [docId]="id()" path="confidence" label="Confidence" />
+    </div>
+  </app-qcard>
+
+  <!-- Health & movement, linked with Fitness -->
+  <app-qcard pose="dumbbell" title="Health & movement" q="Workout pannitiya?" class="c-fit">
+    <a qc-action routerLink="/fitness" class="link">Fitness ›</a>
+    <label class="check big"><input type="checkbox" [appBind]="id()" path="clean"><span>🥗 I ate clean today</span></label>
+    <label class="check big"><input type="checkbox" [appBind]="id()" path="gym"><span>💪 I moved my body today</span></label>
+    @if (workouts().length) {
+      <ul class="list">
+        @for (w of workouts(); track w.id) {
+          <li><span><b>{{ w.type }}</b>@if (w.min) { · {{ w.min }} min }@if (w.kcal) { · {{ w.kcal }} kcal }</span><button type="button" class="x" (click)="delWorkout(w.id)" [attr.aria-label]="'Delete ' + w.type">×</button></li>
+        }
+      </ul>
+    }
+    <div class="row add">
+      <select [value]="wType()" (change)="wType.set(val($event))" aria-label="Workout type">@for (t of wtypes; track t) { <option [selected]="t === wType()">{{ t }}</option> }</select>
+      <input type="number" min="0" inputmode="numeric" placeholder="Minutes" [value]="wMin()" (input)="wMin.set(val($event))" (keydown.enter)="addWorkout()" aria-label="Minutes" class="w6">
+      <button type="button" class="p" (click)="addWorkout()">Log workout</button>
+    </div>
+    @if (rules().length) {
+      <label class="f">My diet rules</label>
+      @for (r of rules(); track r.id) { <label class="check"><input type="checkbox" [appBind]="id()" [path]="'fit.rules.' + r.id"><span>{{ r.t }}</span></label> }
+    } @else {
+      <p class="muted small">Add diet rules in <a routerLink="/fitness" [queryParams]="{ tab: 'plan' }">Fitness › Plan</a> to tick them here.</p>
+    }
+    <div class="two mt">
+      <div><label class="f" for="steps">Steps</label><input id="steps" type="number" min="0" inputmode="numeric" [appBind]="id()" path="steps"></div>
+      <div><label class="f" for="wt">Weight (kg)</label><input id="wt" type="number" step="0.1" min="0" inputmode="decimal" [appBind]="id()" path="weight"></div>
+    </div>
+    <label class="f">Water</label>
+    <div class="water">
+      <button type="button" class="sm" (click)="water(-1)" aria-label="One glass less">−</button>
+      <span class="glasses" [attr.aria-label]="(+o().water || 0) + ' glasses'">@for (g of [1,2,3,4,5,6,7,8]; track g) { <i [class.on]="g <= (+o().water || 0)"></i> }</span>
+      <b>{{ +o().water || 0 }}</b>
+      <button type="button" class="sm" (click)="water(1)" aria-label="One glass more">+</button>
+    </div>
+  </app-qcard>
+
+  <!-- Sleep -->
+  <app-qcard pose="pillow" title="Sleep" q="Nalla thoonginiya?" class="c-sleep">
+    <div class="three">
+      <div><label class="f" for="bed">Bedtime</label><input id="bed" type="time" [appBind]="id()" path="bed"></div>
+      <div><label class="f" for="wake">Wake up</label><input id="wake" type="time" [appBind]="id()" path="wake"></div>
+      <div><label class="f" for="slp">Hours</label><input id="slp" type="number" step="0.5" min="0" max="24" inputmode="decimal" [appBind]="id()" path="sleep"></div>
+    </div>
+    @if (sleepCalc() && sleepCalc() !== +o().sleep) {
+      <button type="button" class="sm mt" (click)="useSleep()">Use {{ sleepCalc() }} hours from bedtime and wake time</button>
+    }
+  </app-qcard>
+
+  <!-- Habits -->
+  <app-qcard pose="flower" title="Habits & extra activities" [q]="s().routine.length ? habitsDone() + ' of ' + s().routine.length + ' done. Keep going!' : 'Enna habit build pannanum?'" class="c-hab">
+    @for (r of s().routine; track r.id) {
+      <div class="row hrow" [class.done]="o().routine?.[r.id]">
+        <label class="check"><input type="checkbox" [appBind]="id()" [path]="'routine.' + r.id"><span>{{ r.t }}</span></label>
+        <button type="button" class="x" (click)="delHabit(r.id)" [attr.aria-label]="'Remove habit ' + r.t">×</button>
+      </div>
+    } @empty {
+      <p class="empty">No habits yet.</p>
+      <button type="button" class="sm" (click)="addUsualHabits()">Add the usual habits</button>
+    }
+    <div class="row add">
+      <input [value]="habit()" (input)="habit.set(val($event))" (keydown.enter)="addHabit()" placeholder="Add a habit, e.g. 10 min stretching" aria-label="New habit" maxlength="60">
+      <button type="button" class="p" (click)="addHabit()">Add</button>
+    </div>
+    <label class="f" for="extra">Extra activities today</label>
+    <textarea id="extra" rows="2" [appBind]="id()" path="extra" placeholder="Dance class, painting…"></textarea>
+  </app-qcard>
+
+  <!-- Money -->
+  <app-qcard pose="purse" title="Money today" q="Need-a, want-a?" class="c-money">
+    <a qc-action routerLink="/money" class="link">Money ›</a>
+    <div class="mini-stats">
+      @for (k of kinds; track k.key) { <div [style.--k]="k.color"><span>{{ k.label }}</span><b>{{ rs(dayTotals()[k.key]) }}</b></div> }
+    </div>
+    @if (dayMoney().length) {
+      <ul class="list">
+        @for (x of dayMoney(); track x.id) {
+          <li><span><i class="dot" [style.background]="kindLabel(x).color"></i>{{ x.label }} <small class="muted">{{ x.cat }}@if (x.need) { · {{ x.need }} }</small></span>
+            <span><b>{{ rs(x.amt) }}</b><button type="button" class="x" (click)="store.del(x.id)" [attr.aria-label]="'Delete ' + x.label">×</button></span></li>
+        }
+      </ul>
+    }
+    <app-money-add [date]="date()" />
+  </app-qcard>
+
+  <!-- Reflection -->
+  <app-qcard pose="moon" title="End-of-day reflection" q="Lesson enna?" class="c-refl wide">
+    <div class="two">
+      <div><label class="f" for="r1">Today's mistake (without judging myself)</label><textarea id="r1" rows="2" [appBind]="id()" path="mistake"></textarea></div>
+      <div><label class="f" for="r2">Lesson I learned</label><textarea id="r2" rows="2" [appBind]="id()" path="lesson"></textarea></div>
+      <div><label class="f" for="r3">What made me happy or proud?</label><textarea id="r3" rows="2" [appBind]="id()" path="happy"></textarea></div>
+      <div><label class="f" for="r4">What would I change tomorrow?</label><textarea id="r4" rows="2" [appBind]="id()" path="change"></textarea></div>
+      <div><label class="f" for="r5">One thing I did well today</label><textarea id="r5" rows="2" [appBind]="id()" path="didWell"></textarea></div>
+      <div><label class="f" for="r6">Feelings I want to let out</label><textarea id="r6" rows="2" [appBind]="id()" path="feelings"></textarea></div>
+    </div>
+  </app-qcard>
+
+  <!-- Quote & own boxes -->
+  <app-qcard pose="quote" title="Quote & my own boxes" q="Indha naal oru vaarthai?" class="c-quote wide">
+    <textarea rows="2" [appBind]="id()" path="quote" aria-label="Quote or word to carry forward" placeholder="A quote or word to carry forward"></textarea>
+    @for (c of s().custom; track c.id) {
+      <div class="row box">
+        <div class="grow">
+          @if (c.type === 'check') {
+            <label class="check"><input type="checkbox" [appBind]="id()" [path]="'custom.' + c.id"><span>{{ c.label }}</span></label>
+          } @else {
+            <label class="f" [for]="'cb' + c.id">{{ c.label }}</label>
+            @if (c.type === 'long') { <textarea [id]="'cb' + c.id" rows="3" [appBind]="id()" [path]="'custom.' + c.id"></textarea> }
+            @else { <input [id]="'cb' + c.id" [type]="c.type === 'number' ? 'number' : 'text'" [appBind]="id()" [path]="'custom.' + c.id"> }
+          }
+        </div>
+        <button type="button" class="x" (click)="delBox(c.id)" [attr.aria-label]="'Remove box ' + c.label">×</button>
+      </div>
+    }
+    <div class="row add mt">
+      <input [value]="boxLabel()" (input)="boxLabel.set(val($event))" (keydown.enter)="addBox()" placeholder="New box, e.g. Skin today" aria-label="New box name" maxlength="40">
+      <select [value]="boxType()" (change)="boxType.set(val($event))" aria-label="Box type">
+        <option value="text">Short text</option><option value="long">Long text</option><option value="number">Number</option><option value="check">Tick box</option>
+      </select>
+      <button type="button" class="p" (click)="addBox()">Add box</button>
+    </div>
+  </app-qcard>
+</div>
+
+@if (editing(); as t) { <app-task-edit [task]="t" (closed)="editing.set(null)" /> }

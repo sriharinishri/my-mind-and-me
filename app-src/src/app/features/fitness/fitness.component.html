@@ -1,0 +1,122 @@
+<app-hero title="Fitness & health" sub="Move a little, eat with care, and watch the small wins add up." [pose]="sp[0]" [say]="sp[1]" />
+
+<div class="seg tabs" role="tablist" aria-label="Fitness sections">
+  @for (t of tabs; track t[0]) { <button type="button" role="tab" [attr.aria-selected]="tab() === t[0]" [class.on]="tab() === t[0]" (click)="setTab(t[0])">{{ t[1] }}</button> }
+</div>
+
+@switch (tab()) {
+  @case ('today') {
+    <div class="tiles">
+      <div class="tile" style="--k:#14a38b"><span>Movement streak</span><b>{{ fit.stats().streak }} d</b></div>
+      <div class="tile" style="--k:#14a38b"><span>This week</span><b>{{ fit.stats().wkDays }} days</b><small>{{ fit.stats().wkMin }} min</small></div>
+      <div class="tile" style="--k:#5fae3f"><span>Diet days this month</span><b>{{ f().rules.length ? fit.stats().dietDays : '–' }}</b></div>
+      <div class="tile" style="--k:#5b6475"><span>Weight</span><b>{{ last() ? last()!.kg + ' kg' : '–' }}</b></div>
+    </div>
+    <app-date-nav [date]="date()" (changed)="date.set($event)" />
+    <div class="dgrid">
+      <app-qcard pose="dumbbell" title="Workout" [q]="plan().w ? dayKey()[1] + ' plan: ' + plan().w : 'Workout pannitiya?'">
+        @if (workouts().length) {
+          <ul class="list">
+            @for (x of workouts(); track x.id) {
+              <li><span><b>{{ x.type }}</b>@if (x.min) { · {{ x.min }} min }@if (x.kcal) { · {{ x.kcal }} kcal }@if (x.notes) { <small class="muted"> · {{ x.notes }}</small> }</span>
+                <button type="button" class="x" (click)="store.del(x.id)" aria-label="Delete workout">×</button></li>
+            }
+          </ul>
+        } @else { <p class="empty">No workout logged for this day.</p> }
+        <div class="two">
+          <div><label class="f" for="fw-t">Type</label><select id="fw-t" (change)="setW('type', $event)">@for (t of wtypes; track t) { <option [selected]="t === w().type">{{ t }}</option> }</select></div>
+          <div><label class="f" for="fw-m">Minutes</label><input id="fw-m" type="number" min="0" inputmode="numeric" [value]="w().min" (input)="setW('min', $event)"></div>
+        </div>
+        <label class="f" for="fw-n">Exercises / details</label>
+        <input id="fw-n" [value]="w().notes" (input)="setW('notes', $event)" placeholder="Squats 3×12 at 20 kg, treadmill 2 km">
+        <label class="f" for="fw-k">Calories burnt (optional)</label>
+        <input id="fw-k" type="number" min="0" inputmode="numeric" [value]="w().kcal" (input)="setW('kcal', $event)">
+        <button type="button" class="p full mt" (click)="logWorkout()">Log workout</button>
+        <label class="f" for="fw-s">Steps</label>
+        <input id="fw-s" type="number" min="0" inputmode="numeric" [appBind]="id()" path="steps" [placeholder]="f().steps ? 'Goal ' + f().steps : 'e.g. 8000'">
+        @if (f().steps) { <div class="gbar"><i [style.width.%]="Math.min(100, (+o().steps || 0) / f().steps! * 100)"></i></div> }
+      </app-qcard>
+
+      <app-qcard pose="plate" title="Diet today" [q]="f().rules.length ? rulesOk() + ' of ' + f().rules.length + ' rules followed' : 'Clean plate saaptiya?'">
+        @for (r of f().rules; track r.id) {
+          <label class="check"><input type="checkbox" [appBind]="id()" [path]="'fit.rules.' + r.id"><span>{{ r.t }}</span></label>
+        } @empty {
+          <p class="empty">No diet rules yet.</p><button type="button" class="sm" (click)="addUsualRules()">Add common diet rules</button>
+        }
+        <label class="check big"><input type="checkbox" [appBind]="id()" path="clean"><span>🥗 I ate clean today</span></label>
+        <label class="check"><input type="checkbox" [appBind]="id()" path="cheat"><span>Cheat meal today</span></label>
+        @if (plan().b || plan().l || plan().d) { <p class="muted small">Plan: @if (plan().b) { Breakfast {{ plan().b }} · }@if (plan().l) { Lunch {{ plan().l }} · }@if (plan().d) { Dinner {{ plan().d }} }</p> }
+        <div class="two">
+          <div><label class="f" for="fd-p">Protein (g)</label><input id="fd-p" type="number" min="0" inputmode="numeric" [appBind]="id()" path="protein"></div>
+          <div><label class="f">Water</label>
+            <div class="water"><button type="button" class="sm" (click)="water(-1)" aria-label="One glass less">−</button><b>{{ +o().water || 0 }}</b><button type="button" class="sm" (click)="water(1)" aria-label="One glass more">+</button></div></div>
+        </div>
+      </app-qcard>
+
+      <app-qcard pose="heart" title="Body today" q="Body epdi feel aagudhu?">
+        <div class="two">
+          <div><label class="f" for="fb-w">Weight (kg)</label><input id="fb-w" type="number" step="0.1" min="0" inputmode="decimal" [appBind]="id()" path="weight"></div>
+          <div><label class="f" for="fb-ws">Waist (cm)</label><input id="fb-ws" type="number" step="0.5" min="0" inputmode="decimal" [appBind]="id()" path="waist"></div>
+        </div>
+        <label class="f" for="fb-s">Sleep (hours)</label><input id="fb-s" type="number" step="0.5" min="0" max="24" inputmode="decimal" [appBind]="id()" path="sleep">
+        <label class="f" for="fb-n">How did my body feel?</label><input id="fb-n" [appBind]="id()" path="bodyNote" placeholder="Sore legs, lots of energy…">
+        <label class="check big"><input type="checkbox" [appBind]="id()" path="gym"><span>💪 I moved my body today</span></label>
+        <p class="muted small">These are the same ticks as your Diary page.</p>
+      </app-qcard>
+    </div>
+  }
+  @case ('sizes') { <app-sizes-panel /> }
+  @case ('weight') { <app-weight-panel /> }
+  @case ('plan') {
+    <div class="grid c2">
+      <section class="card">
+        <h3>My diet rules</h3>
+        <p class="muted small">Tick these each day. A day counts as followed when every rule is ticked.</p>
+        <ul class="list">@for (r of f().rules; track r.id) { <li><span>{{ r.t }}</span><button type="button" class="x" (click)="delRule(r.id)" [attr.aria-label]="'Remove ' + r.t">×</button></li> }</ul>
+        @if (!f().rules.length) { <button type="button" class="sm" (click)="addUsualRules()">Add common diet rules</button> }
+        <div class="row add"><input [value]="rule()" (input)="rule.set(val($event))" (keydown.enter)="addRule()" placeholder="e.g. No sugar after 6 pm" aria-label="New diet rule"><button type="button" class="p" (click)="addRule()">Add</button></div>
+        <div class="two mt">
+          <div><label class="f" for="fp-k">Daily calories target</label><input id="fp-k" type="number" min="0" inputmode="numeric" appBind="fit" path="kcal"></div>
+          <div><label class="f" for="fp-s">Daily steps goal</label><input id="fp-s" type="number" min="0" inputmode="numeric" appBind="fit" path="steps"></div>
+        </div>
+      </section>
+      <section class="card"><h3>Notes from my dietitian or trainer</h3><textarea rows="7" appBind="fit" path="advice" placeholder="Foods to avoid, supplements, portion sizes…" aria-label="Diet and training notes"></textarea></section>
+      <section class="card full">
+        <h3>Weekly plan</h3>
+        <div class="scroll">
+          <table class="stack">
+            <thead><tr><th>Day</th>@for (c of planCols; track c[0]) { <th>{{ c[1] }}</th> }</tr></thead>
+            <tbody>
+              @for (d of wdays; track d[0]) {
+                <tr [class.tdy]="d[0] === todayKey"><td data-l="Day"><b>{{ d[1] }}</b></td>
+                  @for (c of planCols; track c[0]) { <td [attr.data-l]="c[1]"><input appBind="fit" [path]="'plan.' + d[0] + '.' + c[0]" [attr.aria-label]="d[1] + ' ' + c[1]"></td> }</tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  }
+  @case ('log') {
+    <section class="card"><app-bar-chart [data]="minuteBars()" title="Workout minutes, last 14 days" color="#14a38b" [height]="170" /></section>
+    <div class="grid c2">
+      <section class="card">
+        <h3>All workouts</h3>
+        <ul class="list">
+          @for (x of all().slice(0, 80); track x.id) {
+            <li><span><b>{{ x.type }}</b>@if (x.min) { · {{ x.min }} min }<small class="muted"> · {{ fShort(x.date) }}@if (x.notes) { · {{ x.notes }} }</small></span>
+              <button type="button" class="x" (click)="store.del(x.id)" aria-label="Delete workout">×</button></li>
+          } @empty { <li class="empty">Workouts you log will show here.</li> }
+        </ul>
+      </section>
+      <section class="card">
+        <h3>Totals</h3>
+        <div class="mini-stats"><div style="--k:#14a38b"><span>Workouts</span><b>{{ all().length }}</b></div><div style="--k:#14a38b"><span>Minutes</span><b>{{ totalMin() }}</b></div></div>
+        <ul class="list mt">@for (b of byType(); track b[0]) { <li><span>{{ b[0] }}</span><b>{{ b[1] }}</b></li> }</ul>
+      </section>
+    </div>
+  }
+  @case ('health') {
+    <section class="card"><h3>Health records</h3><p class="muted small">Doctor visits, medicines and tests. Add the next due date to see when it is due.</p><app-data-table table="health" /></section>
+  }
+}

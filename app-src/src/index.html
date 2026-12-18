@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My Mind &amp; Me</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A private self-care diary: daily diary, to-do, cycle, events, vision board, fitness and money.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#7c5cd6">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+  <app-root></app-root>
+  <script>
+    // Offline support and "Install app".
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__pwaPrompt = e; });
+  </script>
+</body>
+</html>

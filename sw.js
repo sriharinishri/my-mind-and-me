@@ -1,5 +1,5 @@
 // Keeps the app opening offline: serve from the network when possible, else from the cache.
-const CACHE = 'mind-and-me-v1';
+const CACHE = 'mind-and-me-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {

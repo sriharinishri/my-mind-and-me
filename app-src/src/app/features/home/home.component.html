@@ -1,0 +1,132 @@
+<app-hero [back]="false" [eyebrow]="dateLong" [title]="greeting + (name() ? ', ' + name() : '')" sub="Your day at a glance." [pose]="pose[0]" [say]="pose[1]" />
+
+<!-- Today in numbers -->
+<div class="tiles">
+  <a routerLink="/todo" class="tile" style="--k:#2a9b62"><span>Tasks today</span><b>{{ doneCount() }}/{{ todayTasks().length }}</b></a>
+  <div class="tile" style="--k:#5b6bd6"><span>Sleep</span><b>{{ o().sleep ? o().sleep + ' h' : '–' }}</b></div>
+  <div class="tile" style="--k:#3ea8de"><span>Water</span><b>{{ +o().water || 0 }} 🥛</b></div>
+  <div class="tile" style="--k:#7c5cd6"><span>Mood</span><b>{{ mood()?.label || '–' }}</b></div>
+  <a routerLink="/money" class="tile" style="--k:#ef7f6b"><span>Spent today</span><b>{{ rs(todayTotals().spend) }}</b></a>
+</div>
+
+<div class="dash">
+  <!-- Quick to-do: saves into the To-do menu -->
+  <app-qcard pose="checklist" title="Quick to-do" [q]="openTasks().length ? openTasks().length + ' left for today' : 'Innaiku enna plan?'" class="wide">
+    <a qc-action routerLink="/todo" class="link">All tasks ›</a>
+    <app-task-add kind="daily" />
+    <div class="tlist">
+      @for (x of todayTasks().slice(0, 6); track x.id) { <app-task-row [task]="x" (edit)="editing.set($event)" /> }
+      @empty { <p class="empty">Nothing planned yet. Add your first task above.</p> }
+    </div>
+    @if (todayTasks().length > 6) { <a routerLink="/todo" class="link">+ {{ todayTasks().length - 6 }} more in To-do</a> }
+  </app-qcard>
+
+  <!-- Mood -->
+  <app-qcard pose="heart" title="How are you feeling?" q="Ippo mood epdi?">
+    <app-mood-picker [docId]="id" />
+  </app-qcard>
+
+  <!-- Sleep -->
+  <app-qcard pose="pillow" title="Sleep" [q]="sleepAvg() ? 'Average ' + sleepAvg() + ' h this week' : 'Nalla thoonginiya?'">
+    <div class="row add">
+      <label class="f" for="h-sleep" style="margin:0">Last night</label>
+      <input id="h-sleep" type="number" step="0.5" min="0" max="24" inputmode="decimal" [appBind]="id" path="sleep" placeholder="Hours" class="w6">
+      <span class="muted small">hours</span>
+    </div>
+    <app-bar-chart [data]="sleepBars()" color="#5b6bd6" fmt="h" [height]="140" emptyText="Log your sleep to see the week." />
+  </app-qcard>
+
+  <!-- Weight goal -->
+  <app-qcard pose="scale" title="Weight goal" [q]="goal().target ? (goal().toGo > 0 ? goal().toGo + ' kg to go. Neeyum mudiyum!' : 'Goal reached! 🎉') : 'Enna weight aim pandra?'">
+    <a qc-action routerLink="/fitness" [queryParams]="{ tab: 'weight' }" class="link">Weight ›</a>
+    <div class="wgoal">
+      <div><span>Start</span><b>{{ goal().start || '–' }}</b></div>
+      <div class="now"><span>Now</span><b>{{ goal().now || '–' }}</b></div>
+      <div><span>Goal</span><b>{{ goal().target || '–' }}</b></div>
+    </div>
+    @if (goal().target && goal().start) {
+      <div class="gbar" role="progressbar" [attr.aria-valuenow]="goal().pct" aria-valuemin="0" aria-valuemax="100" aria-label="Weight goal progress"><i [style.width.%]="goal().pct"></i></div>
+      <p class="muted small">{{ goal().pct }}% of the way · {{ goal().lost > 0 ? goal().lost + ' kg lost so far' : 'Every step counts' }}</p>
+    }
+    <div class="two">
+      <div><label class="f" for="g-goal">Goal weight (kg)</label><input id="g-goal" type="number" step="0.1" min="0" inputmode="decimal" appBind="fit" path="goal"></div>
+      <div><label class="f" for="g-start">Start weight (kg)</label><input id="g-start" type="number" step="0.1" min="0" inputmode="decimal" appBind="fit" path="start"></div>
+    </div>
+    <div class="row add">
+      <input type="number" step="0.1" min="0" inputmode="decimal" [value]="kg()" (input)="kg.set(val($event))" (keydown.enter)="weighIn()" placeholder="Today's weight, kg" aria-label="Today's weight in kg">
+      <button type="button" class="p" (click)="weighIn()">Weigh in</button>
+    </div>
+    @if (weightBars().length > 1) { <app-bar-chart [data]="weightBars()" color="#5b6475" [height]="130" title="Recent weigh-ins" /> }
+  </app-qcard>
+
+  <!-- Body & food -->
+  <app-qcard pose="bottle" title="Body & food" q="Water kudichiya?">
+    <label class="check big"><input type="checkbox" [appBind]="id" path="clean"><span>🥗 Ate clean today</span></label>
+    <label class="check big"><input type="checkbox" [appBind]="id" path="gym"><span>💪 Moved my body</span></label>
+    <div class="water">
+      <button type="button" class="sm" (click)="water(-1)" aria-label="One glass less">−</button>
+      <span class="glasses">@for (g of [1,2,3,4,5,6,7,8]; track g) { <i [class.on]="g <= (+o().water || 0)"></i> }</span>
+      <b>{{ +o().water || 0 }}</b>
+      <button type="button" class="sm" (click)="water(1)" aria-label="One glass more">+</button>
+    </div>
+    @if (fit.stats().streak) { <p class="ok small">🔥 {{ fit.stats().streak }}-day movement streak</p> }
+  </app-qcard>
+
+  <!-- Money -->
+  <app-qcard pose="purse" title="Money this month" q="Need-a, want-a?">
+    <a qc-action routerLink="/money" class="link">Money ›</a>
+    <div class="mini-stats">
+      <div style="--k:#3fae7a"><span>Income</span><b>{{ rs(monthTotals().income) }}</b></div>
+      <div style="--k:#ef7f6b"><span>Spent</span><b>{{ rs(monthTotals().spend) }}</b></div>
+      <div style="--k:#9b7fd6"><span>Saved</span><b>{{ rs(monthTotals().save) }}</b></div>
+    </div>
+    <details class="mt"><summary>+ Add spent / income / saved</summary><app-money-add /></details>
+  </app-qcard>
+
+  <!-- Cycle -->
+  <app-qcard pose="heart" title="Cycle" [q]="cyc().day ? 'Cycle day ' + cyc().day : 'Body epdi feel aagudhu?'">
+    <a qc-action routerLink="/cycle" class="link">Cycle ›</a>
+    @if (cyc().has) {
+      <p>Next period around <b>{{ fDM(cyc().next!) }}</b>
+        @if (cyc().inDays !== null) { <span class="chip pink">{{ cyc().inDays! > 0 ? 'in ' + cyc().inDays + ' days' : cyc().inDays === 0 ? 'today' : -cyc().inDays! + ' days late' }}</span> }</p>
+      <p class="muted small">An estimate from your history, not medical advice.</p>
+    } @else { <p class="empty">Log your period in Cycle to see estimates.</p> }
+  </app-qcard>
+
+  <!-- Coming up -->
+  <app-qcard pose="bell" title="Coming up" q="Enna special varudhu?">
+    <a qc-action routerLink="/events" class="link">Events ›</a>
+    @for (r of events.due(); track r.key) {
+      <div class="remind inline"><b>🔔 {{ r.e.title }}</b> · {{ events.label(r) }}<button type="button" class="x" (click)="events.dismiss(r.key)" aria-label="Dismiss reminder">×</button></div>
+    }
+    <ul class="list">
+      @for (e of upcoming(); track e.id) {
+        <li><span><i class="dot" [style.background]="e.color"></i>{{ e.title }} <small class="muted">{{ e.cat }}</small></span><span class="chip">{{ e.days === 0 ? 'Today' : e.days === 1 ? 'Tomorrow' : fDM(e.n) }}</span></li>
+      } @empty { <li class="empty">No events coming up.</li> }
+    </ul>
+  </app-qcard>
+
+  <!-- Habits -->
+  <app-qcard pose="flower" title="Habits today" q="Small steps count!">
+    @for (r of routine(); track r.id) {
+      <label class="check"><input type="checkbox" [appBind]="id" [path]="'routine.' + r.id"><span>{{ r.t }}</span></label>
+    } @empty { <p class="empty">Add habits from the Diary page.</p> }
+    <a routerLink="/diary" class="btn p mt">Open today's diary</a>
+  </app-qcard>
+
+  <!-- This week in charts -->
+  <section class="card wide">
+    <div class="ch"><h3>Your last 7 days</h3><a routerLink="/analytics" class="link">More insights ›</a></div>
+    <div class="charts">
+      @for (c of charts(); track c.key) {
+        <app-bar-chart [data]="bars(c.key)" [title]="c.title" [note]="c.note" [color]="c.color" [fmt]="c.fmt" [max]="c.max ?? null" [height]="150" />
+      }
+    </div>
+  </section>
+
+  <section class="card wide quote">
+    <p>“{{ quote[0] }}”</p><small>— {{ quote[1] }}</small>
+  </section>
+</div>
+
+@if (editing(); as t) { <app-task-edit [task]="t" (closed)="editing.set(null)" /> }

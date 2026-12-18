@@ -1,0 +1,67 @@
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { Store } from '../../core/services/store.service';
+import { EventsService } from '../../core/services/events.service';
+import { today } from '../../core/util/dates';
+import { BindDirective } from '../../shared/bind.directive';
+import { HeroComponent } from '../../shared/ui.components';
+import { SPROUT_FOR } from '../../shared/sprout/sprout-art';
+
+/** Name, backup / restore, install and notifications. */
+@Component({
+  selector: 'app-settings',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [BindDirective, HeroComponent],
+  template: `
+    <app-hero title="Settings" sub="Make it yours." [pose]="sp[0]" [say]="sp[1]" />
+    <div class="grid c2">
+      <section class="card">
+        <h3>Personalise</h3>
+        <label class="f" for="st-n">Your name</label>
+        <input id="st-n" appBind="settings" path="name" placeholder="What should I call you?">
+        <label class="f">Saving</label>
+        <p>{{ store.status() }}</p>
+        @if (canInstall()) { <button type="button" class="p" (click)="install()">Install as an app</button> }
+        <label class="f">Event notifications</label>
+        @switch (events.notifyState()) {
+          @case ('granted') { <p class="ok small">On. They show when the app is open on a reminder day.</p> }
+          @case ('denied') { <p class="muted small">Blocked in this browser's site settings.</p> }
+          @case ('unsupported') { <p class="muted small">This browser can't show notifications. Reminders still show at the top of the app.</p> }
+          @default { <button type="button" (click)="events.askNotifications()">Turn on notifications</button> }
+        }
+      </section>
+      <section class="card">
+        <h3>Backup</h3>
+        <p class="muted small">Your entries are saved in this browser on this device only. Download a backup now and then, and restore it on a new phone or computer.</p>
+        <div class="row">
+          <button type="button" class="p" (click)="backup()">Download backup</button>
+          <label class="btn" for="restore">Restore from backup</label>
+          <input id="restore" type="file" accept="application/json,.json" class="vh" (change)="restore($event)">
+        </div>
+        @if (msg()) { <p class="small" role="status">{{ msg() }}</p> }
+      </section>
+    </div>
+  `,
+})
+export class SettingsComponent {
+  store = inject(Store);
+  events = inject(EventsService);
+  sp = SPROUT_FOR['settings'];
+  msg = signal('');
+  private prompt: any = (window as any).__pwaPrompt;
+  canInstall = signal(!!this.prompt);
+
+  backup() {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(this.store.backupBlob());
+    a.download = `my-mind-and-me-backup-${today()}.json`;
+    document.body.append(a); a.click(); a.remove();
+    this.msg.set('Backup downloaded.');
+  }
+  async restore(e: Event) {
+    const f = (e.target as HTMLInputElement).files?.[0];
+    if (!f) return;
+    try { await this.store.restore(f); this.msg.set('Restored. Your entries are back.'); }
+    catch { this.msg.set('That file is not a My Mind & Me backup.'); }
+  }
+  async install() { await this.prompt?.prompt(); this.canInstall.set(false); }
+}
