@@ -1,5 +1,6 @@
-<div class="dgrid">
-
+<!-- two columns, then the end-of-day reflection across the page -->
+<div class="dcols">
+<div class="dcol">
   <!-- Challenge -->
   <app-qcard pose="flag" title="Today's challenge" q="Do you want to take a challenge today?" class="c-chal">
     <div class="seg yn" role="radiogroup" aria-label="Take a challenge?">
@@ -18,31 +19,8 @@
     }
   </app-qcard>
 
-  <!-- Manifest & affirmation -->
-  <app-qcard pose="star" title="Manifest" q="What are you manifesting?" class="c-man">
-    <textarea [appBind]="id()" path="manifest" rows="2" aria-label="What am I manifesting today?" placeholder="What I am calling into my life…"></textarea>
-    <div class="sub-q"><span class="q">Affirmation for today</span></div>
-    <textarea [appBind]="id()" path="affirm" rows="2" aria-label="Today's affirmation" placeholder="I am calm, confident and capable…"></textarea>
-    @if (s().affirm.length) {
-      <div class="sugg">@for (a of s().affirm.slice(0, 4); track a) { <button type="button" class="chip-btn" (click)="store.patch(id(), 'affirm', a)">{{ a }}</button> }</div>
-    }
-  </app-qcard>
-
-  <!-- To-do -->
-  <app-qcard pose="checklist" title="Today's to-do" q="What is the plan today?" class="c-todo wide">
-    <a qc-action routerLink="/todo" class="link">To-do ›</a>
-    <app-task-add kind="daily" [date]="date()" />
-    <div class="tlist">
-      @for (t of dayTasks(); track t.id) { <app-task-row [task]="t" [day]="date()" (edit)="editing.set($event)" /> }
-      @empty { <p class="empty">No tasks for this day.</p> }
-    </div>
-    @if (moved().length) {
-      <p class="muted small">Moved to the next day: @for (t of moved(); track t.id) { <span class="chip mv">{{ t.t }}</span> }</p>
-    }
-  </app-qcard>
-
   <!-- Mood -->
-  <app-qcard pose="heart" title="Mood & energy" q="How is your mood right now?" class="c-mood wide">
+  <app-qcard pose="heart" title="Mood & energy" q="How is your mood right now?" class="c-mood">
     <app-mood-picker [docId]="id()" />
     <input [appBind]="id()" path="moodNote" placeholder="Why I feel this way" aria-label="Mood note" class="mt">
     <div class="rates">
@@ -52,8 +30,8 @@
     </div>
   </app-qcard>
 
-  <!-- Health & movement, linked with Fitness -->
-  <app-qcard pose="dumbbell" title="Health & movement" q="Did you work out today?" class="c-fit">
+  <!-- Health, movement, sleep and water (linked with Fitness) -->
+  <app-qcard pose="dumbbell" title="Health, movement & sleep" q="Did you move, rest and drink enough?" class="c-fit">
     <a qc-action routerLink="/fitness" class="link">Fitness ›</a>
     <label class="check big"><input type="checkbox" [appBind]="id()" path="clean"><span>🥗 I ate clean today</span></label>
     <label class="check big"><input type="checkbox" [appBind]="id()" path="gym"><span>💪 I moved my body today</span></label>
@@ -79,6 +57,15 @@
       <div><label class="f" for="steps">Steps</label><input id="steps" type="number" min="0" inputmode="numeric" [appBind]="id()" path="steps"></div>
       <div><label class="f" for="wt">Weight (kg)</label><input id="wt" type="number" step="0.1" min="0" inputmode="decimal" [appBind]="id()" path="weight"></div>
     </div>
+    <label class="f">Sleep</label>
+    <div class="three">
+      <div><label class="f" for="bed">Bedtime</label><input id="bed" type="time" [appBind]="id()" path="bed"></div>
+      <div><label class="f" for="wake">Wake up</label><input id="wake" type="time" [appBind]="id()" path="wake"></div>
+      <div><label class="f" for="slp">Hours</label><input id="slp" type="number" step="0.5" min="0" max="24" inputmode="decimal" [appBind]="id()" path="sleep"></div>
+    </div>
+    @if (sleepCalc() && sleepCalc() !== +o().sleep) {
+      <button type="button" class="sm mt" (click)="useSleep()">Use {{ sleepCalc() }} hours from bedtime and wake time</button>
+    }
     <label class="f">Water</label>
     <div class="water">
       <button type="button" class="sm" (click)="water(-1)" aria-label="One glass less">−</button>
@@ -88,15 +75,48 @@
     </div>
   </app-qcard>
 
-  <!-- Sleep -->
-  <app-qcard pose="pillow" title="Sleep" q="Did you sleep well?" class="c-sleep">
-    <div class="three">
-      <div><label class="f" for="bed">Bedtime</label><input id="bed" type="time" [appBind]="id()" path="bed"></div>
-      <div><label class="f" for="wake">Wake up</label><input id="wake" type="time" [appBind]="id()" path="wake"></div>
-      <div><label class="f" for="slp">Hours</label><input id="slp" type="number" step="0.5" min="0" max="24" inputmode="decimal" [appBind]="id()" path="sleep"></div>
+  <!-- Money -->
+  <app-qcard pose="purse" title="Money today" q="Need it or want it?" class="c-money">
+    <a qc-action routerLink="/money" class="link">Money ›</a>
+    <div class="mini-stats">
+      @for (k of kinds; track k.key) { <div [style.--k]="k.color"><span>{{ k.label }}</span><b>{{ rs(dayTotals()[k.key]) }}</b></div> }
     </div>
-    @if (sleepCalc() && sleepCalc() !== +o().sleep) {
-      <button type="button" class="sm mt" (click)="useSleep()">Use {{ sleepCalc() }} hours from bedtime and wake time</button>
+    @if (dayMoney().length) {
+      <ul class="list">
+        @for (x of dayMoney(); track x.id) {
+          <li><span><i class="dot" [style.background]="kindLabel(x).color"></i>{{ x.label }} <small class="muted">{{ x.cat }}@if (x.need) { · {{ x.need }} }</small></span>
+            <span><b>{{ rs(x.amt) }}</b><button type="button" class="x" (click)="store.del(x.id)" [attr.aria-label]="'Delete ' + x.label">×</button></span></li>
+        }
+      </ul>
+    }
+    <app-money-add [date]="date()" />
+  </app-qcard>
+
+</div>
+<div class="dcol">
+  <!-- Manifestation -->
+  <app-qcard pose="star" title="Manifestation" q="What are you manifesting?" class="c-man">
+    <textarea [appBind]="id()" path="manifest" rows="3" aria-label="What am I manifesting today?" placeholder="What I am calling into my life…"></textarea>
+  </app-qcard>
+
+  <!-- Affirmation -->
+  <app-qcard pose="heart" title="Affirmation" q="What do you want to believe today?" class="c-aff">
+    <textarea [appBind]="id()" path="affirm" rows="2" aria-label="Today's affirmation" placeholder="I am calm, confident and capable…"></textarea>
+    @if (s().affirm.length) {
+      <div class="sugg">@for (a of s().affirm.slice(0, 4); track a) { <button type="button" class="chip-btn" (click)="store.patch(id(), 'affirm', a)">{{ a }}</button> }</div>
+    }
+  </app-qcard>
+
+  <!-- To-do -->
+  <app-qcard pose="checklist" title="Today's to-do" q="What is the plan today?" class="c-todo">
+    <a qc-action routerLink="/todo" class="link">To-do ›</a>
+    <app-task-add kind="daily" [date]="date()" />
+    <div class="tlist">
+      @for (t of dayTasks(); track t.id) { <app-task-row [task]="t" [day]="date()" (edit)="editing.set($event)" /> }
+      @empty { <p class="empty">No tasks for this day.</p> }
+    </div>
+    @if (moved().length) {
+      <p class="muted small">Moved to the next day: @for (t of moved(); track t.id) { <span class="chip mv">{{ t.t }}</span> }</p>
     }
   </app-qcard>
 
@@ -119,60 +139,21 @@
     <textarea id="extra" rows="2" [appBind]="id()" path="extra" placeholder="Dance class, painting…"></textarea>
   </app-qcard>
 
-  <!-- Money -->
-  <app-qcard pose="purse" title="Money today" q="Need it or want it?" class="c-money">
-    <a qc-action routerLink="/money" class="link">Money ›</a>
-    <div class="mini-stats">
-      @for (k of kinds; track k.key) { <div [style.--k]="k.color"><span>{{ k.label }}</span><b>{{ rs(dayTotals()[k.key]) }}</b></div> }
-    </div>
-    @if (dayMoney().length) {
-      <ul class="list">
-        @for (x of dayMoney(); track x.id) {
-          <li><span><i class="dot" [style.background]="kindLabel(x).color"></i>{{ x.label }} <small class="muted">{{ x.cat }}@if (x.need) { · {{ x.need }} }</small></span>
-            <span><b>{{ rs(x.amt) }}</b><button type="button" class="x" (click)="store.del(x.id)" [attr.aria-label]="'Delete ' + x.label">×</button></span></li>
-        }
-      </ul>
-    }
-    <app-money-add [date]="date()" />
-  </app-qcard>
-
-  <!-- Reflection -->
-  <app-qcard pose="moon" title="End-of-day reflection" q="What did today teach you?" class="c-refl wide">
-    <div class="two">
-      <div><label class="f" for="r1">Today's mistake (without judging myself)</label><textarea id="r1" rows="2" [appBind]="id()" path="mistake"></textarea></div>
-      <div><label class="f" for="r2">Lesson I learned</label><textarea id="r2" rows="2" [appBind]="id()" path="lesson"></textarea></div>
-      <div><label class="f" for="r3">What made me happy or proud?</label><textarea id="r3" rows="2" [appBind]="id()" path="happy"></textarea></div>
-      <div><label class="f" for="r4">What would I change tomorrow?</label><textarea id="r4" rows="2" [appBind]="id()" path="change"></textarea></div>
-      <div><label class="f" for="r5">One thing I did well today</label><textarea id="r5" rows="2" [appBind]="id()" path="didWell"></textarea></div>
-      <div><label class="f" for="r6">Feelings I want to let out</label><textarea id="r6" rows="2" [appBind]="id()" path="feelings"></textarea></div>
-    </div>
-  </app-qcard>
-
-  <!-- Quote & own boxes -->
-  <app-qcard pose="quote" title="Quote & my own boxes" q="One word for today?" class="c-quote wide">
-    <textarea rows="2" [appBind]="id()" path="quote" aria-label="Quote or word to carry forward" placeholder="A quote or word to carry forward"></textarea>
-    @for (c of s().custom; track c.id) {
-      <div class="row box">
-        <div class="grow">
-          @if (c.type === 'check') {
-            <label class="check"><input type="checkbox" [appBind]="id()" [path]="'custom.' + c.id"><span>{{ c.label }}</span></label>
-          } @else {
-            <label class="f" [for]="'cb' + c.id">{{ c.label }}</label>
-            @if (c.type === 'long') { <textarea [id]="'cb' + c.id" rows="3" [appBind]="id()" [path]="'custom.' + c.id"></textarea> }
-            @else { <input [id]="'cb' + c.id" [type]="c.type === 'number' ? 'number' : 'text'" [appBind]="id()" [path]="'custom.' + c.id"> }
-          }
-        </div>
-        <button type="button" class="x" (click)="delBox(c.id)" [attr.aria-label]="'Remove box ' + c.label">×</button>
-      </div>
-    }
-    <div class="row add mt">
-      <input [value]="boxLabel()" (input)="boxLabel.set(val($event))" (keydown.enter)="addBox()" placeholder="New box, e.g. Skin today" aria-label="New box name" maxlength="40">
-      <select [value]="boxType()" (change)="boxType.set(val($event))" aria-label="Box type">
-        <option value="text">Short text</option><option value="long">Long text</option><option value="number">Number</option><option value="check">Tick box</option>
-      </select>
-      <button type="button" class="p" (click)="addBox()">Add box</button>
-    </div>
-  </app-qcard>
 </div>
+</div>
+
+  <!-- End-of-day reflection -->
+  <app-qcard pose="moon" title="End-of-day reflection" q="The end of a good chapter. What did today teach you?" class="c-refl">
+    <div class="refl4">
+      <div class="rf">
+        <label class="f" for="r1">Mistake and lesson</label>
+        <textarea id="r1" rows="2" [appBind]="id()" path="mistake" placeholder="Today's mistake (no judging)"></textarea>
+        <textarea id="r2" rows="2" [appBind]="id()" path="lesson" placeholder="What it taught me" aria-label="Lesson I learned"></textarea>
+      </div>
+      <div class="rf"><label class="f" for="r3">Happy / proud</label><textarea id="r3" rows="4" [appBind]="id()" path="happy" placeholder="What made me happy or proud?"></textarea></div>
+      <div class="rf"><label class="f" for="r4">Carry forward</label><textarea id="r4" rows="4" [appBind]="id()" path="quote" placeholder="A word, quote or feeling to take into tomorrow"></textarea></div>
+      <div class="rf"><label class="f" for="r5">Change yourself</label><textarea id="r5" rows="4" [appBind]="id()" path="change" placeholder="What will I do differently tomorrow?"></textarea></div>
+    </div>
+  </app-qcard>
 
 @if (editing(); as t) { <app-task-edit [task]="t" (closed)="editing.set(null)" /> }

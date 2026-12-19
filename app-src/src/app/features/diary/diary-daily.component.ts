@@ -84,16 +84,6 @@ export class DiaryDailyComponent {
   kindLabel = (x: any) => MONEY_KINDS.find(k => k.key === kindOf(x))!;
   rs = rs;
 
-  /* extra boxes */
-  boxLabel = signal('');
-  boxType = signal('text');
-  addBox() {
-    const label = this.boxLabel().trim();
-    if (!label) return;
-    this.store.editSettings(s => s.custom.push({ id: uid(), label, type: this.boxType() }));
-    this.boxLabel.set('');
-  }
-  delBox(id: string) { this.store.editSettings(s => s.custom = s.custom.filter(c => c.id !== id)); }
 
   val(e: Event) { return (e.target as HTMLInputElement).value; }
 }
