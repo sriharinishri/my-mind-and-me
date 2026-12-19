@@ -1,12 +1,12 @@
 /**
- * Sprout — the diary buddy. Drawn as SVG so it stays sharp at every size.
- * Each pose is Sprout holding a different prop.
+ * The diary buddy: a girl with a black bob, hair clips and a wink. Drawn as SVG so it stays
+ * sharp at every size. Each pose is her holding a different prop.
  */
 export type Pose =
   | 'sun' | 'star' | 'bottle' | 'plate' | 'purse' | 'clapper' | 'moon' | 'trophy' | 'book' | 'heart' | 'tape' | 'dumbbell'
   | 'flag' | 'thought' | 'checklist' | 'flower' | 'quote' | 'camera' | 'bell' | 'scale' | 'chart' | 'gift' | 'pillow';
 
-const O = '#4a2545', CR = '#fffaf2';
+const O = '#4a2545';
 
 const PROPS: Record<string, { b?: string; f?: string }> = {
   sun: { f: `<g><g stroke="#f2b134" stroke-width="2.5" stroke-linecap="round"><path d="M20 58v-7M20 102v7M-2 80h7M35 80h7M5 65l-5-5M35 95l5 5M5 95l-5 5M35 65l5-5"/></g><circle cx="20" cy="80" r="13" fill="#ffd25a" stroke="#e7a83a" stroke-width="2"/><circle cx="16" cy="78" r="1.4" fill="${O}"/><circle cx="24" cy="78" r="1.4" fill="${O}"/><path d="M16 83q4 3 8 0" stroke="${O}" stroke-width="1.5" fill="none"/></g>` },
@@ -42,20 +42,31 @@ const PROPS: Record<string, { b?: string; f?: string }> = {
 
 export function sproutSvg(pose: Pose | string): string {
   const P = PROPS[pose] || {}, sleepy = pose === 'moon' || pose === 'pillow';
+  const L = '#2a1f2a', H = '#141018', SK = '#ffe8de';
+  // one big sparkly eye and a wink; both eyes closed when sleepy
   const eyes = sleepy
-    ? `<path d="M48 90q8 7 16 0M86 90q8 7 16 0" stroke="${O}" stroke-width="3" fill="none" stroke-linecap="round"/>`
-    : `<g><ellipse cx="56" cy="88" rx="8" ry="10" fill="#3b1f3a"/><ellipse cx="56" cy="91" rx="5" ry="6" fill="#7a4f96"/><circle cx="53" cy="84" r="3.2" fill="#fff"/><circle cx="59" cy="94" r="1.5" fill="#fff"/><ellipse cx="94" cy="88" rx="8" ry="10" fill="#3b1f3a"/><ellipse cx="94" cy="91" rx="5" ry="6" fill="#7a4f96"/><circle cx="91" cy="84" r="3.2" fill="#fff"/><circle cx="97" cy="94" r="1.5" fill="#fff"/></g>`;
-  const leaves = pose === 'moon' ? '' : `<path d="M75 46q-2-12 0-20" stroke="#5fb48d" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M74 30C60 8 26 10 24 28c-2 16 30 18 50 2z" fill="#93d9b8" stroke="${O}" stroke-width="2.5"/><path d="M70 29q-18-6-36-2" stroke="#5fb48d" stroke-width="2" fill="none"/><path d="M76 30C90 6 126 8 126 28c0 16-30 18-50 2z" fill="#93d9b8" stroke="${O}" stroke-width="2.5"/><path d="M80 29q18-6 36-3" stroke="#5fb48d" stroke-width="2" fill="none"/>`;
+    ? `<path d="M52 95q8 6 16 0M83 95q8 6 16 0" stroke="${H}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`
+    : `<g><ellipse cx="60" cy="94" rx="7.5" ry="9" fill="${H}"/><circle cx="57.3" cy="90.2" r="2.9" fill="#fff"/><circle cx="62.4" cy="98" r="1.3" fill="#fff"/>
+      <path d="M50.5 87q9.5-7 19 0" stroke="${H}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M50.5 87l-3-2" stroke="${H}" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M82 96q8.5-7.5 17 0" stroke="${H}" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M99 96l4-1.5M98.2 93l3.2-2.6" stroke="${H}" stroke-width="1.6" stroke-linecap="round"/></g>`;
   const mouth = sleepy
-    ? `<path d="M69 103q6 5 12 0" stroke="${O}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
-    : `<path d="M68 101q7 10 14 0q-7 3-14 0z" fill="#e86f86" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>`;
-  return `<svg viewBox="-4 0 156 160" role="img" aria-label="Sprout, a smiling seedling character">
-  <ellipse cx="75" cy="152" rx="46" ry="6" fill="#d9cdee" opacity=".8"/>${P.b || ''}
-  <ellipse cx="58" cy="146" rx="12" ry="7" fill="${CR}" stroke="${O}" stroke-width="2.5"/><ellipse cx="92" cy="146" rx="12" ry="7" fill="${CR}" stroke="${O}" stroke-width="2.5"/>
-  <ellipse cx="75" cy="126" rx="30" ry="22" fill="${CR}" stroke="${O}" stroke-width="2.5"/>
-  ${leaves}<ellipse cx="75" cy="86" rx="46" ry="42" fill="${CR}" stroke="${O}" stroke-width="3"/>
-  ${eyes}<ellipse cx="44" cy="103" rx="7" ry="4.5" fill="#f9a9b9" opacity=".8"/><ellipse cx="106" cy="103" rx="7" ry="4.5" fill="#f9a9b9" opacity=".8"/>${mouth}
-  ${P.f || ''}<ellipse cx="52" cy="126" rx="9" ry="7" fill="${CR}" stroke="${O}" stroke-width="2.5"/><ellipse cx="100" cy="126" rx="9" ry="7" fill="${CR}" stroke="${O}" stroke-width="2.5"/></svg>`;
+    ? `<path d="M71 110q4 2.5 8 0" stroke="#8a4552" stroke-width="2" fill="none" stroke-linecap="round"/>`
+    : `<path d="M68 108.5q7 6 14 0" stroke="#8a4552" stroke-width="2.1" fill="none" stroke-linecap="round"/>`;
+  return `<svg viewBox="-4 0 156 160" role="img" aria-label="Your diary buddy, a smiling girl with a black bob and hair clips">
+  <ellipse cx="75" cy="152" rx="44" ry="6" fill="#e7d6de" opacity=".8"/>${P.b || ''}
+  <path d="M28 94C22 54 44 34 75 34s54 20 47 60c-2 12 0 22 6 30-12 3-22-2-27-10H49c-5 8-15 13-27 10 6-8 8-18 6-30z" fill="${H}"/>
+  <ellipse cx="64" cy="149" rx="8" ry="4.5" fill="${H}"/><ellipse cx="86" cy="149" rx="8" ry="4.5" fill="${H}"/>
+  <path d="M57 124q18-6 36 0l9 22q-27 6-54 0z" fill="#f6cdd6" stroke="${L}" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M66 122.5l9 7.5 9-7.5" fill="#fff" stroke="${L}" stroke-width="1.8" stroke-linejoin="round"/>
+  <ellipse cx="75" cy="91" rx="35" ry="32" fill="${SK}"/>
+  <path d="M39 90C35 58 52 42 76 42c25 0 41 16 37 46l-5-15c-2 6-6 11-11 13 1-5 1-9-1-13-5 8-13 13-22 15 2-4 3-8 2-12-6 6-13 10-20 12 1-4 1-7 0-10-4 6-8 10-12 12z" fill="${H}"/>
+  <path d="M50 52q14-9 32-7" stroke="#4a4150" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <g transform="rotate(-28 56 50)"><rect x="46" y="45.5" width="20" height="9" rx="4.5" fill="#f4e6b8" stroke="${L}" stroke-width="1.6"/><circle cx="50.5" cy="50" r="2" fill="#f08a6a"/></g>
+  <g transform="rotate(24 112 80)"><rect x="105" y="77" width="15" height="6.5" rx="3.2" fill="#f6a38a" stroke="${L}" stroke-width="1.3"/></g>
+  ${eyes}<circle cx="75" cy="102" r="1.3" fill="#f0b3a3"/>
+  <ellipse cx="50" cy="105" rx="7" ry="4" fill="#f7a7b4" opacity=".75"/><ellipse cx="100" cy="105" rx="7" ry="4" fill="#f7a7b4" opacity=".75"/>
+  <path d="M96 103l-1.4 4M99.5 103l-1.4 4M103 103l-1.4 4" stroke="#e58a9a" stroke-width="1" stroke-linecap="round"/>${mouth}
+  ${P.f || ''}<ellipse cx="52" cy="127" rx="6.5" ry="5.5" fill="${SK}" stroke="${L}" stroke-width="2"/><ellipse cx="98" cy="127" rx="6.5" ry="5.5" fill="${SK}" stroke="${L}" stroke-width="2"/></svg>`;
 }
 
 /** Sprout's question for each menu. */

@@ -1,1 +1,0 @@
-import{H as xe,I as ne,N as jn,O as g,_ as Vn,b as Zn,c as Jn,d as M,i as D,l as Kn,n as C,t as $,u as Kt,v as Wt,x as _}from"./chunk-dipAwDgJ.js";M(`firebase`,`13.5.1`,`app`);export{Kt as initializeApp};
