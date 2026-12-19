@@ -17,7 +17,7 @@ A cute, private self-care diary app: a daily, monthly and yearly diary that open
    Then open the **Rules** tab, paste the contents of `app-src/firestore.rules`, and **Publish**.
 5. **Project settings (gear) → General → Your apps → Web (`</>`)**, register the app, and copy the `firebaseConfig` values into
    `app-src/src/app/core/firebase/firebase.config.ts` (`FIREBASE_CONFIG`). These values are public identifiers, not passwords.
-6. `cd app-src && npm run deploy`, then commit and push.
+6. In the same file set `SIGN_IN_ON = true`, then `cd app-src && npm run deploy`, commit and push.
 
 Phone-number sign-in is written and ready: it needs the Firebase pay-as-you-go (Blaze) plan because SMS codes cost money.
 Enable **Phone** in Authentication → Sign-in method, then set `PHONE_SIGN_IN = true` in the same config file.

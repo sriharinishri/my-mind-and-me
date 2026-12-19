@@ -83,7 +83,7 @@ export class HomeComponent {
   total(key: keyof DayStats) { return round1(this.week().reduce((a, d) => a + (+d[key] || 0), 0)); }
   charts = computed(() => [
     { key: 'tasks', title: 'Tasks done', color: '#2a6e9b', note: this.total('tasks') + ' this week', fmt: 'n' },
-    { key: 'mood', title: 'Mood (1–5)', color: '#7c5cd6', note: 'avg ' + this.avg('mood'), fmt: 'n', max: 5 },
+    { key: 'mood', title: 'Mood (1–5)', color: '#5b3fb0', note: 'avg ' + this.avg('mood'), fmt: 'n', max: 5 },
     { key: 'water', title: 'Water glasses', color: '#3ea8de', note: 'avg ' + this.avg('water'), fmt: 'n' },
     { key: 'workout', title: 'Workout minutes', color: '#1769a0', note: this.total('workout') + ' min', fmt: 'n' },
     { key: 'spend', title: 'Spent', color: '#9d70eb', note: rs(this.total('spend')) + ' this week', fmt: 'rs' },

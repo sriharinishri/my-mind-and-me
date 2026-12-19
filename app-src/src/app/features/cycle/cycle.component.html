@@ -81,8 +81,8 @@
       <div class="tile" style="--k:#9062e0"><span>Periods logged</span><b>{{ C().ps.length }}</b></div>
       <div class="tile" style="--k:#9062e0"><span>Average cycle</span><b>{{ C().avg }} days</b>@if (!C().hasAvg) { <small>default until 2 periods</small> }</div>
       <div class="tile" style="--k:#9062e0"><span>Average period</span><b>{{ C().plen }} days</b></div>
-      <div class="tile" style="--k:#7c5cd6"><span>Shortest · longest</span><b>{{ C().min ? C().min + ' · ' + C().max + ' d' : '–' }}</b></div>
-      <div class="tile" style="--k:#7c5cd6"><span>Last period</span><b>{{ C().last ? fDM(C().last!.start) : '–' }}</b>@if (C().last) { <small>{{ sinceLast() }} days ago</small> }</div>
+      <div class="tile" style="--k:#5b3fb0"><span>Shortest · longest</span><b>{{ C().min ? C().min + ' · ' + C().max + ' d' : '–' }}</b></div>
+      <div class="tile" style="--k:#5b3fb0"><span>Last period</span><b>{{ C().last ? fDM(C().last!.start) : '–' }}</b>@if (C().last) { <small>{{ sinceLast() }} days ago</small> }</div>
     </div>
     <section class="card">
       <h3>All periods</h3>

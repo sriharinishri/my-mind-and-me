@@ -3,11 +3,11 @@
  * in the app and inside downloaded / printed pages.
  */
 export const BOOK_CSS = `
-.bk-page{--bk-ink:#2e2440;--bk-mute:#6f6585;--bk-pur:#7c5cd6;--bk-lav:#efe8fb;--bk-line:#e4dcf3;
+.bk-page{--bk-ink:#2e2440;--bk-mute:#6f6585;--bk-pur:#5b3fb0;--bk-lav:#efe8fb;--bk-line:#e4dcf3;
   background:#fbf9fe;color:var(--bk-ink);border-radius:18px;box-shadow:0 1px 2px rgba(60,40,90,.08),0 8px 30px rgba(60,40,90,.10);
   padding:22px 22px 14px;max-width:860px;margin:0 auto;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   background-image:linear-gradient(transparent 31px,rgba(124,92,214,.06) 32px);background-size:100% 32px}
-.bk-head{display:flex;justify-content:space-between;gap:12px;align-items:center;background:linear-gradient(135deg,#7c5cd6,#a98be0);color:#fff;
+.bk-head{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#5b3fb0;color:#fff;
   border-radius:14px;padding:16px 18px;margin:-6px -6px 16px}
 .bk-brand{font-size:11px;letter-spacing:2.5px;font-weight:700;opacity:.9}
 .bk-head h2{margin:4px 0 8px;font-size:22px;line-height:1.25;font-weight:700}

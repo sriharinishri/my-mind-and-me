@@ -17,7 +17,7 @@
   <a routerLink="/todo" class="tile" style="--k:#2a6e9b"><app-sticker name="clipboard" /><span>Tasks today</span><b>{{ doneCount() }}/{{ todayTasks().length }}</b></a>
   <div class="tile" style="--k:#5b6bd6"><app-sticker name="moon" /><span>Sleep</span><b>{{ o().sleep ? o().sleep + ' h' : '–' }}</b></div>
   <div class="tile" style="--k:#3ea8de"><app-sticker name="glass" /><span>Water</span><b>{{ +o().water || 0 }} of {{ waterGoal }}</b></div>
-  <div class="tile" style="--k:#7c5cd6"><app-sticker name="heart" /><span>Mood</span><b>{{ mood()?.label || '–' }}</b></div>
+  <div class="tile" style="--k:#5b3fb0"><app-sticker name="heart" /><span>Mood</span><b>{{ mood()?.label || '–' }}</b></div>
   <a routerLink="/money" class="tile" style="--k:#9d70eb"><app-sticker name="coin" /><span>Spent today</span><b>{{ rs(todayTotals().spend) }}</b></a>
 </div>
 

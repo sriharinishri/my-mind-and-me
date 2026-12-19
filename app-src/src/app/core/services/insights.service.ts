@@ -19,7 +19,7 @@ export interface DayStats {
 export interface Metric { key: keyof DayStats; label: string; color: string; fmt: 'n' | 'rs' | 'h' | '%'; agg: 'avg' | 'sum' | 'days' | 'last'; unit?: string; better: 'up' | 'down' | '' }
 
 export const METRICS: Metric[] = [
-  { key: 'mood', label: 'Mood (1–5)', color: '#7c5cd6', fmt: 'n', agg: 'avg', better: 'up' },
+  { key: 'mood', label: 'Mood (1–5)', color: '#5b3fb0', fmt: 'n', agg: 'avg', better: 'up' },
   { key: 'energy', label: 'Energy (1–5)', color: '#7d42e4', fmt: 'n', agg: 'avg', better: 'up' },
   { key: 'stress', label: 'Stress (1–5)', color: '#8550e0', fmt: 'n', agg: 'avg', better: 'down' },
   { key: 'confidence', label: 'Confidence (1–5)', color: '#4f9de8', fmt: 'n', agg: 'avg', better: 'up' },

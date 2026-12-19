@@ -26,10 +26,10 @@ import { BOOK_CSS } from './book-styles';
     <div class="bk-stage" (pointerdown)="sx = $event.clientX" (pointerup)="swipe($event)">
       @if (page() === 0) {
         <article class="bk-page bk-cover">
-          <div class="bk-brand" style="color:#7c5cd6">{{ year() }} · PERSONAL GROWTH DIARY</div>
+          <div class="bk-brand" style="color:#5b3fb0">{{ year() }} · PERSONAL GROWTH DIARY</div>
           <h2>My Mind<br>&amp; Me</h2>
           <div class="bk-sp" [innerHTML]="cover"></div>
-          <p style="color:#7c5cd6;font-weight:700;letter-spacing:2px">A YEAR OF BECOMING</p>
+          <p style="color:#5b3fb0;font-weight:700;letter-spacing:2px">A YEAR OF BECOMING</p>
           @for (l of coverLines(); track l[0]) { @if (l[1]) { <p><small style="color:#6f6585">{{ l[0] }}</small><br><b>{{ l[1] }}</b></p> } }
           <p style="color:#6f6585">{{ filled().length }} days written so far</p>
         </article>
@@ -142,7 +142,7 @@ export class BookComponent {
   }
   private coverHtml() {
     const el = document.createElement('div');
-    el.innerHTML = `<article class="bk-page bk-cover"><div class="bk-brand" style="color:#7c5cd6">${this.year()} · PERSONAL GROWTH DIARY</div><h2>My Mind<br>&amp; Me</h2><div class="bk-sp">${sproutSvg('book')}</div><p style="color:#7c5cd6;font-weight:700;letter-spacing:2px">A YEAR OF BECOMING</p><p>${this.filled().length} days written</p></article>`;
+    el.innerHTML = `<article class="bk-page bk-cover"><div class="bk-brand" style="color:#5b3fb0">${this.year()} · PERSONAL GROWTH DIARY</div><h2>My Mind<br>&amp; Me</h2><div class="bk-sp">${sproutSvg('book')}</div><p style="color:#5b3fb0;font-weight:700;letter-spacing:2px">A YEAR OF BECOMING</p><p>${this.filled().length} days written</p></article>`;
     return el.innerHTML;
   }
   private save(name: string, title: string, body: string) {
