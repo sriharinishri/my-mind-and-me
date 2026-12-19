@@ -13,7 +13,7 @@ import { BarChartComponent, Bar } from '../../shared/bar-chart.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [BindDirective, QCardComponent, BarChartComponent],
   template: `
-    <app-qcard pose="tape" title="Body sizes" q="Inch tape eduthiya?">
+    <app-qcard pose="tape" title="Body sizes" q="Time to measure?">
       <span qc-action class="chip" [class.ok]="filled()" [class.soon]="!filled()">{{ filled() ? 'Saved' : 'Pending' }}</span>
       <div class="dnav left">
         <button type="button" class="sm" (click)="week.set(addDays(week(), -7))" aria-label="Previous week">‹</button>
@@ -36,7 +36,7 @@ import { BarChartComponent, Bar } from '../../shared/bar-chart.component';
       @if (since().length) {
         <label class="f">Change since {{ fShort(all()[0].id.slice(3)) }}</label>
         <div class="mini-stats">
-          @for (c of since(); track c.k) { <div [style.--k]="c.v < 0 ? '#2a9b62' : c.v > 0 ? '#e08a2a' : '#8a9bb0'"><span>{{ c.l }}</span><b>{{ c.v > 0 ? '+' : '' }}{{ c.v }}</b></div> }
+          @for (c of since(); track c.k) { <div [style.--k]="c.v < 0 ? '#2a6e9b' : c.v > 0 ? '#6d2ae0' : '#8a9bb0'"><span>{{ c.l }}</span><b>{{ c.v > 0 ? '+' : '' }}{{ c.v }}</b></div> }
         </div>
       }
 
@@ -44,7 +44,7 @@ import { BarChartComponent, Bar } from '../../shared/bar-chart.component';
         <div class="seg sm mt" role="group" aria-label="Chart measure">
           @for (s of sizes; track s[0]) { <button type="button" [class.on]="chartKey() === s[0]" (click)="chartKey.set(s[0])">{{ s[1] }}</button> }
         </div>
-        <app-bar-chart [data]="bars()" [title]="chartLabel() + ' by week'" color="#d96aa7" [height]="150" [labels]="bars().length <= 8" />
+        <app-bar-chart [data]="bars()" [title]="chartLabel() + ' by week'" color="#936ad9" [height]="150" [labels]="bars().length <= 8" />
         <div class="scroll mt">
           <table class="msheet">
             <thead><tr><th>Week of</th>@for (s of sizes; track s[0]) { <th class="r">{{ s[1] }}</th> }</tr></thead>

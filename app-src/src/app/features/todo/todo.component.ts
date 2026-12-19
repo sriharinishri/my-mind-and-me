@@ -20,10 +20,10 @@ type Tab = 'daily' | 'weekly' | 'long' | 'history';
     <app-hero title="To-do" sub="Unfinished tasks move to the next day by themselves." [pose]="sp[0]" [say]="sp[1]" />
 
     <div class="tiles">
-      <div class="tile" style="--k:#2a9b62"><span>Done today</span><b>{{ doneToday() }}</b></div>
+      <div class="tile" style="--k:#2a6e9b"><span>Done today</span><b>{{ doneToday() }}</b></div>
       <div class="tile" style="--k:#4f9de8"><span>Left today</span><b>{{ leftToday() }}</b></div>
-      <div class="tile" style="--k:#e0505e"><span>High priority</span><b>{{ high() }}</b></div>
-      <div class="tile" style="--k:#e08a2a"><span>Carried over</span><b>{{ carried().length }}</b></div>
+      <div class="tile" style="--k:#8550e0"><span>High priority</span><b>{{ high() }}</b></div>
+      <div class="tile" style="--k:#6d2ae0"><span>Carried over</span><b>{{ carried().length }}</b></div>
     </div>
 
     <div class="seg tabs" role="tablist" aria-label="Task lists">

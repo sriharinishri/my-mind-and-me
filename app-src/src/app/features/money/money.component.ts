@@ -25,10 +25,10 @@ import { SPROUT_FOR } from '../../shared/sprout/sprout-art';
     </div>
 
     <div class="tiles">
-      <div class="tile" style="--k:#3fae7a"><span>Income</span><b>{{ rs(totals().income) }}</b></div>
-      <div class="tile" style="--k:#ef7f6b"><span>Spent</span><b>{{ rs(totals().spend) }}</b></div>
+      <div class="tile" style="--k:#3f82ae"><span>Income</span><b>{{ rs(totals().income) }}</b></div>
+      <div class="tile" style="--k:#9d70eb"><span>Spent</span><b>{{ rs(totals().spend) }}</b></div>
       <div class="tile" style="--k:#9b7fd6"><span>Saved</span><b>{{ rs(totals().save) }}</b></div>
-      <div class="tile" [style.--k]="totals().balance >= 0 ? '#2a9b62' : '#e0505e'"><span>Left over</span><b>{{ rs(totals().balance) }}</b></div>
+      <div class="tile" [style.--k]="totals().balance >= 0 ? '#2a6e9b' : '#8550e0'"><span>Left over</span><b>{{ rs(totals().balance) }}</b></div>
     </div>
 
     <div class="grid c2">

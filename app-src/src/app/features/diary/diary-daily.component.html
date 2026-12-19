@@ -19,7 +19,7 @@
   </app-qcard>
 
   <!-- Manifest & affirmation -->
-  <app-qcard pose="star" title="Manifest" q="Enna manifest pandra?" class="c-man">
+  <app-qcard pose="star" title="Manifest" q="What are you manifesting?" class="c-man">
     <textarea [appBind]="id()" path="manifest" rows="2" aria-label="What am I manifesting today?" placeholder="What I am calling into my life…"></textarea>
     <div class="sub-q"><span class="q">Affirmation for today</span></div>
     <textarea [appBind]="id()" path="affirm" rows="2" aria-label="Today's affirmation" placeholder="I am calm, confident and capable…"></textarea>
@@ -29,7 +29,7 @@
   </app-qcard>
 
   <!-- To-do -->
-  <app-qcard pose="checklist" title="Today's to-do" q="Innaiku enna plan?" class="c-todo wide">
+  <app-qcard pose="checklist" title="Today's to-do" q="What is the plan today?" class="c-todo wide">
     <a qc-action routerLink="/todo" class="link">To-do ›</a>
     <app-task-add kind="daily" [date]="date()" />
     <div class="tlist">
@@ -42,7 +42,7 @@
   </app-qcard>
 
   <!-- Mood -->
-  <app-qcard pose="heart" title="Mood & energy" q="Ippo mood epdi irukku?" class="c-mood wide">
+  <app-qcard pose="heart" title="Mood & energy" q="How is your mood right now?" class="c-mood wide">
     <app-mood-picker [docId]="id()" />
     <input [appBind]="id()" path="moodNote" placeholder="Why I feel this way" aria-label="Mood note" class="mt">
     <div class="rates">
@@ -53,7 +53,7 @@
   </app-qcard>
 
   <!-- Health & movement, linked with Fitness -->
-  <app-qcard pose="dumbbell" title="Health & movement" q="Workout pannitiya?" class="c-fit">
+  <app-qcard pose="dumbbell" title="Health & movement" q="Did you work out today?" class="c-fit">
     <a qc-action routerLink="/fitness" class="link">Fitness ›</a>
     <label class="check big"><input type="checkbox" [appBind]="id()" path="clean"><span>🥗 I ate clean today</span></label>
     <label class="check big"><input type="checkbox" [appBind]="id()" path="gym"><span>💪 I moved my body today</span></label>
@@ -89,7 +89,7 @@
   </app-qcard>
 
   <!-- Sleep -->
-  <app-qcard pose="pillow" title="Sleep" q="Nalla thoonginiya?" class="c-sleep">
+  <app-qcard pose="pillow" title="Sleep" q="Did you sleep well?" class="c-sleep">
     <div class="three">
       <div><label class="f" for="bed">Bedtime</label><input id="bed" type="time" [appBind]="id()" path="bed"></div>
       <div><label class="f" for="wake">Wake up</label><input id="wake" type="time" [appBind]="id()" path="wake"></div>
@@ -101,7 +101,7 @@
   </app-qcard>
 
   <!-- Habits -->
-  <app-qcard pose="flower" title="Habits & extra activities" [q]="s().routine.length ? habitsDone() + ' of ' + s().routine.length + ' done. Keep going!' : 'Enna habit build pannanum?'" class="c-hab">
+  <app-qcard pose="flower" title="Habits & extra activities" [q]="s().routine.length ? habitsDone() + ' of ' + s().routine.length + ' done. Keep going!' : 'Which habits do you want to build?'" class="c-hab">
     @for (r of s().routine; track r.id) {
       <div class="row hrow" [class.done]="o().routine?.[r.id]">
         <label class="check"><input type="checkbox" [appBind]="id()" [path]="'routine.' + r.id"><span>{{ r.t }}</span></label>
@@ -120,7 +120,7 @@
   </app-qcard>
 
   <!-- Money -->
-  <app-qcard pose="purse" title="Money today" q="Need-a, want-a?" class="c-money">
+  <app-qcard pose="purse" title="Money today" q="Need it or want it?" class="c-money">
     <a qc-action routerLink="/money" class="link">Money ›</a>
     <div class="mini-stats">
       @for (k of kinds; track k.key) { <div [style.--k]="k.color"><span>{{ k.label }}</span><b>{{ rs(dayTotals()[k.key]) }}</b></div> }
@@ -137,7 +137,7 @@
   </app-qcard>
 
   <!-- Reflection -->
-  <app-qcard pose="moon" title="End-of-day reflection" q="Lesson enna?" class="c-refl wide">
+  <app-qcard pose="moon" title="End-of-day reflection" q="What did today teach you?" class="c-refl wide">
     <div class="two">
       <div><label class="f" for="r1">Today's mistake (without judging myself)</label><textarea id="r1" rows="2" [appBind]="id()" path="mistake"></textarea></div>
       <div><label class="f" for="r2">Lesson I learned</label><textarea id="r2" rows="2" [appBind]="id()" path="lesson"></textarea></div>
@@ -149,7 +149,7 @@
   </app-qcard>
 
   <!-- Quote & own boxes -->
-  <app-qcard pose="quote" title="Quote & my own boxes" q="Indha naal oru vaarthai?" class="c-quote wide">
+  <app-qcard pose="quote" title="Quote & my own boxes" q="One word for today?" class="c-quote wide">
     <textarea rows="2" [appBind]="id()" path="quote" aria-label="Quote or word to carry forward" placeholder="A quote or word to carry forward"></textarea>
     @for (c of s().custom; track c.id) {
       <div class="row box">

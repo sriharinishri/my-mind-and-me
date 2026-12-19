@@ -10,10 +10,10 @@
     <h3>Prediction</h3>
     @if (C().last) {
       <div class="tiles in">
-        <div class="tile" style="--k:#e0628f"><span>Today</span><b>{{ today().cd ? 'Day ' + today().cd : '–' }}</b></div>
-        <div class="tile" style="--k:#e0628f"><span>Next period</span><b>{{ fDM(C().next!) }}</b><small>{{ today().inDays > 0 ? 'in ' + today().inDays + ' days' : today().inDays === 0 ? 'today' : -today().inDays + ' days late' }}</small></div>
-        <div class="tile" style="--k:#12957f"><span>Fertile window</span><b>{{ fDM(addDays(C().next!, -19)) }} – {{ fDM(addDays(C().next!, -13)) }}</b></div>
-        <div class="tile" style="--k:#12957f"><span>Ovulation</span><b>{{ fDM(addDays(C().next!, -14)) }}</b></div>
+        <div class="tile" style="--k:#9062e0"><span>Today</span><b>{{ today().cd ? 'Day ' + today().cd : '–' }}</b></div>
+        <div class="tile" style="--k:#9062e0"><span>Next period</span><b>{{ fDM(C().next!) }}</b><small>{{ today().inDays > 0 ? 'in ' + today().inDays + ' days' : today().inDays === 0 ? 'today' : -today().inDays + ' days late' }}</small></div>
+        <div class="tile" style="--k:#156092"><span>Fertile window</span><b>{{ fDM(addDays(C().next!, -19)) }} – {{ fDM(addDays(C().next!, -13)) }}</b></div>
+        <div class="tile" style="--k:#156092"><span>Ovulation</span><b>{{ fDM(addDays(C().next!, -14)) }}</b></div>
       </div>
       <p class="muted small">After that: {{ fDM(addDays(C().next!, C().avg)) }} · {{ fDM(addDays(C().next!, 2 * C().avg)) }} · {{ fDM(addDays(C().next!, 3 * C().avg)) }}
         (from your {{ C().avg }}-day average{{ C().hasAvg ? '' : ', a default until 2 periods are logged' }}). Estimates, not medical advice.</p>
@@ -41,8 +41,8 @@
           }
         </div>
         <div class="legend">
-          <span><i style="background:#f38fb1"></i>Period</span><span><i style="border:2px dashed #e0628f"></i>Period (estimate)</span>
-          <span><i style="background:#cdf3ea"></i>Fertile (estimate)</span><span><i style="background:#cdf3ea;box-shadow:inset 0 0 0 2px #12957f"></i>Ovulation</span>
+          <span><i style="background:#b593f0"></i>Period</span><span><i style="border:2px dashed #9062e0"></i>Period (estimate)</span>
+          <span><i style="background:#cde4f3"></i>Fertile (estimate)</span><span><i style="background:#cde4f3;box-shadow:inset 0 0 0 2px #156092"></i>Ovulation</span>
         </div>
         @if (month() !== t.slice(0, 7)) { <button type="button" class="sm mt" (click)="month.set(t.slice(0, 7))">Back to this month</button> }
       </section>
@@ -78,9 +78,9 @@
 
   @case ('hist') {
     <div class="tiles">
-      <div class="tile" style="--k:#e0628f"><span>Periods logged</span><b>{{ C().ps.length }}</b></div>
-      <div class="tile" style="--k:#e0628f"><span>Average cycle</span><b>{{ C().avg }} days</b>@if (!C().hasAvg) { <small>default until 2 periods</small> }</div>
-      <div class="tile" style="--k:#e0628f"><span>Average period</span><b>{{ C().plen }} days</b></div>
+      <div class="tile" style="--k:#9062e0"><span>Periods logged</span><b>{{ C().ps.length }}</b></div>
+      <div class="tile" style="--k:#9062e0"><span>Average cycle</span><b>{{ C().avg }} days</b>@if (!C().hasAvg) { <small>default until 2 periods</small> }</div>
+      <div class="tile" style="--k:#9062e0"><span>Average period</span><b>{{ C().plen }} days</b></div>
       <div class="tile" style="--k:#7c5cd6"><span>Shortest · longest</span><b>{{ C().min ? C().min + ' · ' + C().max + ' d' : '–' }}</b></div>
       <div class="tile" style="--k:#7c5cd6"><span>Last period</span><b>{{ C().last ? fDM(C().last!.start) : '–' }}</b>@if (C().last) { <small>{{ sinceLast() }} days ago</small> }</div>
     </div>

@@ -7,14 +7,14 @@
 @switch (tab()) {
   @case ('today') {
     <div class="tiles">
-      <div class="tile" style="--k:#14a38b"><span>Movement streak</span><b>{{ fit.stats().streak }} d</b></div>
-      <div class="tile" style="--k:#14a38b"><span>This week</span><b>{{ fit.stats().wkDays }} days</b><small>{{ fit.stats().wkMin }} min</small></div>
-      <div class="tile" style="--k:#5fae3f"><span>Diet days this month</span><b>{{ f().rules.length ? fit.stats().dietDays : '–' }}</b></div>
+      <div class="tile" style="--k:#1769a0"><span>Movement streak</span><b>{{ fit.stats().streak }} d</b></div>
+      <div class="tile" style="--k:#1769a0"><span>This week</span><b>{{ fit.stats().wkDays }} days</b><small>{{ fit.stats().wkMin }} min</small></div>
+      <div class="tile" style="--k:#3f82ae"><span>Diet days this month</span><b>{{ f().rules.length ? fit.stats().dietDays : '–' }}</b></div>
       <div class="tile" style="--k:#5b6475"><span>Weight</span><b>{{ last() ? last()!.kg + ' kg' : '–' }}</b></div>
     </div>
     <app-date-nav [date]="date()" (changed)="date.set($event)" />
     <div class="dgrid">
-      <app-qcard pose="dumbbell" title="Workout" [q]="plan().w ? dayKey()[1] + ' plan: ' + plan().w : 'Workout pannitiya?'">
+      <app-qcard pose="dumbbell" title="Workout" [q]="plan().w ? dayKey()[1] + ' plan: ' + plan().w : 'Did you work out today?'">
         @if (workouts().length) {
           <ul class="list">
             @for (x of workouts(); track x.id) {
@@ -37,7 +37,7 @@
         @if (f().steps) { <div class="gbar"><i [style.width.%]="Math.min(100, (+o().steps || 0) / f().steps! * 100)"></i></div> }
       </app-qcard>
 
-      <app-qcard pose="plate" title="Diet today" [q]="f().rules.length ? rulesOk() + ' of ' + f().rules.length + ' rules followed' : 'Clean plate saaptiya?'">
+      <app-qcard pose="plate" title="Diet today" [q]="f().rules.length ? rulesOk() + ' of ' + f().rules.length + ' rules followed' : 'Did you eat clean today?'">
         @for (r of f().rules; track r.id) {
           <label class="check"><input type="checkbox" [appBind]="id()" [path]="'fit.rules.' + r.id"><span>{{ r.t }}</span></label>
         } @empty {
@@ -53,7 +53,7 @@
         </div>
       </app-qcard>
 
-      <app-qcard pose="heart" title="Body today" q="Body epdi feel aagudhu?">
+      <app-qcard pose="heart" title="Body today" q="How does your body feel?">
         <div class="two">
           <div><label class="f" for="fb-w">Weight (kg)</label><input id="fb-w" type="number" step="0.1" min="0" inputmode="decimal" [appBind]="id()" path="weight"></div>
           <div><label class="f" for="fb-ws">Waist (cm)</label><input id="fb-ws" type="number" step="0.5" min="0" inputmode="decimal" [appBind]="id()" path="waist"></div>
@@ -98,7 +98,7 @@
     </div>
   }
   @case ('log') {
-    <section class="card"><app-bar-chart [data]="minuteBars()" title="Workout minutes, last 14 days" color="#14a38b" [height]="170" /></section>
+    <section class="card"><app-bar-chart [data]="minuteBars()" title="Workout minutes, last 14 days" color="#1769a0" [height]="170" /></section>
     <div class="grid c2">
       <section class="card">
         <h3>All workouts</h3>
@@ -111,7 +111,7 @@
       </section>
       <section class="card">
         <h3>Totals</h3>
-        <div class="mini-stats"><div style="--k:#14a38b"><span>Workouts</span><b>{{ all().length }}</b></div><div style="--k:#14a38b"><span>Minutes</span><b>{{ totalMin() }}</b></div></div>
+        <div class="mini-stats"><div style="--k:#1769a0"><span>Workouts</span><b>{{ all().length }}</b></div><div style="--k:#1769a0"><span>Minutes</span><b>{{ totalMin() }}</b></div></div>
         <ul class="list mt">@for (b of byType(); track b[0]) { <li><span>{{ b[0] }}</span><b>{{ b[1] }}</b></li> }</ul>
       </section>
     </div>

@@ -1,17 +1,22 @@
-<app-hero [back]="false" [eyebrow]="dateLong" [title]="greeting + (name() ? ', ' + name() : '')" sub="Your day at a glance." [pose]="pose[0]" [say]="pose[1]" />
+<app-hero [back]="false" [title]="greeting + (name() ? ', ' + name() : '')" sub="Your day at a glance." [pose]="pose[0]" [say]="pose[1]">
+  <div hero-top class="hdate">
+    <b>{{ dayNum }}</b>
+    <span><strong>{{ monthYear }}</strong>{{ weekday }}</span>
+  </div>
+</app-hero>
 
 <!-- Today in numbers -->
 <div class="tiles">
-  <a routerLink="/todo" class="tile" style="--k:#2a9b62"><span>Tasks today</span><b>{{ doneCount() }}/{{ todayTasks().length }}</b></a>
+  <a routerLink="/todo" class="tile" style="--k:#2a6e9b"><span>Tasks today</span><b>{{ doneCount() }}/{{ todayTasks().length }}</b></a>
   <div class="tile" style="--k:#5b6bd6"><span>Sleep</span><b>{{ o().sleep ? o().sleep + ' h' : '–' }}</b></div>
   <div class="tile" style="--k:#3ea8de"><span>Water</span><b>{{ +o().water || 0 }} 🥛</b></div>
   <div class="tile" style="--k:#7c5cd6"><span>Mood</span><b>{{ mood()?.label || '–' }}</b></div>
-  <a routerLink="/money" class="tile" style="--k:#ef7f6b"><span>Spent today</span><b>{{ rs(todayTotals().spend) }}</b></a>
+  <a routerLink="/money" class="tile" style="--k:#9d70eb"><span>Spent today</span><b>{{ rs(todayTotals().spend) }}</b></a>
 </div>
 
 <div class="dash">
   <!-- Quick to-do: saves into the To-do menu -->
-  <app-qcard pose="checklist" title="Quick to-do" [q]="openTasks().length ? openTasks().length + ' left for today' : 'Innaiku enna plan?'" class="wide">
+  <app-qcard pose="checklist" title="Quick to-do" [q]="openTasks().length ? openTasks().length + ' left for today' : 'What is the plan today?'" class="wide">
     <a qc-action routerLink="/todo" class="link">All tasks ›</a>
     <app-task-add kind="daily" />
     <div class="tlist">
@@ -22,12 +27,12 @@
   </app-qcard>
 
   <!-- Mood -->
-  <app-qcard pose="heart" title="How are you feeling?" q="Ippo mood epdi?">
+  <app-qcard pose="heart" title="How are you feeling?" q="How is your mood right now?">
     <app-mood-picker [docId]="id" />
   </app-qcard>
 
   <!-- Sleep -->
-  <app-qcard pose="pillow" title="Sleep" [q]="sleepAvg() ? 'Average ' + sleepAvg() + ' h this week' : 'Nalla thoonginiya?'">
+  <app-qcard pose="pillow" title="Sleep" [q]="sleepAvg() ? 'Average ' + sleepAvg() + ' h this week' : 'Did you sleep well?'">
     <div class="row add">
       <label class="f" for="h-sleep" style="margin:0">Last night</label>
       <input id="h-sleep" type="number" step="0.5" min="0" max="24" inputmode="decimal" [appBind]="id" path="sleep" placeholder="Hours" class="w6">
@@ -37,7 +42,7 @@
   </app-qcard>
 
   <!-- Weight goal -->
-  <app-qcard pose="scale" title="Weight goal" [q]="goal().target ? (goal().toGo > 0 ? goal().toGo + ' kg to go. Neeyum mudiyum!' : 'Goal reached! 🎉') : 'Enna weight aim pandra?'">
+  <app-qcard pose="scale" title="Weight goal" [q]="goal().target ? (goal().toGo > 0 ? goal().toGo + ' kg to go. You can do it!' : 'Goal reached! 🎉') : 'What weight are you aiming for?'">
     <a qc-action routerLink="/fitness" [queryParams]="{ tab: 'weight' }" class="link">Weight ›</a>
     <div class="wgoal">
       <div><span>Start</span><b>{{ goal().start || '–' }}</b></div>
@@ -60,7 +65,7 @@
   </app-qcard>
 
   <!-- Body & food -->
-  <app-qcard pose="bottle" title="Body & food" q="Water kudichiya?">
+  <app-qcard pose="bottle" title="Body & food" q="Did you drink enough water?">
     <label class="check big"><input type="checkbox" [appBind]="id" path="clean"><span>🥗 Ate clean today</span></label>
     <label class="check big"><input type="checkbox" [appBind]="id" path="gym"><span>💪 Moved my body</span></label>
     <div class="water">
@@ -73,18 +78,18 @@
   </app-qcard>
 
   <!-- Money -->
-  <app-qcard pose="purse" title="Money this month" q="Need-a, want-a?">
+  <app-qcard pose="purse" title="Money this month" q="Need it or want it?">
     <a qc-action routerLink="/money" class="link">Money ›</a>
     <div class="mini-stats">
-      <div style="--k:#3fae7a"><span>Income</span><b>{{ rs(monthTotals().income) }}</b></div>
-      <div style="--k:#ef7f6b"><span>Spent</span><b>{{ rs(monthTotals().spend) }}</b></div>
+      <div style="--k:#3f82ae"><span>Income</span><b>{{ rs(monthTotals().income) }}</b></div>
+      <div style="--k:#9d70eb"><span>Spent</span><b>{{ rs(monthTotals().spend) }}</b></div>
       <div style="--k:#9b7fd6"><span>Saved</span><b>{{ rs(monthTotals().save) }}</b></div>
     </div>
     <details class="mt"><summary>+ Add spent / income / saved</summary><app-money-add /></details>
   </app-qcard>
 
   <!-- Cycle -->
-  <app-qcard pose="heart" title="Cycle" [q]="cyc().day ? 'Cycle day ' + cyc().day : 'Body epdi feel aagudhu?'">
+  <app-qcard pose="heart" title="Cycle" [q]="cyc().day ? 'Cycle day ' + cyc().day : 'How does your body feel?'">
     <a qc-action routerLink="/cycle" class="link">Cycle ›</a>
     @if (cyc().has) {
       <p>Next period around <b>{{ fDM(cyc().next!) }}</b>
@@ -94,7 +99,7 @@
   </app-qcard>
 
   <!-- Coming up -->
-  <app-qcard pose="bell" title="Coming up" q="Enna special varudhu?">
+  <app-qcard pose="bell" title="Coming up" q="What is coming up?">
     <a qc-action routerLink="/events" class="link">Events ›</a>
     @for (r of events.due(); track r.key) {
       <div class="remind inline"><b>🔔 {{ r.e.title }}</b> · {{ events.label(r) }}<button type="button" class="x" (click)="events.dismiss(r.key)" aria-label="Dismiss reminder">×</button></div>

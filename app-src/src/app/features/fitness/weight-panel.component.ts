@@ -13,7 +13,7 @@ import { BarChartComponent, Bar } from '../../shared/bar-chart.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [BindDirective, QCardComponent, BarChartComponent],
   template: `
-    <app-qcard pose="scale" title="Weight loss" [q]="g().target ? (g().toGo > 0 ? g().toGo + ' kg to go!' : 'Goal reached! 🎉') : 'Goal weight enna?'">
+    <app-qcard pose="scale" title="Weight loss" [q]="g().target ? (g().toGo > 0 ? g().toGo + ' kg to go!' : 'Goal reached! 🎉') : 'What is your goal weight?'">
       <div class="wgoal">
         <div><span>Start</span><b>{{ g().start || '–' }}</b></div>
         <div class="now"><span>Now</span><b>{{ g().now || '–' }}</b></div>

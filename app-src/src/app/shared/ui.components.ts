@@ -30,6 +30,7 @@ export class IconComponent {
       <div class="ht">
         @if (back()) { <button class="back" type="button" (click)="nav.back()" aria-label="Go back">‹ Back</button> }
         @if (eyebrow()) { <div class="eyebrow">{{ eyebrow() }}</div> }
+        <ng-content select="[hero-top]" />
         <h1>{{ title() }}</h1>
         @if (sub()) { <p>{{ sub() }}</p> }
         <ng-content />

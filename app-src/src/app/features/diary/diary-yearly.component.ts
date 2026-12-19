@@ -12,7 +12,7 @@ import { QCardComponent } from '../../shared/ui.components';
   imports: [BindDirective, QCardComponent],
   template: `
     <div class="dgrid">
-      <app-qcard pose="star" [title]="'My ' + year() + ' vision'" q="Yaara aaganum?">
+      <app-qcard pose="star" [title]="'My ' + year() + ' vision'" q="Who do you want to become?">
         @for (x of vision(); track x[0]) {
           <label class="f" [for]="'v' + x[0]">{{ x[1] }}</label>
           @if (x[0] === 'five') { <textarea [id]="'v' + x[0]" rows="3" [appBind]="id()" [path]="'v.' + x[0]"></textarea> }
@@ -20,7 +20,7 @@ import { QCardComponent } from '../../shared/ui.components';
         }
       </app-qcard>
 
-      <app-qcard pose="flag" title="Annual goals" q="Big goals enna?">
+      <app-qcard pose="flag" title="Annual goals" q="What are your big goals?">
         @for (a of areas; track a; let i = $index) {
           <details [open]="i === 0">
             <summary>{{ a }}</summary>
@@ -33,7 +33,7 @@ import { QCardComponent } from '../../shared/ui.components';
         }
       </app-qcard>
 
-      <app-qcard pose="book" title="Year at a glance" q="Ovvoru maasamum oru focus." class="wide">
+      <app-qcard pose="book" title="Year at a glance" q="One focus for every month." class="wide">
         <div class="scroll">
           <table class="stack">
             <thead><tr><th>Month</th><th>Theme / focus</th><th>Important dates</th><th>One goal</th></tr></thead>
@@ -51,7 +51,7 @@ import { QCardComponent } from '../../shared/ui.components';
         </div>
       </app-qcard>
 
-      <app-qcard pose="gift" [title]="'My ' + year() + ' bucket list'" q="Enna experience pannanum?">
+      <app-qcard pose="gift" [title]="'My ' + year() + ' bucket list'" q="What do you want to experience?">
         @for (b of o().bucket || []; track $index; let i = $index) {
           <div class="row" [class.done]="b.done">
             <input type="checkbox" [appBind]="id()" [path]="'bucket.' + i + '.done'" aria-label="Done">
@@ -62,11 +62,11 @@ import { QCardComponent } from '../../shared/ui.components';
         <div class="row add"><input [value]="item()" (input)="item.set(val($event))" (keydown.enter)="add()" placeholder="See the snow in Manali" aria-label="New bucket list item"><button type="button" class="p" (click)="add()">Add</button></div>
       </app-qcard>
 
-      <app-qcard pose="book" title="Books, places, skills, memories" q="Enna explore pannanum?">
+      <app-qcard pose="book" title="Books, places, skills, memories" q="What do you want to explore?">
         @for (x of lists; track x[0]) { <label class="f" [for]="'yl' + x[0]">{{ x[1] }}</label><textarea [id]="'yl' + x[0]" rows="2" [appBind]="id()" [path]="x[0]"></textarea> }
       </app-qcard>
 
-      <app-qcard pose="heart" title="A letter to my future self" q="Future-u ku enna solla poreya?" class="wide">
+      <app-qcard pose="heart" title="A letter to my future self" q="What would you tell your future self?" class="wide">
         <textarea rows="6" [appBind]="id()" path="letter" placeholder="Dear me, by the end of this year…" aria-label="Letter to my future self"></textarea>
       </app-qcard>
     </div>

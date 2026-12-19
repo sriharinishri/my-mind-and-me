@@ -15,14 +15,14 @@ import { QCardComponent } from '../../shared/ui.components';
   imports: [BindDirective, QCardComponent],
   template: `
     <div class="dgrid">
-      <app-qcard pose="sun" title="Intentions" q="Indha maasam epdi feel pannanum?">
+      <app-qcard pose="sun" title="Intentions" q="How do you want this month to feel?">
         <label class="f" for="mt1">My theme this month</label><input id="mt1" [appBind]="id()" path="theme">
         <label class="f" for="mt2">How I want to feel</label><input id="mt2" [appBind]="id()" path="feel">
         <label class="f" for="mt3">Main focus</label><input id="mt3" [appBind]="id()" path="focus">
         <label class="f" for="mt4">Monthly plans</label><textarea id="mt4" rows="3" [appBind]="id()" path="plans"></textarea>
       </app-qcard>
 
-      <app-qcard pose="trophy" title="Monthly goals" q="Enna achieve pannanum?">
+      <app-qcard pose="trophy" title="Monthly goals" q="What do you want to achieve?">
         @for (a of areas; track a; let i = $index) {
           <details [open]="i === 0">
             <summary>{{ a }} @if (o().mg?.[i]?.status) { <span class="chip lav">{{ o().mg[i].status }}</span> }</summary>
@@ -44,18 +44,18 @@ import { QCardComponent } from '../../shared/ui.components';
         <div class="row add"><input [value]="goal()" (input)="goal.set(val($event))" (keydown.enter)="addGoal()" placeholder="Add a goal" aria-label="New monthly goal"><button type="button" class="p" (click)="addGoal()">Add</button></div>
       </app-qcard>
 
-      <app-qcard pose="purse" title="Money plan" q="Budget ready-aa?">
+      <app-qcard pose="purse" title="Money plan" q="Is your budget ready?">
         <div class="two">
           @for (x of plan; track x[0]) { <div><label class="f" [for]="'mp' + x[0]">{{ x[1] }}</label><input [id]="'mp' + x[0]" type="number" min="0" inputmode="decimal" [appBind]="id()" [path]="'mp.' + x[0]" placeholder="₹"></div> }
         </div>
         <div class="mini-stats mt">
-          <div style="--k:#ef7f6b"><span>Spent so far</span><b>{{ rs(spent()) }}</b></div>
-          <div style="--k:#3fae7a"><span>Remaining</span><b>{{ rs(remaining()) }}</b></div>
+          <div style="--k:#9d70eb"><span>Spent so far</span><b>{{ rs(spent()) }}</b></div>
+          <div style="--k:#3f82ae"><span>Remaining</span><b>{{ rs(remaining()) }}</b></div>
         </div>
         <p class="muted small">Remaining = income − bills − spent − savings target.</p>
       </app-qcard>
 
-      <app-qcard pose="dumbbell" title="Fitness & wellbeing" q="Body-ku enna promise?">
+      <app-qcard pose="dumbbell" title="Fitness & wellbeing" q="What will you promise your body?">
         <label class="f" for="fw1">Movement goal</label><input id="fw1" [appBind]="id()" path="fw.move">
         <label class="f" for="fw2">Food intention</label><input id="fw2" [appBind]="id()" path="fw.food">
         <label class="f" for="fw3">Sleep intention</label><input id="fw3" [appBind]="id()" path="fw.sleep">
@@ -77,11 +77,11 @@ import { QCardComponent } from '../../shared/ui.components';
         } @else { <p class="empty">Add habits on the Daily page first.</p> }
       </app-qcard>
 
-      <app-qcard pose="trophy" title="Month-end review" q="Biggest win enna?">
+      <app-qcard pose="trophy" title="Month-end review" q="What was your biggest win?">
         @for (x of review; track x[0]) { <label class="f" [for]="'rv' + x[0]">{{ x[1] }}</label><textarea [id]="'rv' + x[0]" rows="2" [appBind]="id()" [path]="'rv.' + x[0]"></textarea> }
       </app-qcard>
 
-      <app-qcard pose="heart" title="Health, cycle & next month" q="Next month enna maathanum?">
+      <app-qcard pose="heart" title="Health, cycle & next month" q="What will you change next month?">
         <label class="f">Period dates this month</label>
         @if (periods().length) { <p>@for (p of periods(); track p.id) { <span class="chip pink">{{ fDM(p.start) }}@if (p.end) { – {{ fDM(p.end) }} }</span> }</p> }
         @else { <p class="empty">None logged in Cycle.</p> }

@@ -43,7 +43,7 @@ type Tab = 'daily' | 'monthly' | 'yearly';
             @if (!isNow()) { <button type="button" class="now" (click)="goToday()">Today</button> }
           </div>
         </div>
-        <app-sprout pose="book" [say]="tab() === 'daily' ? 'Innaiku epdi pochu?' : tab() === 'monthly' ? 'Indha maasam plan?' : 'Big dreams enna?'" />
+        <app-sprout pose="book" [say]="tab() === 'daily' ? 'How was your day?' : tab() === 'monthly' ? 'What is the plan this month?' : 'What are your big dreams?'" />
       </div>
       <div class="dh-tabs" role="tablist" aria-label="Diary pages">
         @for (t of tabs; track t[0]) {

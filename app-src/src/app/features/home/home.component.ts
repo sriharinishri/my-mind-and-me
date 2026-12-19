@@ -42,7 +42,9 @@ export class HomeComponent {
   pose = homePose();
   greeting = (() => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; })();
   name = computed(() => this.store.settings().name);
-  dateLong = fLong(this.t);
+  dayNum = this.t.slice(8);
+  monthYear = new Date(this.t + 'T00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  weekday = fWeekday(this.t);
   quote = QUOTES[Math.floor(diff('2024-01-01', this.t)) % QUOTES.length];
   rs = rs; fDM = fDM;
 
@@ -66,12 +68,12 @@ export class HomeComponent {
   avg(key: keyof DayStats) { const v = this.week().map(d => +d[key]).filter(x => x > 0); return v.length ? round1(v.reduce((a, b) => a + b, 0) / v.length) : 0; }
   total(key: keyof DayStats) { return round1(this.week().reduce((a, d) => a + (+d[key] || 0), 0)); }
   charts = computed(() => [
-    { key: 'tasks', title: 'Tasks done', color: '#2a9b62', note: this.total('tasks') + ' this week', fmt: 'n' },
+    { key: 'tasks', title: 'Tasks done', color: '#2a6e9b', note: this.total('tasks') + ' this week', fmt: 'n' },
     { key: 'mood', title: 'Mood (1–5)', color: '#7c5cd6', note: 'avg ' + this.avg('mood'), fmt: 'n', max: 5 },
     { key: 'water', title: 'Water glasses', color: '#3ea8de', note: 'avg ' + this.avg('water'), fmt: 'n' },
-    { key: 'workout', title: 'Workout minutes', color: '#14a38b', note: this.total('workout') + ' min', fmt: 'n' },
-    { key: 'spend', title: 'Spent', color: '#ef7f6b', note: rs(this.total('spend')) + ' this week', fmt: 'rs' },
-    { key: 'habits', title: 'Habits done', color: '#d96aa7', note: 'avg ' + this.avg('habits') + '%', fmt: '%', max: 100 },
+    { key: 'workout', title: 'Workout minutes', color: '#1769a0', note: this.total('workout') + ' min', fmt: 'n' },
+    { key: 'spend', title: 'Spent', color: '#9d70eb', note: rs(this.total('spend')) + ' this week', fmt: 'rs' },
+    { key: 'habits', title: 'Habits done', color: '#936ad9', note: 'avg ' + this.avg('habits') + '%', fmt: '%', max: 100 },
   ] as { key: keyof DayStats; title: string; color: string; note: string; fmt: any; max?: number }[]);
   sleepBars = computed(() => this.bars('sleep'));
   sleepAvg = computed(() => this.avg('sleep'));

@@ -60,14 +60,14 @@ export function sproutSvg(pose: Pose | string): string {
 
 /** Sprout's question for each menu. */
 export const SPROUT_FOR: Record<string, [Pose, string]> = {
-  diary: ['book', 'Innaiku epdi pochu?'], todo: ['checklist', 'Innaiku enna plan?'], cycle: ['heart', 'Body epdi feel aagudhu?'],
-  events: ['clapper', 'Shoot epdi pochu?'], board: ['star', 'Enna manifest pandra?'], manifest: ['star', 'Enna manifest pandra?'],
-  fitness: ['dumbbell', 'Workout pannitiya?'], money: ['purse', 'Need-a, want-a?'], savings: ['purse', 'Evlo save panna?'],
-  wishlist: ['gift', 'Need-a, want-a?'], gratitude: ['flower', 'Biggest win enna?'], selfcare: ['heart', 'Me-time eduthiya?'],
-  books: ['book', 'Enna padikkura?'], notes: ['quote', 'Enna yosikkura?'], documents: ['book', 'Ellam safe-aa?'],
-  settings: ['book', 'Ellam set-aa?'], more: ['star', 'Enga poganum?'], analytics: ['chart', 'Progress paakalaama?'], menu: ['book', 'Enna add pannalam?'],
+  diary: ['book', 'How was your day?'], todo: ['checklist', 'What is the plan today?'], cycle: ['heart', 'How does your body feel?'],
+  events: ['clapper', 'What is coming up?'], board: ['star', 'What are you manifesting?'], manifest: ['star', 'What are you manifesting?'],
+  fitness: ['dumbbell', 'Did you work out today?'], money: ['purse', 'Need it or want it?'], savings: ['purse', 'How much did you save?'],
+  wishlist: ['gift', 'Need it or want it?'], gratitude: ['flower', 'What was your biggest win?'], selfcare: ['heart', 'Did you take some me-time?'],
+  books: ['book', 'What are you reading?'], notes: ['quote', 'What is on your mind?'], documents: ['book', 'Is everything kept safe?'],
+  settings: ['book', 'All set?'], more: ['star', 'Where to next?'], analytics: ['chart', 'Shall we see your progress?'], menu: ['book', 'What shall we add?'],
 };
 export function homePose(): [Pose, string] {
   const h = new Date().getHours();
-  return h >= 21 || h < 5 ? ['moon', 'Lesson enna? Thoonga poreya?'] : h < 12 ? ['sun', 'Good morning! Aim enna?'] : h < 17 ? ['plate', 'Clean plate saaptiya?'] : ['bottle', 'Water kudichiya?'];
+  return h >= 21 || h < 5 ? ['moon', 'What did today teach you?'] : h < 12 ? ['sun', 'Good morning! What is your aim today?'] : h < 17 ? ['plate', 'Did you eat clean today?'] : ['bottle', 'Did you drink enough water?'];
 }

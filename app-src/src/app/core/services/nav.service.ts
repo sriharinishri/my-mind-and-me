@@ -18,7 +18,7 @@ export class NavService {
   /** Built-in menus plus the ones you made yourself. */
   readonly modules = computed<AppModule[]>(() => [
     ...MODULES,
-    ...this.store.settings().menus.map(m => ({ key: 'menu/' + m.id, label: m.label || 'My menu', desc: 'Your own menu', light: '#eef3e0', dark: '#2f3a1c', icon: '', custom: true })),
+    ...this.store.settings().menus.map(m => ({ key: 'menu/' + m.id, label: m.label || 'My menu', desc: 'Your own menu', light: '#e0ebf3', dark: '#1c2e3a', icon: '', custom: true })),
   ]);
   /** Phones show 6, tablets 8, laptops 10, big screens 12. */
   readonly maxShown = computed(() => { const w = this.width(); return w < 600 ? 6 : w < 900 ? 8 : w < 1200 ? 10 : 12; });

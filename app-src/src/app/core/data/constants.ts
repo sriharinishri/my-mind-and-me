@@ -3,19 +3,19 @@
 export interface Mood { key: string; label: string; color: string; score: number }
 export const MOODS: Mood[] = [
   { key: 'motivated', label: 'Motivated', color: '#7c5cd6', score: 5 },
-  { key: 'great', label: 'Great', color: '#33c4a6', score: 5 },
-  { key: 'happy', label: 'Happy', color: '#f2c94c', score: 5 },
-  { key: 'excited', label: 'Excited', color: '#f08bb8', score: 5 },
-  { key: 'calm', label: 'Calm', color: '#6fb7e8', score: 4 },
-  { key: 'good', label: 'Good', color: '#8fd16a', score: 4 },
-  { key: 'grateful', label: 'Grateful', color: '#e0a92a', score: 4 },
-  { key: 'okay', label: 'Okay', color: '#b9c4cc', score: 3 },
-  { key: 'tired', label: 'Tired', color: '#a58f7a', score: 2 },
-  { key: 'anxious', label: 'Anxious', color: '#f2994a', score: 2 },
-  { key: 'low', label: 'Low', color: '#8a9bb0', score: 2 },
-  { key: 'sad', label: 'Sad', color: '#5b7fbf', score: 1 },
-  { key: 'angry', label: 'Angry', color: '#e0505e', score: 1 },
-  { key: 'bad', label: 'Heavy', color: '#b0476a', score: 1 },
+  { key: 'great', label: 'Great', color: '#5b3fb0', score: 5 },
+  { key: 'happy', label: 'Happy', color: '#9b7fd6', score: 5 },
+  { key: 'excited', label: 'Excited', color: '#b49cf0', score: 5 },
+  { key: 'calm', label: 'Calm', color: '#4fa8de', score: 4 },
+  { key: 'good', label: 'Good', color: '#1d7fbf', score: 4 },
+  { key: 'grateful', label: 'Grateful', color: '#8b6be0', score: 4 },
+  { key: 'okay', label: 'Okay', color: '#a9cde6', score: 3 },
+  { key: 'tired', label: 'Tired', color: '#a9a0c8', score: 2 },
+  { key: 'anxious', label: 'Anxious', color: '#c9b6f2', score: 2 },
+  { key: 'low', label: 'Low', color: '#6fbbe8', score: 2 },
+  { key: 'sad', label: 'Sad', color: '#2b5fa8', score: 1 },
+  { key: 'angry', label: 'Angry', color: '#4b2f8f', score: 1 },
+  { key: 'bad', label: 'Heavy', color: '#352a4a', score: 1 },
 ];
 export const moodOf = (k: string) => MOODS.find(m => m.key === k);
 
@@ -24,17 +24,17 @@ export const INCATS = ['Salary', 'Shoot / freelance', 'Business', 'Gift', 'Refun
 export const SAVECATS = ['Savings account', 'RD / FD', 'Gold', 'Chit', 'Mutual fund', 'Emergency fund', 'Other'];
 export type MoneyKind = 'spend' | 'income' | 'save';
 export const MONEY_KINDS: { key: MoneyKind; label: string; color: string; cats: string[] }[] = [
-  { key: 'spend', label: 'Spent', color: '#ef7f6b', cats: SPEND },
-  { key: 'income', label: 'Income', color: '#3fae7a', cats: INCATS },
-  { key: 'save', label: 'Saved', color: '#9b7fd6', cats: SAVECATS },
+  { key: 'spend', label: 'Spent', color: '#7c5cd6', cats: SPEND },
+  { key: 'income', label: 'Income', color: '#3ea8de', cats: INCATS },
+  { key: 'save', label: 'Saved', color: '#2b5fa8', cats: SAVECATS },
 ];
 
 export const ECATS = ['Birthday', 'Anniversary', 'Shoot', 'Function', 'Reminder', 'Appointment', 'Exam', 'Goal', 'Shopping', 'Bill / renewal', 'Other'];
 export type EventType = 'bd' | 'sh' | 'ev';
 export const EVENT_TYPES: { key: EventType; label: string; color: string }[] = [
-  { key: 'bd', label: 'Birthdays & anniversaries', color: '#ec6f98' },
-  { key: 'sh', label: 'Shoots', color: '#4f9de8' },
-  { key: 'ev', label: 'Events, functions & reminders', color: '#f2b134' },
+  { key: 'bd', label: 'Birthdays & anniversaries', color: '#7c5cd6' },
+  { key: 'sh', label: 'Shoots', color: '#3ea8de' },
+  { key: 'ev', label: 'Events, functions & reminders', color: '#2b5fa8' },
 ];
 export const REMIND_OPTS: [string, string][] = [['', 'No reminder'], ['0', 'On the day'], ['1', '1 day before'], ['2', '2 days before'], ['3', '3 days before'], ['7', '1 week before']];
 

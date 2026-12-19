@@ -27,7 +27,7 @@ import { DOW } from '../core/data/constants';
         @if (sizesDue()) {
           <div class="remind">
             <app-sprout pose="tape" size="xs" />
-            <div><b>Inch tape eduthiya?</b> It is {{ dayName() }}: time for this week's body sizes.</div>
+            <div><b>Time to measure?</b> It is {{ dayName() }}: time for this week's body sizes.</div>
             <a routerLink="/fitness" [queryParams]="{ tab: 'sizes' }" class="btn sm p">Add sizes</a>
             <button type="button" class="sm" (click)="fit.snoozeSizes()">Later</button>
           </div>
