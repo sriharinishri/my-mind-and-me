@@ -115,12 +115,10 @@ export class BookPageComponent {
 
   v = computed(() => {
     const d = this.date(), o = this.o(), s = this.store.settings(), n = dayOfYear(d);
-    const all = this.tasks.all();
     const tasks = [
-      ...all.filter(x => x.doneOn === d || x.doneDates?.[d]).map(x => ({ k: 'done', t: x.t })),
+      ...this.tasks.forDiary(d).map(x => ({ k: this.tasks.isDone(x, d) || x.doneOn === d ? 'done' : 'open', t: x.t })),
       ...this.tasks.movedFrom(d).map(x => ({ k: 'moved', t: x.t })),
-      ...all.filter(x => x.kind === 'daily' && !x.repeat && !x.done && x.date === d).map(x => ({ k: 'open', t: x.t })),
-    ];
+    ].filter((x, i, arr) => arr.findIndex(y => y.t === x.t) === i);
     const meters = ([['Energy', o.energy], ['Stress', o.stress], ['Confidence', o.confidence]] as [string, any][]).filter(m => +m[1] > 0).map(m => ({ l: m[0], v: +m[1] }));
     const rules = this.store.fit().rules, ruleOk = rules.filter(r => o.fit?.rules?.[r.id]).length;
     const health = ([

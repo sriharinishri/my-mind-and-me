@@ -828,3 +828,55 @@ nav.bar a.on::after { display: none; }
 :root[data-theme="pastel"][data-mode="dark"] main::after { background: #1f2c48; }
 :root[data-theme="pastel"] .topbar, :root[data-theme="pastel"] nav.bar { background: color-mix(in srgb, var(--bg) 85%, transparent) !important; backdrop-filter: blur(10px); }
 :root[data-theme="pastel"] .hdate b, :root[data-theme="pastel"] .dh2-title h1 { font-family: Georgia, "Times New Roman", serif; }
+
+/* ---------- saved diary day (read-only, laid out like the form) ---------- */
+.dv-head { position: relative; overflow: hidden; isolation: isolate; text-align: center; padding: 26px 16px 20px; margin-bottom: 14px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.dv-head::before, .dv-head::after { content: ""; position: absolute; z-index: -1; width: 170px; height: 110px; border-radius: 40px; }
+.dv-head::before { top: -40px; left: -40px; background: #ddd3f8; }
+.dv-head::after { bottom: -45px; right: -40px; background: #cdeedd; }
+.dv-brand { font-size: 12px; letter-spacing: 4px; font-weight: 700; color: var(--acc); }
+.dv-head h2 { margin: 6px 0 8px; font: 700 30px/1.15 Georgia, "Times New Roman", serif; color: var(--ink); }
+.dv-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.dv-chips.left { justify-content: flex-start; margin-bottom: 8px; }
+.dv-chips span { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 99px; font-size: 13px; font-weight: 600;
+  background: var(--card); border: 1px solid var(--line); color: var(--ink); }
+.dv-chips i { width: 10px; height: 10px; border-radius: 50%; }
+.dv-a { margin: 4px 0; font-size: 15.5px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.dv-a.none { color: var(--mute); }
+.dv-a small, .refl4 small { display: block; font-size: 12px; font-weight: 700; color: var(--mute); letter-spacing: .3px; }
+.dv-a.lesson { color: var(--acc); }
+.dv-aff { margin: 4px 0; font: italic 18px/1.4 Georgia, serif; color: var(--acc); overflow-wrap: anywhere; }
+.dv-list { list-style: none; margin: 0; padding: 0; }
+.dv-list li { display: flex; align-items: baseline; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--line); overflow-wrap: anywhere; }
+.dv-list li:last-child { border-bottom: 0; }
+.dv-list li b { width: 16px; flex: none; color: var(--mute); }
+.dv-list li.done b { color: var(--acc); }
+.dv-list li.moved, .dv-list li.none { color: var(--mute); }
+.dv-list li em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--mute); white-space: nowrap; }
+.dv-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.dv-facts li { border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; }
+.dv-facts small { display: block; font-size: 11.5px; color: var(--mute); font-weight: 600; }
+.dv-meter { display: grid; grid-template-columns: 86px 1fr 34px; align-items: center; gap: 8px; font-size: 13px; margin: 6px 0; }
+.dv-meter i { height: 8px; border-radius: 99px; background: var(--t5); overflow: hidden; display: block; }
+.dv-meter i b { display: block; height: 100%; border-radius: 99px; background: var(--acc); }
+.dv-meter em { font-style: normal; color: var(--mute); font-size: 12px; }
+.dv .c-refl { margin-top: 14px; }
+
+/* ---------- Pastel theme: every section has its own cover colour (form and saved page) ---------- */
+:root[data-theme="pastel"] { --p-lav: #efe9fc; --p-lav-b: #ddd3f8; --p-mint: #e6f6ee; --p-mint-b: #cdeedd;
+  --p-peach: #fdeee7; --p-peach-b: #fddccf; --p-sky: #e8f0fd; --p-sky-b: #d3e3fc; }
+:root[data-theme="pastel"][data-mode="dark"] { --p-lav: #1f1a33; --p-lav-b: #3a3160; --p-mint: #13241c; --p-mint-b: #2a4a3b;
+  --p-peach: #2a1c16; --p-peach-b: #553629; --p-sky: #151d30; --p-sky-b: #2d3d60; }
+:root[data-theme="pastel"] .qc.c-chal, :root[data-theme="pastel"] .qc.c-man, :root[data-theme="pastel"] .qc.c-refl { background: var(--p-lav) !important; border-color: var(--p-lav-b) !important; }
+:root[data-theme="pastel"] .qc.c-mood, :root[data-theme="pastel"] .qc.c-aff { background: var(--p-peach) !important; border-color: var(--p-peach-b) !important; }
+:root[data-theme="pastel"] .qc.c-fit, :root[data-theme="pastel"] .qc.c-hab { background: var(--p-mint) !important; border-color: var(--p-mint-b) !important; }
+:root[data-theme="pastel"] .qc.c-money, :root[data-theme="pastel"] .qc.c-todo { background: var(--p-sky) !important; border-color: var(--p-sky-b) !important; }
+/* inside coloured cards, inner boxes stay white so writing is easy to read */
+:root[data-theme="pastel"] .qc input, :root[data-theme="pastel"] .qc textarea, :root[data-theme="pastel"] .qc select,
+:root[data-theme="pastel"] .qc .chips label, :root[data-theme="pastel"] .qc .mini-stats > div, :root[data-theme="pastel"] .qc .dv-facts li,
+:root[data-theme="pastel"] .qc .task, :root[data-theme="pastel"] .qc .trow { background: var(--card) !important; }
+/* the saved page: a touch stronger than the form, like the printed cover */
+:root[data-theme="pastel"] .dv .qc { border-width: 2px !important; }
+:root[data-theme="pastel"] .dv-head { background: #fff; }
+:root[data-theme="pastel"][data-mode="dark"] .dv-head { background: var(--card); }

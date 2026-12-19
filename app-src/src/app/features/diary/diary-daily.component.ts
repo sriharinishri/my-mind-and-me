@@ -44,7 +44,8 @@ export class DiaryDailyComponent {
   pickChallenge(t: string) { this.store.patch(this.id(), 'challenge.t', t); }
 
   /* to-do */
-  dayTasks = computed(() => this.tasks.forDay(this.date()));
+  /** Daily, weekly and long-term tasks from To-do, so the diary keeps all of them. */
+  dayTasks = computed(() => this.tasks.forDiary(this.date()));
   moved = computed(() => this.tasks.movedFrom(this.date()));
   editing = signal<Task | null>(null);
 

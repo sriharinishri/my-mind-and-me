@@ -5,7 +5,7 @@ import { dayOfYear, fMonth, fWeekday, parse, shiftMonth, today, yearDays, addDay
 import { Store } from '../../core/services/store.service';
 import { NavService } from '../../core/services/nav.service';
 import { DiaryDailyComponent } from './diary-daily.component';
-import { BookPageComponent } from './book-page.component';
+import { DiaryViewComponent } from './diary-view.component';
 import { DiaryMonthlyComponent } from './diary-monthly.component';
 import { DiaryYearlyComponent } from './diary-yearly.component';
 
@@ -15,7 +15,7 @@ type Tab = 'daily' | 'monthly' | 'yearly';
 @Component({
   selector: 'app-diary',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, BookPageComponent, DiaryDailyComponent, DiaryMonthlyComponent, DiaryYearlyComponent],
+  imports: [RouterLink, DiaryViewComponent, DiaryDailyComponent, DiaryMonthlyComponent, DiaryYearlyComponent],
   template: `
     <!-- header: title, page tabs, and a week strip to jump between days -->
     <header class="dh2">
@@ -74,7 +74,7 @@ type Tab = 'daily' | 'monthly' | 'yearly';
             <span class="muted small">Your finished page</span>
             <button type="button" class="p" (click)="view.set(false)">✎ Edit this day</button>
           </div>
-          <app-book-page [date]="date()" />
+          <app-diary-view [date]="date()" />
         } @else {
           <app-diary-daily [date]="date()" (finished)="showPage()" />
         }

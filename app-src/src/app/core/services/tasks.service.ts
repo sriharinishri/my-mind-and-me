@@ -31,6 +31,13 @@ export class TasksService {
       ? daily.filter(x => x.repeat || (!x.done && (x.date || t) <= t) || x.doneOn === t).sort(taskSort)
       : daily.filter(x => !x.repeat && (x.date === d || x.doneOn === d)).sort(taskSort);
   }
+  /** Everything from To-do that belongs on a diary day: that day's tasks, the week's tasks and open long-term goals. */
+  forDiary(d: string) {
+    const t = today(), wk = weekKey(d);
+    const weekly = this.all().filter(x => x.kind === 'weekly' && (x.week === wk || x.doneOn === d) && (!x.done || x.doneOn === d || x.week === wk));
+    const long = this.all().filter(x => x.kind === 'long' && (x.doneOn === d || (d === t && !x.done)));
+    return [...this.forDay(d), ...weekly.sort(taskSort), ...long.sort(taskSort)];
+  }
   /** Tasks that were not done on d and moved on. */
   movedFrom(d: string) { return this.all().filter(x => (x.moved || []).includes(d) && x.doneOn !== d); }
   doneOn(d: string) { return this.all().filter(x => x.doneOn === d || (x.doneDates || {})[d]); }
