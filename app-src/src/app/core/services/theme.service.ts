@@ -1,6 +1,6 @@
 import { Injectable, signal, effect } from '@angular/core';
 
-export type ThemeKey = 'plum' | 'burgundy';
+export type ThemeKey = 'plum' | 'burgundy' | 'pastel';
 export type Mode = 'light' | 'dark';
 
 export interface Theme {
@@ -14,13 +14,14 @@ export interface Theme {
 export const THEMES: Theme[] = [
   { key: 'plum', label: 'Purple', light: '#5E3A5C', dark: '#c99bc6' },
   { key: 'burgundy', label: 'Red', light: '#6D001A', dark: '#ff5c7a' },
+  { key: 'pastel', label: 'Pastel', light: '#4a3a8a', dark: '#b9a8f0' },
 ];
 
 const LS_THEME = 'my-mind-and-me-theme';
 const LS_MODE = 'my-mind-and-me-mode';
 
 /**
- * Accent colour (Purple or Red) and light / dark mode for this device.
+ * Accent colour (Purple, Red or Pastel) and light / dark mode for this device.
  * The colours live in styles.css under html[data-theme] and html[data-mode].
  */
 @Injectable({ providedIn: 'root' })

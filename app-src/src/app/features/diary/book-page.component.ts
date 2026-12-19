@@ -20,6 +20,7 @@ import { BOOK_CSS } from './book-styles';
   styles: [BOOK_CSS],
   template: `
     <article class="bk-page">
+      <i class="bk-blob b1"></i><i class="bk-blob b2"></i><i class="bk-blob b3"></i><i class="bk-blob b4"></i>
       <header class="bk-head">
         <div>
           <div class="bk-brand">MY MIND &amp; ME · {{ date().slice(0, 4) }}</div>

@@ -5,6 +5,7 @@ import { dayOfYear, fMonth, fWeekday, parse, shiftMonth, today, yearDays, addDay
 import { Store } from '../../core/services/store.service';
 import { NavService } from '../../core/services/nav.service';
 import { DiaryDailyComponent } from './diary-daily.component';
+import { BookPageComponent } from './book-page.component';
 import { DiaryMonthlyComponent } from './diary-monthly.component';
 import { DiaryYearlyComponent } from './diary-yearly.component';
 
@@ -14,7 +15,7 @@ type Tab = 'daily' | 'monthly' | 'yearly';
 @Component({
   selector: 'app-diary',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, DiaryDailyComponent, DiaryMonthlyComponent, DiaryYearlyComponent],
+  imports: [RouterLink, BookPageComponent, DiaryDailyComponent, DiaryMonthlyComponent, DiaryYearlyComponent],
   template: `
     <!-- header: title, page tabs, and a week strip to jump between days -->
     <header class="dh2">
@@ -67,7 +68,17 @@ type Tab = 'daily' | 'monthly' | 'yearly';
     </header>
 
     @switch (tab()) {
-      @case ('daily') { <app-diary-daily [date]="date()" /> }
+      @case ('daily') {
+        @if (view()) {
+          <div class="dview-bar">
+            <span class="muted small">Your finished page</span>
+            <button type="button" class="p" (click)="view.set(false)">✎ Edit this day</button>
+          </div>
+          <app-book-page [date]="date()" />
+        } @else {
+          <app-diary-daily [date]="date()" (finished)="showPage()" />
+        }
+      }
       @case ('monthly') { <app-diary-monthly [month]="month()" /> }
       @case ('yearly') { <app-diary-yearly [year]="year()" /> }
     }
@@ -94,12 +105,18 @@ export class DiaryComponent {
   fMonth = fMonth; fWeekday = fWeekday;
   fDayMonth = (d: string) => parse(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
   todayStr = today();
+  /** Saved days open as the finished page; Edit goes back to the form. */
+  view = signal(false);
+  private syncView() { this.view.set(!!this.store.doc('d-' + this.date()).saved); }
+  showPage() { this.view.set(true); scrollTo({ top: 0, behavior: 'smooth' }); }
   private store = inject(Store);
   /** Monday-to-Sunday strip around the chosen day; a dot marks days with a diary page. */
   week = computed(() => {
     const d = this.date(), dow = (parse(d).getDay() + 6) % 7, docs = this.store.docs();
     return range(addDays(d, -dow), 7).map(x => ({ date: x, n: +x.slice(8), wd: fWeekday(x, 'short').slice(0, 2), long: fWeekday(x) + ' ' + +x.slice(8), has: !!docs['d-' + x] }));
   });
+
+  constructor() { this.syncView(); }
 
   setTab(t: Tab) { this.tab.set(t); this.sync(); }
   step(n: number) {
@@ -114,6 +131,7 @@ export class DiaryComponent {
   openPicker(el: HTMLInputElement) { try { el.showPicker(); } catch { el.focus(); el.click(); } }
   goToday() { this.date.set(today()); this.sync(); }
   private sync() {
+    this.syncView();
     this.router.navigate([], { queryParams: { tab: this.tab() === 'daily' ? null : this.tab(), d: this.date() === today() ? null : this.date() }, replaceUrl: true });
   }
 }

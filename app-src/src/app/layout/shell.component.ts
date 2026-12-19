@@ -29,8 +29,8 @@ import { DOW } from '../core/data/constants';
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
           }
         </button>
-        <a routerLink="/more" class="tb-btn" aria-label="All menus" title="All menus">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+        <a routerLink="/money" class="tb-btn" aria-label="Money tracker" title="Money tracker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13.5" rx="3"/><path d="M2.5 10h19"/><path d="M6 6l9.5-3 1 3"/><circle cx="16.5" cy="14.8" r="1.3" fill="currentColor" stroke="none"/></svg>
         </a>
       </header>
     }

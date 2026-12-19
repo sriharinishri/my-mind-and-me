@@ -20,6 +20,9 @@
   --acc: #c99bc6; --t3: #a3688e; --t4: #7a4a6c;
 }
 :root[data-mode="dark"][data-theme="burgundy"] { --acc: #ff5c7a; --t3: #c23a55; --t4: #8f2a40; }
+/* Pastel: like the diary cover, deep purple with lavender, mint, peach and sky */
+:root[data-theme="pastel"] { --acc: #4a3a8a; --t3: #7fa9e8; --t4: #7cc9a2; --ink: #2f2552; --lav: #f6f3fd; --t5: #ece8f6; --line: #e4def3; }
+:root[data-mode="dark"][data-theme="pastel"] { --acc: #b9a8f0; --t3: #8fb6f0; --t4: #86cfa8; --ink: #f2effb; --lav: #15121f; --t5: #2a2540; --line: #2a2540; }
 /* every older colour name points at the accent or at the two text colours */
 :root, :root[data-theme], :root[data-mode] {
   --pri: var(--acc); --pri2: var(--acc); --pur: var(--acc); --sky: var(--acc);
@@ -805,3 +808,23 @@ nav.bar a.on::after { display: none; }
 @media (max-width: 1099px) { .refl4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .dcols, .refl4 { grid-template-columns: 1fr; } }
 .mini-stats > div { background: var(--card) !important; border: 1px solid var(--line) !important; }
+
+/* ---------- Diary: Save my day, finished page ---------- */
+.dsave { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 18px 0 8px; text-align: center; }
+.dsave .big { min-height: 52px; padding: 0 34px; font-size: 17px; border-radius: 99px; }
+.dview-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 880px; margin: 0 auto 12px; }
+.mini-stats.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Pastel theme: soft corner shapes behind the page, like the diary cover */
+:root[data-theme="pastel"] body::before, :root[data-theme="pastel"] body::after,
+:root[data-theme="pastel"] main::before, :root[data-theme="pastel"] main::after { content: ""; position: fixed; z-index: -1; border-radius: 60px; pointer-events: none; }
+:root[data-theme="pastel"] body::before { top: -60px; left: -60px; width: 300px; height: 210px; background: #ddd3f8; }
+:root[data-theme="pastel"] body::after { top: -50px; right: -70px; width: 280px; height: 190px; background: #cdeedd; }
+:root[data-theme="pastel"] main::before { bottom: -70px; left: -60px; width: 290px; height: 200px; background: #fddccf; }
+:root[data-theme="pastel"] main::after { bottom: -60px; right: -60px; width: 270px; height: 190px; background: #d3e3fc; }
+:root[data-theme="pastel"][data-mode="dark"] body::before { background: #2b2450; }
+:root[data-theme="pastel"][data-mode="dark"] body::after { background: #1d3a2e; }
+:root[data-theme="pastel"][data-mode="dark"] main::before { background: #43291f; }
+:root[data-theme="pastel"][data-mode="dark"] main::after { background: #1f2c48; }
+:root[data-theme="pastel"] .topbar, :root[data-theme="pastel"] nav.bar { background: color-mix(in srgb, var(--bg) 85%, transparent) !important; backdrop-filter: blur(10px); }
+:root[data-theme="pastel"] .hdate b, :root[data-theme="pastel"] .dh2-title h1 { font-family: Georgia, "Times New Roman", serif; }

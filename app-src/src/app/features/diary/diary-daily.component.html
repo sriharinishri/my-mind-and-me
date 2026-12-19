@@ -76,20 +76,13 @@
   </app-qcard>
 
   <!-- Money -->
-  <app-qcard pose="purse" title="Money today" q="Need it or want it?" class="c-money">
-    <a qc-action routerLink="/money" class="link">Money ›</a>
-    <div class="mini-stats">
-      @for (k of kinds; track k.key) { <div [style.--k]="k.color"><span>{{ k.label }}</span><b>{{ rs(dayTotals()[k.key]) }}</b></div> }
+  <app-qcard pose="purse" title="Money" q="Spent and saved today" class="c-money">
+    <a qc-action routerLink="/money" class="link">Money tracker ›</a>
+    <div class="mini-stats two-up">
+      <div><span>Spent today</span><b>{{ rs(dayTotals()['spend']) }}</b></div>
+      <div><span>Saved today</span><b>{{ rs(dayTotals()['save']) }}</b></div>
     </div>
-    @if (dayMoney().length) {
-      <ul class="list">
-        @for (x of dayMoney(); track x.id) {
-          <li><span><i class="dot" [style.background]="kindLabel(x).color"></i>{{ x.label }} <small class="muted">{{ x.cat }}@if (x.need) { · {{ x.need }} }</small></span>
-            <span><b>{{ rs(x.amt) }}</b><button type="button" class="x" (click)="store.del(x.id)" [attr.aria-label]="'Delete ' + x.label">×</button></span></li>
-        }
-      </ul>
-    }
-    <app-money-add [date]="date()" />
+    <p class="muted small">Add what you spend or save in the <a routerLink="/money">Money tracker</a>; it shows up here.</p>
   </app-qcard>
 
 </div>
@@ -155,5 +148,11 @@
       <div class="rf"><label class="f" for="r5">Change yourself</label><textarea id="r5" rows="4" [appBind]="id()" path="change" placeholder="What will I do differently tomorrow?"></textarea></div>
     </div>
   </app-qcard>
+
+<!-- finish the day: show the finished page -->
+<div class="dsave">
+  <button type="button" class="p big" (click)="finish()">Save my day ✓</button>
+  <span class="muted small">Everything saves as you type. This shows your finished diary page.</span>
+</div>
 
 @if (editing(); as t) { <app-task-edit [task]="t" (closed)="editing.set(null)" /> }

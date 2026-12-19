@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Store } from '../../core/services/store.service';
 import { TasksService } from '../../core/services/tasks.service';
-import { MoneyService, kindOf } from '../../core/services/money.service';
+import { MoneyService } from '../../core/services/money.service';
 import { FitnessService } from '../../core/services/fitness.service';
-import { CHALLENGES, HABITS, MONEY_KINDS, WTYPES } from '../../core/data/constants';
+import { CHALLENGES, HABITS, WTYPES } from '../../core/data/constants';
 import { Task } from '../../core/data/models';
 import { rs, uid } from '../../core/util/format';
 import { today } from '../../core/util/dates';
@@ -12,14 +12,13 @@ import { BindDirective } from '../../shared/bind.directive';
 import { MoodPickerComponent, QCardComponent, RatingComponent } from '../../shared/ui.components';
 import { TaskAddComponent } from '../../shared/task-add.component';
 import { TaskRowComponent } from '../../shared/task-row.component';
-import { MoneyAddComponent } from '../../shared/money-add.component';
 import { TaskEditComponent } from '../todo/task-edit.component';
 
 /** The daily diary page: one question card per part of the day. */
 @Component({
   selector: 'app-diary-daily',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, BindDirective, MoodPickerComponent, QCardComponent, RatingComponent, TaskAddComponent, TaskRowComponent, MoneyAddComponent, TaskEditComponent],
+  imports: [RouterLink, BindDirective, MoodPickerComponent, QCardComponent, RatingComponent, TaskAddComponent, TaskRowComponent, TaskEditComponent],
   templateUrl: './diary-daily.component.html',
 })
 export class DiaryDailyComponent {
@@ -29,6 +28,9 @@ export class DiaryDailyComponent {
   fit = inject(FitnessService);
 
   date = input.required<string>();
+  /** Fired by "Save my day": the Diary then shows the finished page. */
+  finished = output<void>();
+  finish() { this.store.patch(this.id(), 'saved', true); this.finished.emit(); }
   id = computed(() => 'd-' + this.date());
   o = computed(() => this.store.doc(this.id()));
   s = computed(() => this.store.settings());
@@ -80,8 +82,6 @@ export class DiaryDailyComponent {
   /* money */
   dayMoney = computed(() => this.money.on(this.date()));
   dayTotals = computed(() => this.money.totals(this.dayMoney()));
-  kinds = MONEY_KINDS;
-  kindLabel = (x: any) => MONEY_KINDS.find(k => k.key === kindOf(x))!;
   rs = rs;
 
 
