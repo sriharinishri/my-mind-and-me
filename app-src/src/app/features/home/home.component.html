@@ -5,20 +5,27 @@
   </div>
 </app-hero>
 
+<!-- Instagram-style shortcuts -->
+<nav class="stories" aria-label="Shortcuts">
+  @for (s of stories; track s.to) {
+    <a class="story" [routerLink]="s.to"><span class="ring"><span><app-sticker [name]="s.st" /></span></span>{{ s.label }}</a>
+  }
+</nav>
+
 <!-- Today in numbers -->
 <div class="tiles">
-  <a routerLink="/todo" class="tile" style="--k:#2a6e9b"><span>Tasks today</span><b>{{ doneCount() }}/{{ todayTasks().length }}</b></a>
-  <div class="tile" style="--k:#5b6bd6"><span>Sleep</span><b>{{ o().sleep ? o().sleep + ' h' : '–' }}</b></div>
-  <div class="tile" style="--k:#3ea8de"><span>Water</span><b>{{ +o().water || 0 }} 🥛</b></div>
-  <div class="tile" style="--k:#7c5cd6"><span>Mood</span><b>{{ mood()?.label || '–' }}</b></div>
-  <a routerLink="/money" class="tile" style="--k:#9d70eb"><span>Spent today</span><b>{{ rs(todayTotals().spend) }}</b></a>
+  <a routerLink="/todo" class="tile" style="--k:#2a6e9b"><app-sticker name="clipboard" /><span>Tasks today</span><b>{{ doneCount() }}/{{ todayTasks().length }}</b></a>
+  <div class="tile" style="--k:#5b6bd6"><app-sticker name="moon" /><span>Sleep</span><b>{{ o().sleep ? o().sleep + ' h' : '–' }}</b></div>
+  <div class="tile" style="--k:#3ea8de"><app-sticker name="glass" /><span>Water</span><b>{{ +o().water || 0 }} of {{ waterGoal }}</b></div>
+  <div class="tile" style="--k:#7c5cd6"><app-sticker name="heart" /><span>Mood</span><b>{{ mood()?.label || '–' }}</b></div>
+  <a routerLink="/money" class="tile" style="--k:#9d70eb"><app-sticker name="coin" /><span>Spent today</span><b>{{ rs(todayTotals().spend) }}</b></a>
 </div>
 
 <app-home-week [week]="week()" [today]="t" [tasksDone]="doneCount()" [tasksTotal]="todayTasks().length" [month]="monthTotals()" />
 
 <div class="dash">
   <!-- Quick to-do: saves into the To-do menu -->
-  <app-qcard pose="checklist" title="Quick to-do" [q]="openTasks().length ? openTasks().length + ' left for today' : 'What is the plan today?'" class="wide">
+  <app-qcard pose="checklist" title="Quick to-do" sticker="pencil" [q]="openTasks().length ? openTasks().length + ' left for today' : 'What is the plan today?'" class="wide">
     <a qc-action routerLink="/todo" class="link">All tasks ›</a>
     <app-task-add kind="daily" />
     <div class="tlist">
@@ -29,12 +36,12 @@
   </app-qcard>
 
   <!-- Mood -->
-  <app-qcard pose="heart" title="How are you feeling?" q="How is your mood right now?">
+  <app-qcard pose="heart" title="How are you feeling?" sticker="sparkles" q="How is your mood right now?">
     <app-mood-picker [docId]="id" />
   </app-qcard>
 
   <!-- Sleep -->
-  <app-qcard pose="pillow" title="Sleep" [q]="sleepAvg() ? 'Average ' + sleepAvg() + ' h this week' : 'Did you sleep well?'">
+  <app-qcard pose="pillow" title="Sleep" sticker="moon" [q]="sleepAvg() ? 'Average ' + sleepAvg() + ' h this week' : 'Did you sleep well?'">
     <div class="row add">
       <label class="f" for="h-sleep" style="margin:0">Last night</label>
       <input id="h-sleep" type="number" step="0.5" min="0" max="24" inputmode="decimal" [appBind]="id" path="sleep" placeholder="Hours" class="w6">
@@ -44,7 +51,7 @@
   </app-qcard>
 
   <!-- Weight goal -->
-  <app-qcard pose="scale" title="Weight goal" [q]="goal().target ? (goal().toGo > 0 ? goal().toGo + ' kg to go. You can do it!' : 'Goal reached! 🎉') : 'What weight are you aiming for?'">
+  <app-qcard pose="scale" title="Weight goal" sticker="scale" [q]="goal().target ? (goal().toGo > 0 ? goal().toGo + ' kg to go. You can do it!' : 'Goal reached! 🎉') : 'What weight are you aiming for?'">
     <a qc-action routerLink="/fitness" [queryParams]="{ tab: 'weight' }" class="link">Weight ›</a>
     <div class="wgoal">
       <div><span>Start</span><b>{{ goal().start || '–' }}</b></div>
@@ -63,24 +70,37 @@
       <input type="number" step="0.1" min="0" inputmode="decimal" [value]="kg()" (input)="kg.set(val($event))" (keydown.enter)="weighIn()" placeholder="Today's weight, kg" aria-label="Today's weight in kg">
       <button type="button" class="p" (click)="weighIn()">Weigh in</button>
     </div>
-    @if (weightBars().length > 1) { <app-bar-chart [data]="weightBars()" color="#5b6475" [height]="130" title="Recent weigh-ins" /> }
+    @if (weightBars().length > 1) { <app-bar-chart [data]="weightBars()" color="#5b3fb0" [height]="130" title="Recent weigh-ins" /> }
+  </app-qcard>
+
+  <!-- Water: tap a glass to log it -->
+  <app-qcard pose="bottle" title="Water" sticker="bottle" [q]="waterLeft() > 0 ? 'You need ' + waterLeft() + ' more ' + (waterLeft() === 1 ? 'glass' : 'glasses') + ' today' : 'Goal done! Well hydrated 💙'">
+    <div class="wcard">
+      <div class="wglasses" role="group" aria-label="Glasses of water today">
+        @for (g of glassList; track g) {
+          <button type="button" class="wg" [class.on]="g <= water()" (click)="setWater(g === water() ? g - 1 : g)" [attr.aria-label]="'Glass ' + g + (g <= water() ? ', done' : '')" [attr.aria-pressed]="g <= water()">
+            <app-sticker [name]="g <= water() ? 'glass' : 'glass-empty'" />
+          </button>
+        }
+      </div>
+      <div class="wfoot">
+        <app-sticker name="drop" [size]="44" />
+        <div class="wnum"><b>{{ water() }}</b> of {{ waterGoal }} glasses<div class="gtrack"><i [style.width.%]="water() / waterGoal * 100"></i></div></div>
+        <button type="button" class="sm" (click)="setWater(water() - 1)" aria-label="One glass less">−</button>
+        <button type="button" class="sm p" (click)="setWater(water() + 1)" aria-label="One glass more">+ Glass</button>
+      </div>
+    </div>
   </app-qcard>
 
   <!-- Body & food -->
-  <app-qcard pose="bottle" title="Body & food" q="Did you drink enough water?">
-    <label class="check big"><input type="checkbox" [appBind]="id" path="clean"><span>🥗 Ate clean today</span></label>
-    <label class="check big"><input type="checkbox" [appBind]="id" path="gym"><span>💪 Moved my body</span></label>
-    <div class="water">
-      <button type="button" class="sm" (click)="water(-1)" aria-label="One glass less">−</button>
-      <span class="glasses">@for (g of [1,2,3,4,5,6,7,8]; track g) { <i [class.on]="g <= (+o().water || 0)"></i> }</span>
-      <b>{{ +o().water || 0 }}</b>
-      <button type="button" class="sm" (click)="water(1)" aria-label="One glass more">+</button>
-    </div>
+  <app-qcard pose="plate" title="Body & food" sticker="salad" q="Did you eat clean and move today?">
+    <label class="check big"><app-sticker name="apple" [size]="30" /><input type="checkbox" [appBind]="id" path="clean"><span>Ate clean today</span></label>
+    <label class="check big"><app-sticker name="dumbbell" [size]="30" /><input type="checkbox" [appBind]="id" path="gym"><span>Moved my body</span></label>
     @if (fit.stats().streak) { <p class="ok small">🔥 {{ fit.stats().streak }}-day movement streak</p> }
   </app-qcard>
 
   <!-- Money -->
-  <app-qcard pose="purse" title="Money this month" q="Need it or want it?">
+  <app-qcard pose="purse" title="Money this month" sticker="piggy" q="Need it or want it?">
     <a qc-action routerLink="/money" class="link">Money ›</a>
     <div class="mini-stats">
       <div style="--k:#3f82ae"><span>Income</span><b>{{ rs(monthTotals().income) }}</b></div>
@@ -91,7 +111,7 @@
   </app-qcard>
 
   <!-- Cycle -->
-  <app-qcard pose="heart" title="Cycle" [q]="cyc().day ? 'Cycle day ' + cyc().day : 'How does your body feel?'">
+  <app-qcard pose="heart" title="Cycle" sticker="flower" [q]="cyc().day ? 'Cycle day ' + cyc().day : 'How does your body feel?'">
     <a qc-action routerLink="/cycle" class="link">Cycle ›</a>
     @if (cyc().has) {
       <p>Next period around <b>{{ fDM(cyc().next!) }}</b>
@@ -101,7 +121,7 @@
   </app-qcard>
 
   <!-- Coming up -->
-  <app-qcard pose="bell" title="Coming up" q="What is coming up?">
+  <app-qcard pose="bell" title="Coming up" sticker="cake" q="What is coming up?">
     <a qc-action routerLink="/events" class="link">Events ›</a>
     @for (r of events.due(); track r.key) {
       <div class="remind inline"><b>🔔 {{ r.e.title }}</b> · {{ events.label(r) }}<button type="button" class="x" (click)="events.dismiss(r.key)" aria-label="Dismiss reminder">×</button></div>
@@ -114,7 +134,7 @@
   </app-qcard>
 
   <!-- Habits -->
-  <app-qcard pose="flower" title="Habits today" q="Small steps count!">
+  <app-qcard pose="flower" title="Habits today" sticker="star" q="Small steps count!">
     @for (r of routine(); track r.id) {
       <label class="check"><input type="checkbox" [appBind]="id" [path]="'routine.' + r.id"><span>{{ r.t }}</span></label>
     } @empty { <p class="empty">Add habits from the Diary page.</p> }

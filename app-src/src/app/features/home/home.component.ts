@@ -20,13 +20,14 @@ import { MoneyAddComponent } from '../../shared/money-add.component';
 import { BarChartComponent, Bar } from '../../shared/bar-chart.component';
 import { TaskEditComponent } from '../todo/task-edit.component';
 import { HomeWeekComponent } from './home-week.component';
+import { StickerComponent } from '../../shared/stickers/sticker.component';
 import { homePose } from '../../shared/sprout/sprout-art';
 
 /** Home dashboard: today at a glance, quick add, and this week's charts. */
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, BindDirective, HeroComponent, QCardComponent, MoodPickerComponent, TaskAddComponent, TaskRowComponent, MoneyAddComponent, BarChartComponent, TaskEditComponent, HomeWeekComponent],
+  imports: [RouterLink, BindDirective, HeroComponent, QCardComponent, MoodPickerComponent, TaskAddComponent, TaskRowComponent, MoneyAddComponent, BarChartComponent, TaskEditComponent, HomeWeekComponent, StickerComponent],
   templateUrl: './home.component.html',
 })
 export class HomeComponent {
@@ -50,6 +51,12 @@ export class HomeComponent {
   weekday = fWeekday(this.t);
   quote = QUOTES[Math.floor(diff('2024-01-01', this.t)) % QUOTES.length];
   rs = rs; fDM = fDM;
+  stories = [
+    { to: '/diary', label: 'Diary', st: 'book' }, { to: '/todo', label: 'To-do', st: 'clipboard' },
+    { to: '/cycle', label: 'Cycle', st: 'flower' }, { to: '/events', label: 'Events', st: 'calendar' },
+    { to: '/money', label: 'Money', st: 'piggy' }, { to: '/fitness', label: 'Fitness', st: 'dumbbell' },
+    { to: '/board', label: 'Vision', st: 'sparkles' }, { to: '/analytics', label: 'Insights', st: 'target' },
+  ];
 
   /* to-do */
   todayTasks = computed(() => this.tasks.forDay(this.t));
@@ -61,7 +68,11 @@ export class HomeComponent {
   mood = computed(() => this.moodSvc.of(this.o().mood));
   monthTotals = computed(() => this.money.totals(this.money.on(this.t.slice(0, 7))));
   todayTotals = computed(() => this.money.totals(this.money.on(this.t)));
-  water(n: number) { this.store.patch(this.id, 'water', Math.max(0, (+this.o().water || 0) + n)); }
+  waterGoal = 8;
+  glassList = [1, 2, 3, 4, 5, 6, 7, 8];
+  water = computed(() => +this.o().water || 0);
+  waterLeft = computed(() => Math.max(0, this.waterGoal - this.water()));
+  setWater(n: number) { this.store.patch(this.id, 'water', Math.max(0, Math.min(20, n))); }
 
   /* last 7 days, for the charts */
   week = computed<DayStats[]>(() => { this.store.docs(); return range(addDays(this.t, -6), 7).map(d => this.insights.day(d)); });

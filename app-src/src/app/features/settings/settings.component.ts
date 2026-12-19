@@ -1,12 +1,15 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { Store } from '../../core/services/store.service';
+import { AuthService } from '../../core/services/auth.service';
+import { SyncService } from '../../core/services/sync.service';
 import { EventsService } from '../../core/services/events.service';
 import { today } from '../../core/util/dates';
 import { BindDirective } from '../../shared/bind.directive';
 import { HeroComponent } from '../../shared/ui.components';
 import { SPROUT_FOR } from '../../shared/sprout/sprout-art';
 
-/** Name, backup / restore, install and notifications. */
+/** Account and sync, name, backup / restore, install and notifications. */
 @Component({
   selector: 'app-settings',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -14,6 +17,34 @@ import { SPROUT_FOR } from '../../shared/sprout/sprout-art';
   template: `
     <app-hero title="Settings" sub="Make it yours." [pose]="sp[0]" [say]="sp[1]" />
     <div class="grid c2">
+      <!-- account and cloud sync -->
+      <section class="card account">
+        <h3>My account</h3>
+        @if (auth.user(); as u) {
+          <div class="acc">
+            @if (u.photo) { <img [src]="u.photo" alt="" referrerpolicy="no-referrer"> } @else { <span class="acc-av">{{ (u.name || u.email || u.phone || '?')[0].toUpperCase() }}</span> }
+            <div><b>{{ u.name || 'Signed in' }}</b><span>{{ u.email || u.phone }}</span></div>
+          </div>
+          <p class="small"><span class="chip lo">☁ {{ sync.status() || 'Connecting…' }}</span></p>
+          <p class="muted small">Every entry is saved to your account and shows up on every phone and laptop you sign in on, even after working offline.</p>
+          <div class="row">
+            <button type="button" (click)="signOut(false)">Sign out</button>
+            @if (confirmClear()) {
+              <button type="button" class="danger" (click)="signOut(true)">Yes, sign out and remove from this device</button>
+              <button type="button" (click)="confirmClear.set(false)">Cancel</button>
+            } @else {
+              <button type="button" class="danger" (click)="confirmClear.set(true)">Sign out and remove from this device</button>
+            }
+          </div>
+          <p class="muted small">Removing from this device does not delete anything from your account.</p>
+        } @else if (auth.configured) {
+          <p class="muted small">You are using the app without an account, so entries stay on this device only. Sign in to save them to your account and use them everywhere. What you wrote here will be uploaded.</p>
+          <button type="button" class="p" (click)="goLogin()">Sign in or create an account</button>
+        } @else {
+          <p class="muted small">Online accounts are not switched on yet, so entries are saved on this device only. Download a backup now and then.</p>
+        }
+      </section>
+
       <section class="card">
         <h3>Personalise</h3>
         <label class="f" for="st-n">Your name</label>
@@ -31,7 +62,7 @@ import { SPROUT_FOR } from '../../shared/sprout/sprout-art';
       </section>
       <section class="card">
         <h3>Backup</h3>
-        <p class="muted small">Your entries are saved in this browser on this device only. Download a backup now and then, and restore it on a new phone or computer.</p>
+        <p class="muted small">Download a copy of everything as a file, and restore it any time.</p>
         <div class="row">
           <button type="button" class="p" (click)="backup()">Download backup</button>
           <label class="btn" for="restore">Restore from backup</label>
@@ -44,6 +75,17 @@ import { SPROUT_FOR } from '../../shared/sprout/sprout-art';
 })
 export class SettingsComponent {
   store = inject(Store);
+  auth = inject(AuthService);
+  sync = inject(SyncService);
+  private router = inject(Router);
+  confirmClear = signal(false);
+
+  async signOut(clear: boolean) {
+    await this.auth.signOut();
+    if (clear) this.store.clearDevice();
+    this.router.navigateByUrl('/login');
+  }
+  goLogin() { this.auth.signOut(); this.router.navigateByUrl('/login'); }
   events = inject(EventsService);
   sp = SPROUT_FOR['settings'];
   msg = signal('');

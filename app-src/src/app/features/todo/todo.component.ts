@@ -4,6 +4,7 @@ import { Kind, Task } from '../../core/data/models';
 import { LONGSUGG } from '../../core/data/constants';
 import { addDays, fDM, fLong, today, weekKey } from '../../core/util/dates';
 import { HeroComponent } from '../../shared/ui.components';
+import { StickerComponent } from '../../shared/stickers/sticker.component';
 import { TaskAddComponent } from '../../shared/task-add.component';
 import { TaskRowComponent } from '../../shared/task-row.component';
 import { TaskEditComponent } from './task-edit.component';
@@ -15,16 +16,17 @@ type Tab = 'daily' | 'weekly' | 'long' | 'history';
 @Component({
   selector: 'app-todo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [HeroComponent, TaskAddComponent, TaskRowComponent, TaskEditComponent],
+  imports: [HeroComponent, TaskAddComponent, TaskRowComponent, TaskEditComponent, StickerComponent],
   template: `
-    <app-hero title="To-do" sub="Unfinished tasks move to the next day by themselves." [pose]="sp[0]" [say]="sp[1]" />
-
-    <div class="tiles">
-      <div class="tile" style="--k:#2a6e9b"><span>Done today</span><b>{{ doneToday() }}</b></div>
-      <div class="tile" style="--k:#4f9de8"><span>Left today</span><b>{{ leftToday() }}</b></div>
-      <div class="tile" style="--k:#8550e0"><span>High priority</span><b>{{ high() }}</b></div>
-      <div class="tile" style="--k:#6d2ae0"><span>Carried over</span><b>{{ carried().length }}</b></div>
-    </div>
+    <app-hero title="To-do" sub="Unfinished tasks move to the next day by themselves." [pose]="sp[0]" [say]="sp[1]">
+      <!-- today's numbers, inside the header -->
+      <div class="hstats">
+        <div><app-sticker name="clipboard" /><b>{{ doneToday() }}</b><span>Done today</span></div>
+        <div><app-sticker name="pencil" /><b>{{ leftToday() }}</b><span>Left today</span></div>
+        <div><app-sticker name="star" /><b>{{ high() }}</b><span>High priority</span></div>
+        <div><app-sticker name="calendar" /><b>{{ carried().length }}</b><span>Carried over</span></div>
+      </div>
+    </app-hero>
 
     <div class="seg tabs" role="tablist" aria-label="Task lists">
       @for (t of tabs; track t[0]) { <button type="button" role="tab" [attr.aria-selected]="tab() === t[0]" [class.on]="tab() === t[0]" (click)="tab.set(t[0])">{{ t[1] }}</button> }

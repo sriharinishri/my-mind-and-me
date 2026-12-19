@@ -1,7 +1,8 @@
 import { Routes } from '@angular/router';
+import { authGuard, loginGuard } from './core/guards/auth.guard';
 
-/** One route per menu. Each page loads only when it is opened. */
-export const routes: Routes = [
+/** One route per menu. Each page loads only when it is opened. All menus need sign-in once Firebase is set up. */
+const pages: Routes = [
   { path: '', loadComponent: () => import('./features/home/home.component').then(m => m.HomeComponent) },
   { path: 'diary', loadComponent: () => import('./features/diary/diary.component').then(m => m.DiaryComponent) },
   { path: 'book', loadComponent: () => import('./features/diary/book.component').then(m => m.BookComponent) },
@@ -23,5 +24,10 @@ export const routes: Routes = [
   { path: 'menu/:id', loadComponent: () => import('./features/lists/list-page.component').then(m => m.ListPageComponent) },
   { path: 'more', loadComponent: () => import('./features/more/more.component').then(m => m.MoreComponent) },
   { path: 'settings', loadComponent: () => import('./features/settings/settings.component').then(m => m.SettingsComponent) },
+];
+
+export const routes: Routes = [
+  { path: 'login', canActivate: [loginGuard], loadComponent: () => import('./features/login/login.component').then(m => m.LoginComponent) },
+  { path: '', canActivateChild: [authGuard], children: pages },
   { path: '**', redirectTo: '' },
 ];

@@ -10,7 +10,7 @@
       <div class="tile" style="--k:#1769a0"><span>Movement streak</span><b>{{ fit.stats().streak }} d</b></div>
       <div class="tile" style="--k:#1769a0"><span>This week</span><b>{{ fit.stats().wkDays }} days</b><small>{{ fit.stats().wkMin }} min</small></div>
       <div class="tile" style="--k:#3f82ae"><span>Diet days this month</span><b>{{ f().rules.length ? fit.stats().dietDays : '–' }}</b></div>
-      <div class="tile" style="--k:#5b6475"><span>Weight</span><b>{{ last() ? last()!.kg + ' kg' : '–' }}</b></div>
+      <div class="tile" style="--k:#5b3fb0"><span>Weight</span><b>{{ last() ? last()!.kg + ' kg' : '–' }}</b></div>
     </div>
     <app-date-nav [date]="date()" (changed)="date.set($event)" />
     <div class="dgrid">

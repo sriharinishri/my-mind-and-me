@@ -2,6 +2,21 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, output, si
 import { DomSanitizer } from '@angular/platform-browser';
 import { NavService } from '../core/services/nav.service';
 import { SproutComponent } from './sprout/sprout.component';
+import { StickerComponent } from './stickers/sticker.component';
+
+/** Which sticker goes in the top card of each menu. */
+const PAGE_STICKER: Record<string, string> = {
+  todo: 'clipboard', cycle: 'flower', events: 'cake', board: 'sparkles', fitness: 'dumbbell', money: 'piggy', analytics: 'target',
+  manifest: 'star', gratitude: 'heart', selfcare: 'sun', notes: 'pencil', savings: 'coin', wishlist: 'heart', books: 'book',
+  documents: 'clipboard', more: 'sparkles', settings: 'cloud', diary: 'book',
+};
+
+/** Which sticker goes with each Sprout pose. */
+const POSE_STICKER: Record<string, string> = {
+  sun: 'sun', star: 'star', bottle: 'bottle', plate: 'salad', purse: 'piggy', clapper: 'camera', moon: 'moon', pillow: 'pillow',
+  trophy: 'star', book: 'book', heart: 'heart', tape: 'tape', dumbbell: 'dumbbell', flag: 'target', thought: 'cloud',
+  checklist: 'clipboard', flower: 'flower', quote: 'pencil', camera: 'camera', bell: 'bell', scale: 'scale', chart: 'target', gift: 'cake',
+};
 import { ICONS } from '../core/data/modules';
 import { MoodFeel, MoodService } from '../core/services/mood.service';
 import { BindDirective } from './bind.directive';
@@ -24,7 +39,7 @@ export class IconComponent {
 @Component({
   selector: 'app-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SproutComponent],
+  imports: [SproutComponent, StickerComponent],
   template: `
     <section class="hero">
       <div class="ht">
@@ -36,6 +51,7 @@ export class IconComponent {
         <ng-content />
       </div>
       <app-sprout [pose]="pose()" [say]="say()" />
+      @if (stk()) { <app-sticker class="hero-stk" [name]="stk()" [tilt]="true" /> }
     </section>
   `,
 })
@@ -47,13 +63,16 @@ export class HeroComponent {
   pose = input('book');
   say = input('');
   back = input(true);
+  /** Sticker in the card corner; picked from the menu unless given ("none" hides it). */
+  sticker = input('');
+  stk = computed(() => this.sticker() === 'none' ? '' : this.sticker() || PAGE_STICKER[this.nav.section().key] || '');
 }
 
 /** A question card: Sprout asks, you answer below. */
 @Component({
   selector: 'app-qcard',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SproutComponent],
+  imports: [SproutComponent, StickerComponent],
   host: { class: 'qc' },
   template: `
     <header>
@@ -64,10 +83,14 @@ export class HeroComponent {
       </div>
       <ng-content select="[qc-action]" />
     </header>
+    @if (stk()) { <app-sticker class="qc-stk" [name]="stk()" [tilt]="true" /> }
     <ng-content />
   `,
 })
 export class QCardComponent {
+  /** Cute sticker in the top corner; picked from the topic (pose) unless given. Use "none" for no sticker. */
+  sticker = input('');
+  stk = computed(() => this.sticker() === 'none' ? '' : this.sticker() || POSE_STICKER[this.pose()] || '');
   pose = input('book');
   title = input('');
   q = input('');

@@ -3,7 +3,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CycleService } from '../../core/services/cycle.service';
 import { DAYLINES } from '../../core/data/constants';
 import { dayOfYear, fDiary, fMonth, shiftMonth, today, yearDays, addDays } from '../../core/util/dates';
-import { SproutComponent } from '../../shared/sprout/sprout.component';
+import { StickerComponent } from '../../shared/stickers/sticker.component';
 import { NavService } from '../../core/services/nav.service';
 import { DiaryDailyComponent } from './diary-daily.component';
 import { DiaryMonthlyComponent } from './diary-monthly.component';
@@ -11,47 +11,45 @@ import { DiaryYearlyComponent } from './diary-yearly.component';
 
 type Tab = 'daily' | 'monthly' | 'yearly';
 
-/** Diary: purple hero with the date and day controls, then the daily / monthly / yearly page. */
+/** Diary: a slim bar with the date and day controls, then the daily / monthly / yearly page. */
 @Component({
   selector: 'app-diary',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, SproutComponent, DiaryDailyComponent, DiaryMonthlyComponent, DiaryYearlyComponent],
+  imports: [RouterLink, StickerComponent, DiaryDailyComponent, DiaryMonthlyComponent, DiaryYearlyComponent],
   template: `
-    <section class="dhero">
-      <div class="dh-top">
-        <button type="button" class="back" (click)="nav.back()" aria-label="Go back">‹ Back</button>
-        <span class="brand">MY MIND &amp; ME</span>
-      </div>
-      <div class="dh-main">
-        <div class="dh-text">
+    <!-- slim top bar: back, date, day controls and page tabs (no big header card) -->
+    <div class="dbar">
+      <div class="db-row">
+        <button type="button" class="back" (click)="nav.back()" aria-label="Go back">‹</button>
+        <div class="db-title">
           @switch (tab()) {
-            @case ('daily') {
-              <h1>{{ fDiary(date()) }}</h1>
-              <div class="dh-chips">
-                <span>Day {{ dayN() }} of {{ yearN() }}</span>
-                @if (cycleDay(); as c) { <span class="cyc">Cycle day {{ c < 10 ? '0' + c : c }}</span> }
-                <span class="soft">{{ line() }}</span>
-              </div>
-            }
-            @case ('monthly') { <h1>{{ fMonth(month()) }}</h1><div class="dh-chips"><span>Monthly reset</span><span class="soft">Plan with intention</span></div> }
-            @case ('yearly') { <h1>{{ year() }}</h1><div class="dh-chips"><span>A year of becoming</span><span class="soft">Manifest · Plan · Track · Reflect</span></div> }
+            @case ('daily') { <h1>{{ fDiary(date()) }}</h1> }
+            @case ('monthly') { <h1>{{ fMonth(month()) }}</h1> }
+            @case ('yearly') { <h1>{{ year() }}</h1> }
           }
-          <div class="dh-nav">
-            <button type="button" (click)="step(-1)" aria-label="Previous">‹ Prev</button>
-            @if (tab() === 'daily') { <input type="date" [value]="date()" (change)="pick($event)" aria-label="Choose a date"> }
-            <button type="button" (click)="step(1)" aria-label="Next">Next ›</button>
-            @if (!isNow()) { <button type="button" class="now" (click)="goToday()">Today</button> }
+          <div class="db-chips">
+            @if (tab() === 'daily') {
+              <span>Day {{ dayN() }} of {{ yearN() }}</span>
+              @if (cycleDay(); as c) { <span class="cyc">Cycle day {{ c < 10 ? '0' + c : c }}</span> }
+            } @else if (tab() === 'monthly') { <span>Monthly reset</span> } @else { <span>A year of becoming</span> }
           </div>
         </div>
-        <app-sprout pose="book" [say]="tab() === 'daily' ? 'How was your day?' : tab() === 'monthly' ? 'What is the plan this month?' : 'What are your big dreams?'" />
+        <a class="db-book" routerLink="/book" [queryParams]="{ d: date() }" aria-label="Open my diary book" title="Open my diary book"><app-sticker name="book" /></a>
       </div>
-      <div class="dh-tabs" role="tablist" aria-label="Diary pages">
-        @for (t of tabs; track t[0]) {
-          <button type="button" role="tab" [attr.aria-selected]="tab() === t[0]" (click)="setTab(t[0])">{{ t[1] }}</button>
-        }
-        <a class="book-link" routerLink="/book" [queryParams]="{ d: date() }">📖 Open my diary book</a>
+      <div class="db-row db-ctl">
+        <div class="db-nav">
+          <button type="button" class="sm" (click)="step(-1)" aria-label="Previous">‹</button>
+          @if (tab() === 'daily') { <input type="date" [value]="date()" (change)="pick($event)" aria-label="Choose a date"> }
+          <button type="button" class="sm" (click)="step(1)" aria-label="Next">›</button>
+          @if (!isNow()) { <button type="button" class="sm p" (click)="goToday()">Today</button> }
+        </div>
+        <div class="seg sm db-tabs" role="tablist" aria-label="Diary pages">
+          @for (t of tabs; track t[0]) {
+            <button type="button" role="tab" [attr.aria-selected]="tab() === t[0]" (click)="setTab(t[0])">{{ t[1] }}</button>
+          }
+        </div>
       </div>
-    </section>
+    </div>
 
     @switch (tab()) {
       @case ('daily') { <app-diary-daily [date]="date()" /> }

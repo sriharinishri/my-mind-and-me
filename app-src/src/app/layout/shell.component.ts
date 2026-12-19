@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs';
+import { SyncService } from '../core/services/sync.service';
 import { NavService } from '../core/services/nav.service';
 import { Store } from '../core/services/store.service';
 import { FitnessService } from '../core/services/fitness.service';
@@ -15,7 +18,7 @@ import { DOW } from '../core/data/constants';
   imports: [RouterOutlet, RouterLink, IconComponent, SproutComponent],
   template: `
     <main id="main" [style.--sec]="secColor()">
-      @if (!isHome()) {
+      @if (!isHome() && !isLogin()) {
         @for (r of events.due(); track r.key) {
           <div class="remind ev">
             <app-sprout pose="bell" size="xs" />
@@ -34,8 +37,9 @@ import { DOW } from '../core/data/constants';
         }
       }
       <router-outlet />
-      <p class="saved muted small">{{ store.status() }}</p>
+      @if (!isLogin()) { <p class="saved muted small">{{ sync.status() || store.status() }}</p> }
     </main>
+    @if (!isLogin()) {
     <nav class="bar" aria-label="Main menu">
       @for (m of nav.bar(); track m.key) {
         <a [routerLink]="'/' + m.key" [class.on]="nav.section().key === m.key" [style.--c]="m.light" [attr.aria-current]="nav.section().key === m.key ? 'page' : null">
@@ -44,6 +48,7 @@ import { DOW } from '../core/data/constants';
         </a>
       }
     </nav>
+    }
   `,
 })
 export class ShellComponent {
@@ -51,6 +56,10 @@ export class ShellComponent {
   store = inject(Store);
   fit = inject(FitnessService);
   events = inject(EventsService);
+  sync = inject(SyncService);   // starts cloud sync when signed in
+  private router = inject(Router);
+  private url = toSignal(this.router.events.pipe(filter(e => e instanceof NavigationEnd), map(() => this.router.url)), { initialValue: this.router.url });
+  isLogin = computed(() => this.url().startsWith('/login'));
   private dark = matchMedia('(prefers-color-scheme: dark)');
 
   isHome = computed(() => this.nav.current() === '');

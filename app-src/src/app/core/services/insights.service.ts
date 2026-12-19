@@ -35,7 +35,7 @@ export const METRICS: Metric[] = [
   { key: 'spend', label: 'Spent', color: '#9d70eb', fmt: 'rs', agg: 'sum', better: 'down' },
   { key: 'income', label: 'Income', color: '#3f82ae', fmt: 'rs', agg: 'sum', better: 'up' },
   { key: 'save', label: 'Saved', color: '#9b7fd6', fmt: 'rs', agg: 'sum', better: 'up' },
-  { key: 'weight', label: 'Weight (kg)', color: '#5b6475', fmt: 'n', agg: 'last', unit: 'kg', better: '' },
+  { key: 'weight', label: 'Weight (kg)', color: '#5b3fb0', fmt: 'n', agg: 'last', unit: 'kg', better: '' },
   { key: 'written', label: 'Days written', color: '#a98be0', fmt: 'n', agg: 'days', better: 'up' },
 ];
 
