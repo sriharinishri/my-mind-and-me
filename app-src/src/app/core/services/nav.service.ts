@@ -26,7 +26,8 @@ export class NavService {
     const s = this.store.settings(), keys = this.modules().map(m => m.key);
     return (Array.isArray(s.nav) ? s.nav : DEFAULT_NAV).filter((k, i, a) => keys.includes(k) && a.indexOf(k) === i).slice(0, MAX_SAVED_NAV);
   });
-  readonly bar = computed(() => [...this.pinned().slice(0, this.maxShown()).map(k => this.mod(k)!), MORE]);
+  /** Bottom bar. Vision board and More live on Home's side panel instead. */
+  readonly bar = computed(() => this.pinned().filter(k => k !== 'board').slice(0, this.maxShown()).map(k => this.mod(k)!));
 
   constructor() {
     let t: any;

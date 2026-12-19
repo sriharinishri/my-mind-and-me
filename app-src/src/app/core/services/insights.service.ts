@@ -56,7 +56,7 @@ export class InsightsService {
     const filled = Object.keys(o).filter(k => k !== 'date' && o[k] !== '' && o[k] != null && o[k] !== false).length;
     return {
       date: d,
-      sleep: +o.sleep || 0, water: +o.water || 0, mood: this.moodSvc.of(o.mood)?.score || 0,
+      sleep: +o.sleep || 0, water: +o.water || 0, mood: this.moodSvc.score(o),
       energy: +o.energy || 0, stress: +o.stress || 0, confidence: +o.confidence || 0,
       tasks: this.tasks.doneOn(d).length, workout: this.fit.minutes(d), moved: this.fit.moved(d) ? 1 : 0, clean: o.clean ? 1 : 0,
       habits: r.length ? Math.round((r.filter(x => o.routine?.[x.id]).length / r.length) * 100) : 0,

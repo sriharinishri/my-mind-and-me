@@ -14,6 +14,7 @@ import { TaskRowComponent } from '../../shared/task-row.component';
 import { BarChartComponent, Bar } from '../../shared/bar-chart.component';
 import { TaskEditComponent } from '../todo/task-edit.component';
 import { HomeWeekComponent } from './home-week.component';
+import { HomeSideComponent } from './home-side.component';
 import { StickerComponent } from '../../shared/stickers/sticker.component';
 import { homePose } from '../../shared/sprout/sprout-art';
 
@@ -21,7 +22,7 @@ import { homePose } from '../../shared/sprout/sprout-art';
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, HeroComponent, QCardComponent, TaskAddComponent, TaskRowComponent, BarChartComponent, TaskEditComponent, HomeWeekComponent, StickerComponent],
+  imports: [RouterLink, HeroComponent, QCardComponent, TaskAddComponent, TaskRowComponent, BarChartComponent, TaskEditComponent, HomeWeekComponent, HomeSideComponent, StickerComponent],
   templateUrl: './home.component.html',
 })
 export class HomeComponent {
@@ -42,12 +43,6 @@ export class HomeComponent {
   monthYear = new Date(this.t + 'T00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
   weekday = fWeekday(this.t);
   rs = rs; fDM = fDM;
-  stories = [
-    { to: '/diary', label: 'Diary', st: 'book' }, { to: '/todo', label: 'To-do', st: 'clipboard' },
-    { to: '/cycle', label: 'Cycle', st: 'flower' }, { to: '/events', label: 'Events', st: 'calendar' },
-    { to: '/money', label: 'Money', st: 'piggy' }, { to: '/fitness', label: 'Fitness', st: 'dumbbell' },
-    { to: '/board', label: 'Vision', st: 'sparkles' }, { to: '/analytics', label: 'Insights', st: 'target' },
-  ];
 
   /* to-do */
   todayTasks = computed(() => this.tasks.forDay(this.t));
@@ -56,7 +51,7 @@ export class HomeComponent {
   editing = signal<Task | null>(null);
 
   /* today tiles */
-  mood = computed(() => this.moodSvc.of(this.o().mood));
+  moodText = computed(() => this.moodSvc.ofDay(this.o()).map(m => m.label).join(', '));
   monthTotals = computed(() => this.money.totals(this.money.on(this.t.slice(0, 7))));
   todayTotals = computed(() => this.money.totals(this.money.on(this.t)));
   waterGoal = 8;

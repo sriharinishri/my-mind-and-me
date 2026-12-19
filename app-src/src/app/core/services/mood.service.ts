@@ -25,6 +25,26 @@ export class MoodService {
 
   of(key?: string): Mood | undefined { return key ? this.known().find(m => m.key === key) : undefined; }
 
+  /** Mood keys picked on a diary day. Several can be picked; older days saved only one. */
+  keys(o: { mood?: string; moods?: string[] }): string[] { return o.moods?.length ? o.moods : o.mood ? [o.mood] : []; }
+
+  /** Moods picked on a diary day. */
+  ofDay(o: { mood?: string; moods?: string[] }): Mood[] { return this.keys(o).map(k => this.of(k)).filter((m): m is Mood => !!m); }
+
+  /** Average 1–5 score of the moods picked on a day, 0 when none. */
+  score(o: { mood?: string; moods?: string[] }): number {
+    const v = this.ofDay(o).map(m => m.score);
+    return v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10 : 0;
+  }
+
+  /** Turns a mood on or off for a day. 'mood' keeps the first pick for older screens. */
+  toggle(docId: string, key: string) {
+    const cur = this.keys(this.store.doc(docId));
+    const next = cur.includes(key) ? cur.filter(k => k !== key) : [...cur, key];
+    this.store.patch(docId, 'moods', next);
+    this.store.patch(docId, 'mood', next[0] || '');
+  }
+
   /** Adds a mood; returns false when the name is empty or already in the list. */
   add(label: string, score: MoodFeel): boolean {
     const name = label.trim();

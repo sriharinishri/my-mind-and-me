@@ -27,7 +27,7 @@ import { BOOK_CSS } from './book-styles';
           <div class="bk-chips">
             <span>Day {{ v().n }} of {{ v().N }}</span>
             @if (v().cycle) { <span class="pk">Cycle day {{ v().cycle }}</span> }
-            @if (v().mood) { <span class="md"><i [style.background]="v().mood!.color"></i>{{ v().mood!.label }}</span> }
+            @for (m of v().moods; track m.key) { <span class="md"><i [style.background]="m.color"></i>{{ m.label }}</span> }
           </div>
         </div>
         <div class="bk-sp" [innerHTML]="art('book')"></div>
@@ -137,12 +137,12 @@ export class BookPageComponent {
     const refl = ([['Mistake (without judging myself)', o.mistake], ['Lesson I learned', o.lesson], ['What made me happy or proud', o.happy], ['What I would change tomorrow', o.change], ['One thing I did well', o.didWell], ['Feelings', o.feelings]] as [string, string][]).filter(r => r[1]);
     const boxes = s.custom.map(c => [c.label, c.type === 'check' ? (o.custom?.[c.id] ? '✓' : '') : o.custom?.[c.id]]).filter(b => b[1]) as [string, string][];
     const cyc = this.cycle.cycleDay(d, this.cycle.info());
-    const mood = this.moodSvc.of(o.mood);
+    const moods = this.moodSvc.ofDay(o), mood = moods[0];
     const empty = !tasks.length && !meters.length && !health.length && !workouts.length && !habits.length && !money.length && !refl.length && !boxes.length && !mood
       && !o.manifest && !o.affirm && !o.quote && !o.challenge?.t && !o.extra && !o.intention && !o.gratitude && !o.moodNote;
     return {
       title: fDiary(d), n, N: yearDays(d.slice(0, 4)), line: DAYLINES[n % DAYLINES.length], cycle: cyc ? String(cyc).padStart(2, '0') : '',
-      mood, tasks, meters, health, workouts, habits, money, totals, refl, boxes, empty,
+      mood, moods, tasks, meters, health, workouts, habits, money, totals, refl, boxes, empty,
     };
   });
 }

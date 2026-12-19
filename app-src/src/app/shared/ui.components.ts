@@ -20,6 +20,7 @@ const POSE_STICKER: Record<string, string> = {
 import { ICONS } from '../core/data/modules';
 import { MoodFeel, MoodService } from '../core/services/mood.service';
 import { BindDirective } from './bind.directive';
+import { Store } from '../core/services/store.service';
 
 /** A 24×24 line icon. */
 @Component({
@@ -96,15 +97,16 @@ export class QCardComponent {
   q = input('');
 }
 
-/** Mood chips; saves the chosen mood key on a document. You can add or remove moods here. */
+/** Mood chips; saves one or more picked mood keys on a document. You can add or remove moods here. */
 @Component({
   selector: 'app-mood-picker',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BindDirective],
+  imports: [],
   template: `
-    <div class="chips" role="radiogroup" aria-label="Mood">
+    <p class="hint">Pick as many as you feel.</p>
+    <div class="chips" role="group" aria-label="Mood, pick one or more">
       @for (m of moods.list(); track m.key) {
-        <label><input type="radio" [name]="'mood-' + docId()" [value]="m.key" [appBind]="docId()" path="mood"><i [style.background]="m.color"></i>{{ m.label }}</label>
+        <label><input type="checkbox" [checked]="picked().includes(m.key)" (change)="moods.toggle(docId(), m.key)"><i [style.background]="m.color"></i>{{ m.label }}</label>
       }
       <button type="button" class="chip-btn" (click)="open.set(!open())" [attr.aria-expanded]="open()">{{ open() ? 'Done' : '+ My moods' }}</button>
     </div>
@@ -137,6 +139,8 @@ export class QCardComponent {
 export class MoodPickerComponent {
   moods = inject(MoodService);
   docId = input.required<string>();
+  private store = inject(Store);
+  picked = computed(() => this.moods.keys(this.store.doc(this.docId())));
   open = signal(false);
   name = signal('');
   feel = signal(5);

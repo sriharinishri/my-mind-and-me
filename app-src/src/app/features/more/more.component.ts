@@ -17,7 +17,7 @@ import { SPROUT_FOR } from '../../shared/sprout/sprout-art';
 
     <section class="card">
       <h3>Your bottom bar</h3>
-      <p class="muted small">This screen shows {{ nav.maxShown() }} menus plus More (phones 6, tablets 8, laptops 10, big screens 12). {{ nav.pinned().length }} of {{ max }} saved.</p>
+      <p class="muted small">This screen shows up to {{ nav.maxShown() }} menus (phones 6, tablets 8, laptops 10, big screens 12). Vision board and all menus are on Home. {{ nav.pinned().length }} of {{ max }} saved.</p>
       <ul class="list">
         @for (k of nav.pinned(); track k; let i = $index; let last = $last) {
           @if (nav.mod(k); as m) {

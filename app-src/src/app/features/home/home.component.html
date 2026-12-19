@@ -1,16 +1,11 @@
+<div class="hgrid">
+<div class="hmain">
 <app-hero [back]="false" [title]="greeting + (name() ? ', ' + name() : '')" sub="Your day at a glance." [pose]="pose[0]" [say]="pose[1]">
   <div hero-top class="hdate">
     <b>{{ dayNum }}</b>
     <span><strong>{{ monthYear }}</strong>{{ weekday }}</span>
   </div>
 </app-hero>
-
-<!-- Instagram-style shortcuts -->
-<nav class="stories" aria-label="Shortcuts">
-  @for (s of stories; track s.to) {
-    <a class="story" [routerLink]="s.to"><span class="ring"><span><app-sticker [name]="s.st" /></span></span>{{ s.label }}</a>
-  }
-</nav>
 
 <div class="dash hdash">
   <!-- Quick to-do: saves into the To-do menu -->
@@ -51,7 +46,7 @@
   <a routerLink="/todo" class="tile" style="--k:var(--t2)"><app-sticker name="clipboard" /><span>Tasks done</span><b>{{ doneCount() }}/{{ todayTasks().length }}</b></a>
   <div class="tile" style="--k:var(--t3)"><app-sticker name="glass" /><span>Water</span><b>{{ water() }} of {{ waterGoal }}</b></div>
   <a routerLink="/diary" class="tile" style="--k:var(--t3)"><app-sticker name="moon" /><span>Sleep</span><b>{{ o().sleep ? o().sleep + ' h' : '–' }}</b></a>
-  <a routerLink="/diary" class="tile" style="--k:var(--t2)"><app-sticker name="heart" /><span>Mood</span><b>{{ mood()?.label || '–' }}</b></a>
+  <a routerLink="/diary" class="tile" style="--k:var(--t2)"><app-sticker name="heart" /><span>Mood</span><b class="clip">{{ moodText() || '–' }}</b></a>
   <a routerLink="/diary" class="tile" style="--k:var(--t2)"><app-sticker name="star" /><span>Habits</span><b>{{ habitsDone() }}/{{ routine().length }}</b></a>
   <a routerLink="/diary" class="tile" style="--k:var(--t3)"><app-sticker name="dumbbell" /><span>Workout</span><b>{{ o().gym ? 'Done ✓' : '–' }}</b></a>
   <a routerLink="/diary" class="tile" style="--k:var(--t4)"><app-sticker name="apple" /><span>Ate clean</span><b>{{ o().clean ? 'Yes ✓' : '–' }}</b></a>
@@ -70,6 +65,10 @@
       }
     </div>
   </section>
+</div>
 
+<!-- right side: profile, vision board, all menus -->
+<aside class="hside" aria-label="Profile, vision board and menus"><app-home-side /></aside>
+</div>
 
 @if (editing(); as t) { <app-task-edit [task]="t" (closed)="editing.set(null)" /> }
