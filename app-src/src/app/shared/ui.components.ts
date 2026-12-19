@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NavService } from '../core/services/nav.service';
 import { SproutComponent } from './sprout/sprout.component';
 import { ICONS } from '../core/data/modules';
-import { MOODS } from '../core/data/constants';
+import { MoodFeel, MoodService } from '../core/services/mood.service';
 import { BindDirective } from './bind.directive';
 
 /** A 24×24 line icon. */
@@ -73,22 +73,57 @@ export class QCardComponent {
   q = input('');
 }
 
-/** Mood chips; saves the chosen mood key on a document. */
+/** Mood chips; saves the chosen mood key on a document. You can add or remove moods here. */
 @Component({
   selector: 'app-mood-picker',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [BindDirective],
   template: `
     <div class="chips" role="radiogroup" aria-label="Mood">
-      @for (m of moods; track m.key) {
+      @for (m of moods.list(); track m.key) {
         <label><input type="radio" [name]="'mood-' + docId()" [value]="m.key" [appBind]="docId()" path="mood"><i [style.background]="m.color"></i>{{ m.label }}</label>
       }
+      <button type="button" class="chip-btn" (click)="open.set(!open())" [attr.aria-expanded]="open()">{{ open() ? 'Done' : '+ My moods' }}</button>
     </div>
+    @if (open()) {
+      <div class="mood-edit">
+        <div class="row add">
+          <input [value]="name()" (input)="name.set($any($event.target).value)" (keydown.enter)="add()" placeholder="New mood, e.g. Hopeful" aria-label="New mood name">
+          <select [value]="feel()" (change)="feel.set(+$any($event.target).value)" aria-label="How does this mood feel?">
+            <option value="5">Feels good</option><option value="3">In between</option><option value="1">Feels hard</option>
+          </select>
+          <button type="button" class="p" (click)="add()">Add</button>
+        </div>
+        @if (msg()) { <p class="hint" role="status">{{ msg() }}</p> }
+        <p class="hint">Tap ✕ to remove a mood from the list. Days that used it keep it.</p>
+        <div class="chips">
+          @for (m of moods.list(); track m.key) {
+            <span class="chip"><i class="dot" [style.background]="m.color"></i>{{ m.label }}<button type="button" class="x" (click)="moods.remove(m.key)" [attr.aria-label]="'Remove ' + m.label">✕</button></span>
+          }
+        </div>
+        @if (moods.hidden().length) {
+          <p class="hint">Removed. Tap to bring back:</p>
+          <div class="chips">
+            @for (m of moods.hidden(); track m.key) { <button type="button" class="chip-btn" (click)="moods.restore(m.key)">+ {{ m.label }}</button> }
+          </div>
+        }
+      </div>
+    }
   `,
 })
 export class MoodPickerComponent {
+  moods = inject(MoodService);
   docId = input.required<string>();
-  moods = MOODS;
+  open = signal(false);
+  name = signal('');
+  feel = signal(5);
+  msg = signal('');
+  add() {
+    const n = this.name().trim();
+    if (!n) { this.msg.set('Type a mood name first.'); return; }
+    if (this.moods.add(n, this.feel() as MoodFeel)) { this.msg.set(n + ' added ✓'); this.name.set(''); }
+    else this.msg.set(n + ' is already in your list.');
+  }
 }
 
 /** 1–5 rating chips bound to a document field. */

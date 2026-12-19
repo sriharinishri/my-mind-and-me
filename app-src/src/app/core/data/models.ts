@@ -31,6 +31,8 @@ export interface Settings {
   care: { id: string; t: string; when: string }[];
   menus: { id: string; label: string }[];
   taskTypes: string[];
+  moods?: { key: string; label: string; color: string; score: number }[];  // moods you added
+  hiddenMoods?: string[];                                                  // built-in moods you removed
   nav?: string[];
   msDay?: number | string;
   msSnooze?: string;

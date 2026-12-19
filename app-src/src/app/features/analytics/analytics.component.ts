@@ -6,7 +6,7 @@ import { rs, signed } from '../../core/util/format';
 import { HeroComponent } from '../../shared/ui.components';
 import { BarChartComponent, Bar } from '../../shared/bar-chart.component';
 import { SPROUT_FOR } from '../../shared/sprout/sprout-art';
-import { MOODS } from '../../core/data/constants';
+import { MoodService } from '../../core/services/mood.service';
 
 type Span = 'week' | 'month' | 'year';
 const GROUPS: [string, string, (keyof DayStats)[]][] = [
@@ -85,6 +85,7 @@ const GROUPS: [string, string, (keyof DayStats)[]][] = [
 })
 export class AnalyticsComponent {
   private store = inject(Store);
+  private moodSvc = inject(MoodService);
   private ins = inject(InsightsService);
   sp = SPROUT_FOR['analytics'];
   t = today();
@@ -135,7 +136,7 @@ export class AnalyticsComponent {
     for (const d of days) { const k = this.store.doc('d-' + d).mood; if (k) counts[k] = (counts[k] || 0) + 1; }
     const top = Math.max(1, ...Object.values(counts));
     return Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, n]) => {
-      const mm = METRIC_MOODS[k] || { label: k, color: '#999' };
+      const mm = this.moodSvc.of(k) || { label: k, color: '#a2becc' };
       return { label: mm.label, color: mm.color, n, pct: (n / top) * 100 };
     });
   });
@@ -151,4 +152,3 @@ export class AnalyticsComponent {
   }
 }
 
-const METRIC_MOODS: Record<string, { label: string; color: string }> = Object.fromEntries(MOODS.map(m => [m.key, { label: m.label, color: m.color }]));

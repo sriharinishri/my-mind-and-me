@@ -472,3 +472,46 @@ dialog.modal-open { position: fixed; inset: 0; margin: auto; z-index: 41; height
 .hdate span { display: flex; flex-direction: column; font-size: 17px; font-weight: 600; color: var(--mute); }
 .hdate strong { font-size: 24px; color: var(--ink); }
 @media (max-width: 599px) { .hdate b { font-size: 54px; } .hdate strong { font-size: 18px; white-space: nowrap; } .hdate span { font-size: 15px; } }
+
+/* mood picker: add / remove your own moods */
+.chip-btn { border: 1px dashed var(--pur); background: transparent; color: var(--pur-d); border-radius: 99px; padding: 6px 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 36px; }
+.mood-edit { margin-top: 10px; padding: 12px; border-radius: 14px; background: var(--lav); }
+.mood-edit .chip { display: inline-flex; align-items: center; gap: 6px; }
+.mood-edit .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.mood-edit .x { border: 0; background: none; color: var(--mute); cursor: pointer; font-size: 13px; padding: 2px 4px; min-height: 0; }
+
+/* ---------- Home: "My week at a glance" picture panel ---------- */
+.wk { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin-bottom: 14px;
+  background-image: linear-gradient(135deg, color-mix(in srgb, var(--lav) 70%, transparent), color-mix(in srgb, #dcf1fd 60%, transparent)); }
+.wk-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.wk h4 { margin: 0; font-size: 15px; }
+.wk .muted { color: var(--mute); font-weight: 500; font-size: 13px; }
+.wk .sm { font-size: 12px; margin: 6px 0 0; }
+.wk-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.wk-stat { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); }
+.wk-stat .mini { width: 34px; height: 26px; flex: none; }
+.wk-stat b { display: block; font-size: 20px; line-height: 1.1; }
+.wk-stat span { font-size: 12.5px; color: var(--mute); font-weight: 600; }
+.wk-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; }
+.wk-card { background: var(--card); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); min-width: 0; }
+.wk-ch { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.wk-ring { display: flex; align-items: center; gap: 14px; }
+.wk-ring svg { width: 124px; flex: none; }
+.wk-ring .r-big { font-size: 24px; font-weight: 800; fill: var(--ink); }
+.wk-ring .r-sm { font-size: 11px; fill: var(--mute); }
+.wk-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+.wk-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.wk-legend b { margin-left: 4px; }
+.wk-line, .wk-bars { width: 100%; height: auto; display: block; }
+.wk-line .grid { stroke: var(--line); stroke-dasharray: 3 4; }
+.wk-line text, .wk-bars text { font-size: 11px; fill: var(--mute); }
+.wk-line text.on, .wk-bars text.on { fill: var(--pur-d); font-weight: 800; }
+.wk-money { display: grid; gap: 10px; align-content: start; }
+.wk-mr { display: flex; align-items: center; gap: 10px; }
+.wk-mr svg { width: 50px; flex: none; }
+.wk-mr text { font-size: 10px; font-weight: 700; fill: var(--ink); }
+.wk-mr b { display: block; font-size: 17px; }
+.wk-mr span { font-size: 12.5px; color: var(--mute); }
+@media (max-width: 760px) { .wk-grid { grid-template-columns: 1fr; } .wk { padding: 12px; } }
+@media (max-width: 420px) { .wk-stats { grid-template-columns: 1fr 1fr; } .wk-stat { padding: 10px; } .wk-stat b { font-size: 18px; } }
+@media (max-width: 600px) { .wk-line text { font-size: 16px; } .wk-bars text { font-size: 13px; } }

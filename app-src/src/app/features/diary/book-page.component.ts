@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, inject, input } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
+import { MoodService } from '../../core/services/mood.service';
 import { Store } from '../../core/services/store.service';
 import { TasksService } from '../../core/services/tasks.service';
 import { MoneyService, kindOf } from '../../core/services/money.service';
 import { FitnessService } from '../../core/services/fitness.service';
 import { CycleService } from '../../core/services/cycle.service';
-import { DAYLINES, MONEY_KINDS, moodOf } from '../../core/data/constants';
+import { DAYLINES, MONEY_KINDS } from '../../core/data/constants';
 import { dayOfYear, fDiary, today, yearDays } from '../../core/util/dates';
 import { rs } from '../../core/util/format';
 import { sproutSvg } from '../../shared/sprout/sprout-art';
@@ -99,6 +100,7 @@ import { BOOK_CSS } from './book-styles';
 })
 export class BookPageComponent {
   private store = inject(Store);
+  private moodSvc = inject(MoodService);
   private tasks = inject(TasksService);
   private money = inject(MoneyService);
   private fit = inject(FitnessService);
@@ -135,7 +137,7 @@ export class BookPageComponent {
     const refl = ([['Mistake (without judging myself)', o.mistake], ['Lesson I learned', o.lesson], ['What made me happy or proud', o.happy], ['What I would change tomorrow', o.change], ['One thing I did well', o.didWell], ['Feelings', o.feelings]] as [string, string][]).filter(r => r[1]);
     const boxes = s.custom.map(c => [c.label, c.type === 'check' ? (o.custom?.[c.id] ? '✓' : '') : o.custom?.[c.id]]).filter(b => b[1]) as [string, string][];
     const cyc = this.cycle.cycleDay(d, this.cycle.info());
-    const mood = moodOf(o.mood);
+    const mood = this.moodSvc.of(o.mood);
     const empty = !tasks.length && !meters.length && !health.length && !workouts.length && !habits.length && !money.length && !refl.length && !boxes.length && !mood
       && !o.manifest && !o.affirm && !o.quote && !o.challenge?.t && !o.extra && !o.intention && !o.gratitude && !o.moodNote;
     return {

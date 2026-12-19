@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { MoodService } from '../../core/services/mood.service';
 import { Store } from '../../core/services/store.service';
 import { CycleService } from '../../core/services/cycle.service';
 import { EventsService } from '../../core/services/events.service';
-import { FLOWS, SYMS, moodOf } from '../../core/data/constants';
+import { FLOWS, SYMS } from '../../core/data/constants';
 import { addDays, daysInMonth, diff, fDM, fLong, fMonth, fShort, pad, parse, shiftMonth, today } from '../../core/util/dates';
 import { BindDirective } from '../../shared/bind.directive';
 import { HeroComponent } from '../../shared/ui.components';
@@ -24,6 +25,7 @@ type View = 'cal' | 'hist' | 'body';
 })
 export class CycleComponent {
   private store = inject(Store);
+  private moodSvc = inject(MoodService);
   cycle = inject(CycleService);
   private events = inject(EventsService);
   sp = SPROUT_FOR['cycle'];
@@ -60,7 +62,7 @@ export class CycleComponent {
     const m = this.selMark();
     return ({ per: `Period day ${m.n} (recorded)`, pp: 'Period estimated', fert: 'Fertile window (estimate)', ovu: 'Ovulation (estimate)' } as any)[m.k || ''] || (this.selCd() ? 'Cycle day ' + this.selCd() : 'No cycle data');
   });
-  mood = computed(() => moodOf(this.o().mood));
+  mood = computed(() => this.moodSvc.of(this.o().mood));
   selEvents = computed(() => this.events.on(this.sel()));
 
   /* history */

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MoodService } from '../../core/services/mood.service';
 import { Store } from '../../core/services/store.service';
 import { TasksService } from '../../core/services/tasks.service';
 import { MoneyService } from '../../core/services/money.service';
@@ -7,7 +8,7 @@ import { FitnessService } from '../../core/services/fitness.service';
 import { CycleService } from '../../core/services/cycle.service';
 import { EventsService, evType } from '../../core/services/events.service';
 import { InsightsService, DayStats } from '../../core/services/insights.service';
-import { EVENT_TYPES, QUOTES, moodOf } from '../../core/data/constants';
+import { EVENT_TYPES, QUOTES } from '../../core/data/constants';
 import { Task } from '../../core/data/models';
 import { addDays, diff, fDM, fLong, fWeekday, range, today } from '../../core/util/dates';
 import { rs, round1 } from '../../core/util/format';
@@ -18,17 +19,19 @@ import { TaskRowComponent } from '../../shared/task-row.component';
 import { MoneyAddComponent } from '../../shared/money-add.component';
 import { BarChartComponent, Bar } from '../../shared/bar-chart.component';
 import { TaskEditComponent } from '../todo/task-edit.component';
+import { HomeWeekComponent } from './home-week.component';
 import { homePose } from '../../shared/sprout/sprout-art';
 
 /** Home dashboard: today at a glance, quick add, and this week's charts. */
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, BindDirective, HeroComponent, QCardComponent, MoodPickerComponent, TaskAddComponent, TaskRowComponent, MoneyAddComponent, BarChartComponent, TaskEditComponent],
+  imports: [RouterLink, BindDirective, HeroComponent, QCardComponent, MoodPickerComponent, TaskAddComponent, TaskRowComponent, MoneyAddComponent, BarChartComponent, TaskEditComponent, HomeWeekComponent],
   templateUrl: './home.component.html',
 })
 export class HomeComponent {
   store = inject(Store);
+  private moodSvc = inject(MoodService);
   tasks = inject(TasksService);
   private money = inject(MoneyService);
   fit = inject(FitnessService);
@@ -55,7 +58,7 @@ export class HomeComponent {
   editing = signal<Task | null>(null);
 
   /* today tiles */
-  mood = computed(() => moodOf(this.o().mood));
+  mood = computed(() => this.moodSvc.of(this.o().mood));
   monthTotals = computed(() => this.money.totals(this.money.on(this.t.slice(0, 7))));
   todayTotals = computed(() => this.money.totals(this.money.on(this.t)));
   water(n: number) { this.store.patch(this.id, 'water', Math.max(0, (+this.o().water || 0) + n)); }

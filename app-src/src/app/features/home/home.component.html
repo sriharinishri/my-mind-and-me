@@ -14,6 +14,8 @@
   <a routerLink="/money" class="tile" style="--k:#9d70eb"><span>Spent today</span><b>{{ rs(todayTotals().spend) }}</b></a>
 </div>
 
+<app-home-week [week]="week()" [today]="t" [tasksDone]="doneCount()" [tasksTotal]="todayTasks().length" [month]="monthTotals()" />
+
 <div class="dash">
   <!-- Quick to-do: saves into the To-do menu -->
   <app-qcard pose="checklist" title="Quick to-do" [q]="openTasks().length ? openTasks().length + ' left for today' : 'What is the plan today?'" class="wide">

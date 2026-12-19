@@ -3,7 +3,7 @@ import { Store } from './store.service';
 import { TasksService } from './tasks.service';
 import { MoneyService } from './money.service';
 import { FitnessService } from './fitness.service';
-import { moodOf } from '../data/constants';
+import { MoodService } from './mood.service';
 import { addDays, daysInMonth, fDM, fMonthName, fWeekday, pad, range, weekKey } from '../util/dates';
 import { mean, round1, sum } from '../util/format';
 
@@ -45,6 +45,7 @@ export interface Bucket { key: string; label: string; long: string; days: string
 @Injectable({ providedIn: 'root' })
 export class InsightsService {
   private store = inject(Store);
+  private moodSvc = inject(MoodService);
   private tasks = inject(TasksService);
   private money = inject(MoneyService);
   private fit = inject(FitnessService);
@@ -55,7 +56,7 @@ export class InsightsService {
     const filled = Object.keys(o).filter(k => k !== 'date' && o[k] !== '' && o[k] != null && o[k] !== false).length;
     return {
       date: d,
-      sleep: +o.sleep || 0, water: +o.water || 0, mood: moodOf(o.mood)?.score || 0,
+      sleep: +o.sleep || 0, water: +o.water || 0, mood: this.moodSvc.of(o.mood)?.score || 0,
       energy: +o.energy || 0, stress: +o.stress || 0, confidence: +o.confidence || 0,
       tasks: this.tasks.doneOn(d).length, workout: this.fit.minutes(d), moved: this.fit.moved(d) ? 1 : 0, clean: o.clean ? 1 : 0,
       habits: r.length ? Math.round((r.filter(x => o.routine?.[x.id]).length / r.length) * 100) : 0,

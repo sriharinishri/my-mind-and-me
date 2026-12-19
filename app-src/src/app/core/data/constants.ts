@@ -6,18 +6,24 @@ export const MOODS: Mood[] = [
   { key: 'great', label: 'Great', color: '#5b3fb0', score: 5 },
   { key: 'happy', label: 'Happy', color: '#9b7fd6', score: 5 },
   { key: 'excited', label: 'Excited', color: '#b49cf0', score: 5 },
+  { key: 'blown', label: 'Blown away', color: '#a68bf0', score: 5 },
   { key: 'calm', label: 'Calm', color: '#4fa8de', score: 4 },
+  { key: 'mindful', label: 'Mindful', color: '#3ea8de', score: 4 },
   { key: 'good', label: 'Good', color: '#1d7fbf', score: 4 },
   { key: 'grateful', label: 'Grateful', color: '#8b6be0', score: 4 },
   { key: 'okay', label: 'Okay', color: '#a9cde6', score: 3 },
+  { key: 'silent', label: 'Silent', color: '#a2becc', score: 3 },
   { key: 'tired', label: 'Tired', color: '#a9a0c8', score: 2 },
   { key: 'anxious', label: 'Anxious', color: '#c9b6f2', score: 2 },
   { key: 'low', label: 'Low', color: '#6fbbe8', score: 2 },
   { key: 'sad', label: 'Sad', color: '#2b5fa8', score: 1 },
+  { key: 'crying', label: 'Crying', color: '#164a7a', score: 1 },
+  { key: 'frustrated', label: 'Frustrated', color: '#6f4fd0', score: 1 },
   { key: 'angry', label: 'Angry', color: '#4b2f8f', score: 1 },
   { key: 'bad', label: 'Heavy', color: '#352a4a', score: 1 },
 ];
-export const moodOf = (k: string) => MOODS.find(m => m.key === k);
+/** Colours given to moods you add yourself, in turn. */
+export const MOOD_COLORS = ['#7c5cd6', '#4fa8de', '#9b7fd6', '#1d7fbf', '#b49cf0', '#2b5fa8'];
 
 export const SPEND = ['Food', 'Groceries', 'Travel', 'Shopping', 'Beauty', 'Bills', 'Health', 'Fun', 'Gifts', 'Other'];
 export const INCATS = ['Salary', 'Shoot / freelance', 'Business', 'Gift', 'Refund', 'Interest', 'Other'];
