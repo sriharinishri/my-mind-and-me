@@ -2,17 +2,15 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { Store } from '../../core/services/store.service';
 import { AuthService } from '../../core/services/auth.service';
-import { NavService } from '../../core/services/nav.service';
 import { BindDirective } from '../../shared/bind.directive';
-import { IconComponent } from '../../shared/ui.components';
 import { SproutComponent } from '../../shared/sprout/sprout.component';
 import { today, ymd } from '../../core/util/dates';
 
-/** Home's right-hand panel: profile, a peek at the vision board, and every menu. */
+/** Home's right-hand panel: profile and a peek at the vision board. */
 @Component({
   selector: 'app-home-side',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, BindDirective, IconComponent, SproutComponent],
+  imports: [RouterLink, BindDirective, SproutComponent],
   template: `
     <!-- profile -->
     <section class="card prof">
@@ -54,25 +52,13 @@ import { today, ymd } from '../../core/util/dates';
       }
       <a routerLink="/board" class="btn sm p mt">+ Add to my board</a>
     </section>
-
-    <!-- every menu -->
-    <section class="card allm">
-      <div class="ch"><h3>All menus</h3><a routerLink="/more" class="link">Edit ›</a></div>
-      <div class="allm-grid">
-        @for (m of menus(); track m.key) {
-          <a [routerLink]="'/' + m.key" class="allm-i"><span class="mi"><app-icon [path]="m.icon" [name]="m.custom ? 'custom' : m.key" /></span>{{ m.label }}</a>
-        }
-      </div>
-    </section>
   `,
 })
 export class HomeSideComponent {
   store = inject(Store);
   auth = inject(AuthService);
-  private nav = inject(NavService);
   private t = today();
 
-  menus = computed(() => this.nav.modules().filter(m => m.key !== ''));
   pins = computed(() => this.store.rows<any>('b-').sort((a, b) => (b.created || 0) - (a.created || 0)));
   private days = computed(() => Object.keys(this.store.docs()).filter(k => /^d-\d{4}-\d{2}-\d{2}$/.test(k)).map(k => k.slice(2)).sort());
   written = computed(() => this.days().filter(d => d <= this.t).length);

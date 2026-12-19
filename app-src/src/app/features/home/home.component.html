@@ -67,8 +67,8 @@
   </section>
 </div>
 
-<!-- right side: profile, vision board, all menus -->
-<aside class="hside" aria-label="Profile, vision board and menus"><app-home-side /></aside>
+<!-- right side: profile and vision board -->
+<aside class="hside" aria-label="Profile and vision board"><app-home-side /></aside>
 </div>
 
 @if (editing(); as t) { <app-task-edit [task]="t" (closed)="editing.set(null)" /> }

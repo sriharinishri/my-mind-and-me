@@ -1,48 +1,63 @@
 import { Injectable, signal, effect } from '@angular/core';
 
 export type ThemeKey = 'plum' | 'burgundy';
+export type Mode = 'light' | 'dark';
 
 export interface Theme {
   key: ThemeKey;
   label: string;
-  /** Three swatch colours shown on the switch. */
-  swatch: [string, string, string];
-  /** Browser bar colour on phones. */
-  bar: string;
+  /** Accent colour in light and dark mode (icons, buttons, charts). */
+  light: string;
+  dark: string;
 }
 
 export const THEMES: Theme[] = [
-  { key: 'plum', label: 'Plum', swatch: ['#2C1B2F', '#5E3A5C', '#B47A9A'], bar: '#5E3A5C' },
-  { key: 'burgundy', label: 'Burgundy', swatch: ['#000000', '#6D001A', '#FFFFFF'], bar: '#6D001A' },
+  { key: 'plum', label: 'Purple', light: '#5E3A5C', dark: '#c99bc6' },
+  { key: 'burgundy', label: 'Red', light: '#6D001A', dark: '#ff5c7a' },
 ];
 
 const LS_THEME = 'my-mind-and-me-theme';
+const LS_MODE = 'my-mind-and-me-mode';
 
-/** Colour theme for this device. Colours live in styles.css under :root[data-theme]. */
+/**
+ * Accent colour (Purple or Red) and light / dark mode for this device.
+ * The colours live in styles.css under html[data-theme] and html[data-mode].
+ */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   readonly themes = THEMES;
-  readonly current = signal<ThemeKey>(this.load());
+  readonly current = signal<ThemeKey>(this.loadTheme());
+  readonly mode = signal<Mode>(this.loadMode());
 
   constructor() {
     effect(() => {
-      const t = THEMES.find(x => x.key === this.current()) ?? THEMES[0];
-      document.documentElement.dataset['theme'] = t.key;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.bar);
-      try { localStorage.setItem(LS_THEME, t.key); } catch { /* private mode */ }
+      const t = this.theme(), m = this.mode(), html = document.documentElement;
+      html.dataset['theme'] = t.key;
+      html.dataset['mode'] = m;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', m === 'dark' ? '#000000' : '#ffffff');
+      try { localStorage.setItem(LS_THEME, t.key); localStorage.setItem(LS_MODE, m); } catch { /* private mode */ }
     });
   }
 
+  theme(): Theme { return THEMES.find(x => x.key === this.current()) ?? THEMES[0]; }
   set(key: ThemeKey) { this.current.set(key); }
+  setMode(m: Mode) { this.mode.set(m); }
 
-  /** Switch to the next theme (used by the quick toggle). */
+  /** Next accent colour (top-bar dot). */
   toggle() {
     const i = THEMES.findIndex(t => t.key === this.current());
     this.current.set(THEMES[(i + 1) % THEMES.length].key);
   }
+  /** Light ⇄ dark (top-bar sun / moon). */
+  toggleMode() { this.mode.set(this.mode() === 'dark' ? 'light' : 'dark'); }
 
-  private load(): ThemeKey {
+  private loadTheme(): ThemeKey {
     try { const v = localStorage.getItem(LS_THEME); if (THEMES.some(t => t.key === v)) return v as ThemeKey; } catch { /* ignore */ }
     return 'plum';
+  }
+  /** Saved choice, or the phone / laptop setting the first time. */
+  private loadMode(): Mode {
+    try { const v = localStorage.getItem(LS_MODE); if (v === 'light' || v === 'dark') return v; } catch { /* ignore */ }
+    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 }

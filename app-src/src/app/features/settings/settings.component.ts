@@ -50,13 +50,18 @@ import { SPROUT_FOR } from '../../shared/sprout/sprout-art';
         <h3>Personalise</h3>
         <label class="f" for="st-n">Your name</label>
         <input id="st-n" appBind="settings" path="name" placeholder="What should I call you?">
-        <label class="f" id="st-th">Colour theme</label>
+        <label class="f" id="st-th">Colour</label>
         <div class="themes" role="radiogroup" aria-labelledby="st-th">
           @for (t of theme.themes; track t.key) {
             <button type="button" role="radio" [attr.aria-checked]="theme.current() === t.key" [class.on]="theme.current() === t.key" (click)="theme.set(t.key)">
-              <span class="sw">@for (c of t.swatch; track $index) { <i [style.background]="c"></i> }</span>{{ t.label }}
+              <span class="sw"><i [style.background]="theme.mode() === 'dark' ? t.dark : t.light"></i></span>{{ t.label }}
             </button>
           }
+        </div>
+        <label class="f" id="st-md">Light or dark</label>
+        <div class="themes" role="radiogroup" aria-labelledby="st-md">
+          <button type="button" role="radio" [attr.aria-checked]="theme.mode() === 'light'" [class.on]="theme.mode() === 'light'" (click)="theme.setMode('light')">☀ Light</button>
+          <button type="button" role="radio" [attr.aria-checked]="theme.mode() === 'dark'" [class.on]="theme.mode() === 'dark'" (click)="theme.setMode('dark')">☾ Dark</button>
         </div>
         <label class="f">Saving</label>
         <p>{{ store.status() }}</p>
