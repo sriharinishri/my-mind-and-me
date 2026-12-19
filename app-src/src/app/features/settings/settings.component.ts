@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { Store } from '../../core/services/store.service';
 import { AuthService } from '../../core/services/auth.service';
 import { SyncService } from '../../core/services/sync.service';
+import { ThemeService } from '../../core/services/theme.service';
 import { EventsService } from '../../core/services/events.service';
 import { today } from '../../core/util/dates';
 import { BindDirective } from '../../shared/bind.directive';
@@ -49,6 +50,14 @@ import { SPROUT_FOR } from '../../shared/sprout/sprout-art';
         <h3>Personalise</h3>
         <label class="f" for="st-n">Your name</label>
         <input id="st-n" appBind="settings" path="name" placeholder="What should I call you?">
+        <label class="f" id="st-th">Colour theme</label>
+        <div class="themes" role="radiogroup" aria-labelledby="st-th">
+          @for (t of theme.themes; track t.key) {
+            <button type="button" role="radio" [attr.aria-checked]="theme.current() === t.key" [class.on]="theme.current() === t.key" (click)="theme.set(t.key)">
+              <span class="sw">@for (c of t.swatch; track $index) { <i [style.background]="c"></i> }</span>{{ t.label }}
+            </button>
+          }
+        </div>
         <label class="f">Saving</label>
         <p>{{ store.status() }}</p>
         @if (canInstall()) { <button type="button" class="p" (click)="install()">Install as an app</button> }
@@ -90,6 +99,7 @@ export class SettingsComponent {
   sp = SPROUT_FOR['settings'];
   msg = signal('');
   private prompt: any = (window as any).__pwaPrompt;
+  theme = inject(ThemeService);
   canInstall = signal(!!this.prompt);
 
   backup() {

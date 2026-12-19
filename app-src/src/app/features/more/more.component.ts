@@ -21,7 +21,7 @@ import { SPROUT_FOR } from '../../shared/sprout/sprout-art';
       <ul class="list">
         @for (k of nav.pinned(); track k; let i = $index; let last = $last) {
           @if (nav.mod(k); as m) {
-            <li [style.--c]="m.light">
+            <li style="--c:var(--lav)">
               <span class="mi"><app-icon [path]="m.icon" [name]="m.custom ? 'custom' : m.key" /></span>
               <b class="grow">{{ m.name || m.label }}@if (i >= nav.maxShown()) { <span class="chip">bigger screens</span> }</b>
               <button type="button" class="sm" (click)="nav.move(k, -1)" [disabled]="i === 0" [attr.aria-label]="'Move ' + m.label + ' earlier'">↑</button>
@@ -36,7 +36,7 @@ import { SPROUT_FOR } from '../../shared/sprout/sprout-art';
 
     <div class="mtiles">
       @for (m of nav.modules(); track m.key) {
-        <div class="mtile" [style.--c]="m.light">
+        <div class="mtile" style="--c:var(--lav)">
           <a [routerLink]="'/' + m.key"><span class="mi"><app-icon [path]="m.icon" [name]="m.custom ? 'custom' : m.key" /></span><b>{{ m.name || m.label }}</b><small>{{ m.desc }}</small></a>
           <button type="button" class="pinb" [class.on]="isPinned(m.key)" (click)="nav.togglePin(m.key)" [disabled]="!isPinned(m.key) && full()" [attr.aria-pressed]="isPinned(m.key)">
             {{ isPinned(m.key) ? 'Pinned' : full() ? 'Bar full' : 'Pin' }}

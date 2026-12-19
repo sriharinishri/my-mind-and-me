@@ -14,11 +14,11 @@
 
 <!-- Today in numbers -->
 <div class="tiles">
-  <a routerLink="/todo" class="tile" style="--k:#2a6e9b"><app-sticker name="clipboard" /><span>Tasks today</span><b>{{ doneCount() }}/{{ todayTasks().length }}</b></a>
-  <div class="tile" style="--k:#5b6bd6"><app-sticker name="moon" /><span>Sleep</span><b>{{ o().sleep ? o().sleep + ' h' : '–' }}</b></div>
-  <div class="tile" style="--k:#3ea8de"><app-sticker name="glass" /><span>Water</span><b>{{ +o().water || 0 }} of {{ waterGoal }}</b></div>
-  <div class="tile" style="--k:#5b3fb0"><app-sticker name="heart" /><span>Mood</span><b>{{ mood()?.label || '–' }}</b></div>
-  <a routerLink="/money" class="tile" style="--k:#9d70eb"><app-sticker name="coin" /><span>Spent today</span><b>{{ rs(todayTotals().spend) }}</b></a>
+  <a routerLink="/todo" class="tile" style="--k:var(--t2)"><app-sticker name="clipboard" /><span>Tasks today</span><b>{{ doneCount() }}/{{ todayTasks().length }}</b></a>
+  <div class="tile" style="--k:var(--t3)"><app-sticker name="moon" /><span>Sleep</span><b>{{ o().sleep ? o().sleep + ' h' : '–' }}</b></div>
+  <div class="tile" style="--k:var(--t3)"><app-sticker name="glass" /><span>Water</span><b>{{ +o().water || 0 }} of {{ waterGoal }}</b></div>
+  <div class="tile" style="--k:var(--t2)"><app-sticker name="heart" /><span>Mood</span><b>{{ mood()?.label || '–' }}</b></div>
+  <a routerLink="/money" class="tile" style="--k:var(--t4)"><app-sticker name="coin" /><span>Spent today</span><b>{{ rs(todayTotals().spend) }}</b></a>
 </div>
 
 <app-home-week [week]="week()" [today]="t" [tasksDone]="doneCount()" [tasksTotal]="todayTasks().length" [month]="monthTotals()" />
@@ -47,7 +47,7 @@
       <input id="h-sleep" type="number" step="0.5" min="0" max="24" inputmode="decimal" [appBind]="id" path="sleep" placeholder="Hours" class="w6">
       <span class="muted small">hours</span>
     </div>
-    <app-bar-chart [data]="sleepBars()" color="#5b6bd6" fmt="h" [height]="140" emptyText="Log your sleep to see the week." />
+    <app-bar-chart [data]="sleepBars()" color="var(--t3)" fmt="h" [height]="140" emptyText="Log your sleep to see the week." />
   </app-qcard>
 
   <!-- Weight goal -->
@@ -70,7 +70,7 @@
       <input type="number" step="0.1" min="0" inputmode="decimal" [value]="kg()" (input)="kg.set(val($event))" (keydown.enter)="weighIn()" placeholder="Today's weight, kg" aria-label="Today's weight in kg">
       <button type="button" class="p" (click)="weighIn()">Weigh in</button>
     </div>
-    @if (weightBars().length > 1) { <app-bar-chart [data]="weightBars()" color="#5b3fb0" [height]="130" title="Recent weigh-ins" /> }
+    @if (weightBars().length > 1) { <app-bar-chart [data]="weightBars()" color="var(--t2)" [height]="130" title="Recent weigh-ins" /> }
   </app-qcard>
 
   <!-- Water: tap a glass to log it -->
@@ -103,9 +103,9 @@
   <app-qcard pose="purse" title="Money this month" sticker="piggy" q="Need it or want it?">
     <a qc-action routerLink="/money" class="link">Money ›</a>
     <div class="mini-stats">
-      <div style="--k:#3f82ae"><span>Income</span><b>{{ rs(monthTotals().income) }}</b></div>
-      <div style="--k:#9d70eb"><span>Spent</span><b>{{ rs(monthTotals().spend) }}</b></div>
-      <div style="--k:#9b7fd6"><span>Saved</span><b>{{ rs(monthTotals().save) }}</b></div>
+      <div style="--k:var(--t2)"><span>Income</span><b>{{ rs(monthTotals().income) }}</b></div>
+      <div style="--k:var(--t4)"><span>Spent</span><b>{{ rs(monthTotals().spend) }}</b></div>
+      <div style="--k:var(--t4)"><span>Saved</span><b>{{ rs(monthTotals().save) }}</b></div>
     </div>
     <details class="mt"><summary>+ Add spent / income / saved</summary><app-money-add /></details>
   </app-qcard>

@@ -2,45 +2,45 @@
 
 export interface Mood { key: string; label: string; color: string; score: number }
 export const MOODS: Mood[] = [
-  { key: 'motivated', label: 'Motivated', color: '#7c5cd6', score: 5 },
-  { key: 'great', label: 'Great', color: '#5b3fb0', score: 5 },
-  { key: 'happy', label: 'Happy', color: '#9b7fd6', score: 5 },
-  { key: 'excited', label: 'Excited', color: '#b49cf0', score: 5 },
-  { key: 'blown', label: 'Blown away', color: '#a68bf0', score: 5 },
-  { key: 'calm', label: 'Calm', color: '#4fa8de', score: 4 },
-  { key: 'mindful', label: 'Mindful', color: '#3ea8de', score: 4 },
-  { key: 'good', label: 'Good', color: '#1d7fbf', score: 4 },
-  { key: 'grateful', label: 'Grateful', color: '#8b6be0', score: 4 },
-  { key: 'okay', label: 'Okay', color: '#a9cde6', score: 3 },
-  { key: 'silent', label: 'Silent', color: '#a2becc', score: 3 },
-  { key: 'tired', label: 'Tired', color: '#a9a0c8', score: 2 },
-  { key: 'anxious', label: 'Anxious', color: '#c9b6f2', score: 2 },
-  { key: 'low', label: 'Low', color: '#6fbbe8', score: 2 },
-  { key: 'sad', label: 'Sad', color: '#2b5fa8', score: 1 },
-  { key: 'crying', label: 'Crying', color: '#164a7a', score: 1 },
-  { key: 'frustrated', label: 'Frustrated', color: '#6f4fd0', score: 1 },
-  { key: 'angry', label: 'Angry', color: '#4b2f8f', score: 1 },
-  { key: 'bad', label: 'Heavy', color: '#352a4a', score: 1 },
+  { key: 'motivated', label: 'Motivated', color: 'var(--t3)', score: 5 },
+  { key: 'great', label: 'Great', color: 'var(--t2)', score: 5 },
+  { key: 'happy', label: 'Happy', color: 'var(--t4)', score: 5 },
+  { key: 'excited', label: 'Excited', color: 'var(--t4)', score: 5 },
+  { key: 'blown', label: 'Blown away', color: 'var(--t4)', score: 5 },
+  { key: 'calm', label: 'Calm', color: 'var(--t3)', score: 4 },
+  { key: 'mindful', label: 'Mindful', color: 'var(--t3)', score: 4 },
+  { key: 'good', label: 'Good', color: 'var(--t2)', score: 4 },
+  { key: 'grateful', label: 'Grateful', color: 'var(--t3)', score: 4 },
+  { key: 'okay', label: 'Okay', color: 'var(--t4)', score: 3 },
+  { key: 'silent', label: 'Silent', color: 'var(--t4)', score: 3 },
+  { key: 'tired', label: 'Tired', color: 'var(--t4)', score: 2 },
+  { key: 'anxious', label: 'Anxious', color: 'var(--t4)', score: 2 },
+  { key: 'low', label: 'Low', color: 'var(--t4)', score: 2 },
+  { key: 'sad', label: 'Sad', color: 'var(--t2)', score: 1 },
+  { key: 'crying', label: 'Crying', color: 'var(--t1)', score: 1 },
+  { key: 'frustrated', label: 'Frustrated', color: 'var(--t3)', score: 1 },
+  { key: 'angry', label: 'Angry', color: 'var(--t2)', score: 1 },
+  { key: 'bad', label: 'Heavy', color: 'var(--t1)', score: 1 },
 ];
 /** Colours given to moods you add yourself, in turn. */
-export const MOOD_COLORS = ['#7c5cd6', '#4fa8de', '#9b7fd6', '#1d7fbf', '#b49cf0', '#2b5fa8'];
+export const MOOD_COLORS = ['var(--t3)', 'var(--t3)', 'var(--t4)', 'var(--t2)', 'var(--t4)', 'var(--t2)'];
 
 export const SPEND = ['Food', 'Groceries', 'Travel', 'Shopping', 'Beauty', 'Bills', 'Health', 'Fun', 'Gifts', 'Other'];
 export const INCATS = ['Salary', 'Shoot / freelance', 'Business', 'Gift', 'Refund', 'Interest', 'Other'];
 export const SAVECATS = ['Savings account', 'RD / FD', 'Gold', 'Chit', 'Mutual fund', 'Emergency fund', 'Other'];
 export type MoneyKind = 'spend' | 'income' | 'save';
 export const MONEY_KINDS: { key: MoneyKind; label: string; color: string; cats: string[] }[] = [
-  { key: 'spend', label: 'Spent', color: '#7c5cd6', cats: SPEND },
-  { key: 'income', label: 'Income', color: '#3ea8de', cats: INCATS },
-  { key: 'save', label: 'Saved', color: '#2b5fa8', cats: SAVECATS },
+  { key: 'spend', label: 'Spent', color: 'var(--t3)', cats: SPEND },
+  { key: 'income', label: 'Income', color: 'var(--t3)', cats: INCATS },
+  { key: 'save', label: 'Saved', color: 'var(--t2)', cats: SAVECATS },
 ];
 
 export const ECATS = ['Birthday', 'Anniversary', 'Shoot', 'Function', 'Reminder', 'Appointment', 'Exam', 'Goal', 'Shopping', 'Bill / renewal', 'Other'];
 export type EventType = 'bd' | 'sh' | 'ev';
 export const EVENT_TYPES: { key: EventType; label: string; color: string }[] = [
-  { key: 'bd', label: 'Birthdays & anniversaries', color: '#7c5cd6' },
-  { key: 'sh', label: 'Shoots', color: '#3ea8de' },
-  { key: 'ev', label: 'Events, functions & reminders', color: '#2b5fa8' },
+  { key: 'bd', label: 'Birthdays & anniversaries', color: 'var(--t3)' },
+  { key: 'sh', label: 'Shoots', color: 'var(--t3)' },
+  { key: 'ev', label: 'Events, functions & reminders', color: 'var(--t2)' },
 ];
 export const REMIND_OPTS: [string, string][] = [['', 'No reminder'], ['0', 'On the day'], ['1', '1 day before'], ['2', '2 days before'], ['3', '3 days before'], ['7', '1 week before']];
 

@@ -36,25 +36,25 @@ const I = {
 export const ICONS: Record<string, string> = I;
 
 export const MODULES: AppModule[] = [
-  { key: '', label: 'Home', desc: 'Your day at a glance', light: '#dcf1fd', dark: '#16384b', icon: I.home },
-  { key: 'diary', label: 'Diary', desc: 'Daily, monthly and yearly pages', light: '#e7dcf8', dark: '#33264d', icon: I.diary },
-  { key: 'todo', label: 'To-do', desc: 'Daily, weekly and long-term tasks', light: '#d3ebfb', dark: '#1a3446', icon: I.todo },
-  { key: 'cycle', label: 'Cycle', desc: 'Periods, weight and body sizes', light: '#efe8fb', dark: '#2e2645', icon: I.cycle },
-  { key: 'events', label: 'Events', desc: 'Birthdays, shoots, functions, reminders', light: '#dcf1fd', dark: '#16384b', icon: I.events },
-  { key: 'board', label: 'Vision', name: 'Vision board', desc: 'Your Pinterest-style dream board', light: '#e7dcf8', dark: '#33264d', icon: I.board },
-  { key: 'fitness', label: 'Fitness', name: 'Fitness & health', desc: 'Gym, weight, diet, body sizes, health', light: '#d3ebfb', dark: '#1a3446', icon: I.fitness },
-  { key: 'money', label: 'Money', desc: 'Spending, income and savings', light: '#e2e4fb', dark: '#262a4a', icon: I.money },
-  { key: 'analytics', label: 'Insights', name: 'Insights & analytics', desc: 'Weekly, monthly and yearly comparisons', light: '#dcf1fd', dark: '#16384b', icon: I.analytics },
-  { key: 'manifest', label: 'Manifest', name: 'Manifestation', desc: 'Goals and affirmations', light: '#efe8fb', dark: '#2e2645', icon: I.manifest },
-  { key: 'gratitude', label: 'Gratitude', desc: 'Three good things a day', light: '#d3ebfb', dark: '#1a3446', icon: I.gratitude },
-  { key: 'selfcare', label: 'Self-care', desc: 'Skin, hair and me-time routine', light: '#e7dcf8', dark: '#33264d', icon: I.selfcare },
-  { key: 'savings', label: 'Savings', desc: 'Saving goals with progress', light: '#dcf1fd', dark: '#16384b', icon: I.savings },
-  { key: 'wishlist', label: 'Wishlist', desc: 'Things to buy or do someday', light: '#efe8fb', dark: '#2e2645', icon: I.wishlist },
-  { key: 'books', label: 'Books', name: 'Books & movies', desc: 'Read and watch lists', light: '#e2e4fb', dark: '#262a4a', icon: I.books },
-  { key: 'notes', label: 'Notes', desc: 'Free notes and ideas', light: '#d3ebfb', dark: '#1a3446', icon: I.notes },
-  { key: 'documents', label: 'Docs', name: 'Documents', desc: 'Where each document is kept', light: '#dcf1fd', dark: '#16384b', icon: I.documents },
-  { key: 'settings', label: 'Settings', desc: 'Name, backup, install', light: '#d3ebfb', dark: '#1a3446', icon: I.settings },
+  { key: '', label: 'Home', desc: 'Your day at a glance', light: '#f4e5ed', dark: '#431e32', icon: I.home },
+  { key: 'diary', label: 'Diary', desc: 'Daily, monthly and yearly pages', light: '#f1e3f0', dark: '#4c274a', icon: I.diary },
+  { key: 'todo', label: 'To-do', desc: 'Daily, weekly and long-term tasks', light: '#f0dee8', dark: '#421e32', icon: I.todo },
+  { key: 'cycle', label: 'Cycle', desc: 'Periods, weight and body sizes', light: '#f6edf5', dark: '#452643', icon: I.cycle },
+  { key: 'events', label: 'Events', desc: 'Birthdays, shoots, functions, reminders', light: '#f4e5ed', dark: '#431e32', icon: I.events },
+  { key: 'board', label: 'Vision', name: 'Vision board', desc: 'Your Pinterest-style dream board', light: '#f1e3f0', dark: '#4c274a', icon: I.board },
+  { key: 'fitness', label: 'Fitness', name: 'Fitness & health', desc: 'Gym, weight, diet, body sizes, health', light: '#f0dee8', dark: '#421e32', icon: I.fitness },
+  { key: 'money', label: 'Money', desc: 'Spending, income and savings', light: '#f5e8ef', dark: '#4a263a', icon: I.money },
+  { key: 'analytics', label: 'Insights', name: 'Insights & analytics', desc: 'Weekly, monthly and yearly comparisons', light: '#f4e5ed', dark: '#431e32', icon: I.analytics },
+  { key: 'manifest', label: 'Manifest', name: 'Manifestation', desc: 'Goals and affirmations', light: '#f6edf5', dark: '#452643', icon: I.manifest },
+  { key: 'gratitude', label: 'Gratitude', desc: 'Three good things a day', light: '#f0dee8', dark: '#421e32', icon: I.gratitude },
+  { key: 'selfcare', label: 'Self-care', desc: 'Skin, hair and me-time routine', light: '#f1e3f0', dark: '#4c274a', icon: I.selfcare },
+  { key: 'savings', label: 'Savings', desc: 'Saving goals with progress', light: '#f4e5ed', dark: '#431e32', icon: I.savings },
+  { key: 'wishlist', label: 'Wishlist', desc: 'Things to buy or do someday', light: '#f6edf5', dark: '#452643', icon: I.wishlist },
+  { key: 'books', label: 'Books', name: 'Books & movies', desc: 'Read and watch lists', light: '#f5e8ef', dark: '#4a263a', icon: I.books },
+  { key: 'notes', label: 'Notes', desc: 'Free notes and ideas', light: '#f0dee8', dark: '#421e32', icon: I.notes },
+  { key: 'documents', label: 'Docs', name: 'Documents', desc: 'Where each document is kept', light: '#f4e5ed', dark: '#431e32', icon: I.documents },
+  { key: 'settings', label: 'Settings', desc: 'Name, backup, install', light: '#f0dee8', dark: '#421e32', icon: I.settings },
 ];
-export const MORE: AppModule = { key: 'more', label: 'More', desc: 'All menus', light: '#e2e4fb', dark: '#262a4a', icon: I.more };
+export const MORE: AppModule = { key: 'more', label: 'More', desc: 'All menus', light: '#f5e8ef', dark: '#4a263a', icon: I.more };
 export const DEFAULT_NAV = ['', 'diary', 'todo', 'cycle', 'events', 'board'];
 export const MAX_SAVED_NAV = 12;

@@ -24,7 +24,7 @@ export interface Bar { label: string; value: number; tip?: string; hi?: boolean 
             <g class="bc-bar">
               <title>{{ b.tip }}</title>
               <rect [attr.x]="b.x - b.slot / 2" [attr.y]="T" [attr.width]="b.slot" [attr.height]="B - T" fill="transparent" />
-              <path [attr.d]="b.d" [attr.fill]="color()" [attr.opacity]="b.dim ? 0.45 : 1" />
+              <path [attr.d]="b.d" [style.fill]="color()" [attr.opacity]="b.dim ? 0.45 : 1" />
               @if (b.show) { <text [attr.x]="b.x" [attr.y]="b.y - 6" text-anchor="middle" class="bc-val">{{ b.vt }}</text> }
               @if (b.lab) { <text [attr.x]="b.x" [attr.y]="H - 6" text-anchor="middle" class="bc-ax">{{ b.label }}</text> }
             </g>
@@ -39,7 +39,7 @@ export class BarChartComponent {
   data = input<Bar[]>([]);
   title = input('');
   note = input('');
-  color = input('#4f9de8');
+  color = input('var(--t3)');
   unit = input('');
   /** Format for values: 'n' number, 'rs' rupees, 'h' hours, '%' percent. */
   fmt = input<'n' | 'rs' | 'h' | '%'>('n');

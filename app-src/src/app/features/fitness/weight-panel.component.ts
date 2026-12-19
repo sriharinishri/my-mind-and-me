@@ -36,7 +36,7 @@ import { BarChartComponent, Bar } from '../../shared/bar-chart.component';
         <input type="number" step="0.1" min="0" inputmode="decimal" [value]="kg()" (input)="kg.set($any($event.target).value)" (keydown.enter)="add()" placeholder="kg" aria-label="Weight in kg" class="w6">
         <button type="button" class="p" (click)="add()">Save</button>
       </div>
-      <app-bar-chart [data]="bars()" title="Weigh-ins" color="#5b3fb0" [height]="160" emptyText="Weigh in to see your progress." [labels]="bars().length <= 8" />
+      <app-bar-chart [data]="bars()" title="Weigh-ins" color="var(--t2)" [height]="160" emptyText="Weigh in to see your progress." [labels]="bars().length <= 8" />
       @if (fit.weights().length) {
         <details><summary>All weigh-ins ({{ fit.weights().length }})</summary>
           <ul class="list">@for (w of recent(); track w.date) { <li><span>{{ fShort(w.date) }}</span><span><b>{{ w.kg }} kg</b><button type="button" class="x" (click)="remove(w.date)" [attr.aria-label]="'Delete weigh-in ' + w.date">×</button></span></li> }</ul>

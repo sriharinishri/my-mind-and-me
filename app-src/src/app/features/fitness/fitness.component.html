@@ -7,10 +7,10 @@
 @switch (tab()) {
   @case ('today') {
     <div class="tiles">
-      <div class="tile" style="--k:#1769a0"><span>Movement streak</span><b>{{ fit.stats().streak }} d</b></div>
-      <div class="tile" style="--k:#1769a0"><span>This week</span><b>{{ fit.stats().wkDays }} days</b><small>{{ fit.stats().wkMin }} min</small></div>
-      <div class="tile" style="--k:#3f82ae"><span>Diet days this month</span><b>{{ f().rules.length ? fit.stats().dietDays : '–' }}</b></div>
-      <div class="tile" style="--k:#5b3fb0"><span>Weight</span><b>{{ last() ? last()!.kg + ' kg' : '–' }}</b></div>
+      <div class="tile" style="--k:var(--t2)"><span>Movement streak</span><b>{{ fit.stats().streak }} d</b></div>
+      <div class="tile" style="--k:var(--t2)"><span>This week</span><b>{{ fit.stats().wkDays }} days</b><small>{{ fit.stats().wkMin }} min</small></div>
+      <div class="tile" style="--k:var(--t2)"><span>Diet days this month</span><b>{{ f().rules.length ? fit.stats().dietDays : '–' }}</b></div>
+      <div class="tile" style="--k:var(--t2)"><span>Weight</span><b>{{ last() ? last()!.kg + ' kg' : '–' }}</b></div>
     </div>
     <app-date-nav [date]="date()" (changed)="date.set($event)" />
     <div class="dgrid">
@@ -98,7 +98,7 @@
     </div>
   }
   @case ('log') {
-    <section class="card"><app-bar-chart [data]="minuteBars()" title="Workout minutes, last 14 days" color="#1769a0" [height]="170" /></section>
+    <section class="card"><app-bar-chart [data]="minuteBars()" title="Workout minutes, last 14 days" color="var(--t2)" [height]="170" /></section>
     <div class="grid c2">
       <section class="card">
         <h3>All workouts</h3>
@@ -111,7 +111,7 @@
       </section>
       <section class="card">
         <h3>Totals</h3>
-        <div class="mini-stats"><div style="--k:#1769a0"><span>Workouts</span><b>{{ all().length }}</b></div><div style="--k:#1769a0"><span>Minutes</span><b>{{ totalMin() }}</b></div></div>
+        <div class="mini-stats"><div style="--k:var(--t2)"><span>Workouts</span><b>{{ all().length }}</b></div><div style="--k:var(--t2)"><span>Minutes</span><b>{{ totalMin() }}</b></div></div>
         <ul class="list mt">@for (b of byType(); track b[0]) { <li><span>{{ b[0] }}</span><b>{{ b[1] }}</b></li> }</ul>
       </section>
     </div>

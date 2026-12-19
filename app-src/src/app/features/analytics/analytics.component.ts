@@ -136,7 +136,7 @@ export class AnalyticsComponent {
     for (const d of days) { const k = this.store.doc('d-' + d).mood; if (k) counts[k] = (counts[k] || 0) + 1; }
     const top = Math.max(1, ...Object.values(counts));
     return Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, n]) => {
-      const mm = this.moodSvc.of(k) || { label: k, color: '#a2becc' };
+      const mm = this.moodSvc.of(k) || { label: k, color: 'var(--t4)' };
       return { label: mm.label, color: mm.color, n, pct: (n / top) * 100 };
     });
   });

@@ -28,9 +28,9 @@ const INFO: Record<string, { route: string; title: string; sub: string; note: st
       <app-hero [title]="title()" [sub]="info()?.sub || 'Add rows, and add your own columns at the bottom.'" [pose]="sp()[0]" [say]="sp()[1]" />
       @if (table() === 'save' && saveTot().target) {
         <div class="tiles">
-          <div class="tile" style="--k:#3f82ae"><span>Saved</span><b>{{ rs(saveTot().saved) }}</b></div>
-          <div class="tile" style="--k:#9b7fd6"><span>Target</span><b>{{ rs(saveTot().target) }}</b></div>
-          <div class="tile" style="--k:#6d2ae0"><span>Still to save</span><b>{{ rs(Math.max(0, saveTot().target - saveTot().saved)) }}</b></div>
+          <div class="tile" style="--k:var(--t2)"><span>Saved</span><b>{{ rs(saveTot().saved) }}</b></div>
+          <div class="tile" style="--k:var(--t4)"><span>Target</span><b>{{ rs(saveTot().target) }}</b></div>
+          <div class="tile" style="--k:var(--t3)"><span>Still to save</span><b>{{ rs(Math.max(0, saveTot().target - saveTot().saved)) }}</b></div>
         </div>
       }
       <section class="card">

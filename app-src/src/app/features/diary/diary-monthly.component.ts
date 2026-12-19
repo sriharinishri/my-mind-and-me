@@ -49,8 +49,8 @@ import { QCardComponent } from '../../shared/ui.components';
           @for (x of plan; track x[0]) { <div><label class="f" [for]="'mp' + x[0]">{{ x[1] }}</label><input [id]="'mp' + x[0]" type="number" min="0" inputmode="decimal" [appBind]="id()" [path]="'mp.' + x[0]" placeholder="₹"></div> }
         </div>
         <div class="mini-stats mt">
-          <div style="--k:#9d70eb"><span>Spent so far</span><b>{{ rs(spent()) }}</b></div>
-          <div style="--k:#3f82ae"><span>Remaining</span><b>{{ rs(remaining()) }}</b></div>
+          <div style="--k:var(--t4)"><span>Spent so far</span><b>{{ rs(spent()) }}</b></div>
+          <div style="--k:var(--t2)"><span>Remaining</span><b>{{ rs(remaining()) }}</b></div>
         </div>
         <p class="muted small">Remaining = income − bills − spent − savings target.</p>
       </app-qcard>

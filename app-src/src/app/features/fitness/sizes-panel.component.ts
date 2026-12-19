@@ -36,7 +36,7 @@ import { BarChartComponent, Bar } from '../../shared/bar-chart.component';
       @if (since().length) {
         <label class="f">Change since {{ fShort(all()[0].id.slice(3)) }}</label>
         <div class="mini-stats">
-          @for (c of since(); track c.k) { <div [style.--k]="c.v < 0 ? '#2a6e9b' : c.v > 0 ? '#6d2ae0' : '#8a9bb0'"><span>{{ c.l }}</span><b>{{ c.v > 0 ? '+' : '' }}{{ c.v }}</b></div> }
+          @for (c of since(); track c.k) { <div [style.--k]="c.v < 0 ? 'var(--t2)' : c.v > 0 ? 'var(--t3)' : 'var(--t3)'"><span>{{ c.l }}</span><b>{{ c.v > 0 ? '+' : '' }}{{ c.v }}</b></div> }
         </div>
       }
 
@@ -44,7 +44,7 @@ import { BarChartComponent, Bar } from '../../shared/bar-chart.component';
         <div class="seg sm mt" role="group" aria-label="Chart measure">
           @for (s of sizes; track s[0]) { <button type="button" [class.on]="chartKey() === s[0]" (click)="chartKey.set(s[0])">{{ s[1] }}</button> }
         </div>
-        <app-bar-chart [data]="bars()" [title]="chartLabel() + ' by week'" color="#936ad9" [height]="150" [labels]="bars().length <= 8" />
+        <app-bar-chart [data]="bars()" [title]="chartLabel() + ' by week'" color="var(--t3)" [height]="150" [labels]="bars().length <= 8" />
         <div class="scroll mt">
           <table class="msheet">
             <thead><tr><th>Week of</th>@for (s of sizes; track s[0]) { <th class="r">{{ s[1] }}</th> }</tr></thead>

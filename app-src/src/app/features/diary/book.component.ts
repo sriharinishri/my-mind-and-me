@@ -26,12 +26,12 @@ import { BOOK_CSS } from './book-styles';
     <div class="bk-stage" (pointerdown)="sx = $event.clientX" (pointerup)="swipe($event)">
       @if (page() === 0) {
         <article class="bk-page bk-cover">
-          <div class="bk-brand" style="color:#5b3fb0">{{ year() }} · PERSONAL GROWTH DIARY</div>
+          <div class="bk-brand" style="color:var(--t2)">{{ year() }} · PERSONAL GROWTH DIARY</div>
           <h2>My Mind<br>&amp; Me</h2>
           <div class="bk-sp" [innerHTML]="cover"></div>
-          <p style="color:#5b3fb0;font-weight:700;letter-spacing:2px">A YEAR OF BECOMING</p>
-          @for (l of coverLines(); track l[0]) { @if (l[1]) { <p><small style="color:#6f6585">{{ l[0] }}</small><br><b>{{ l[1] }}</b></p> } }
-          <p style="color:#6f6585">{{ filled().length }} days written so far</p>
+          <p style="color:var(--t2);font-weight:700;letter-spacing:2px">A YEAR OF BECOMING</p>
+          @for (l of coverLines(); track l[0]) { @if (l[1]) { <p><small style="color:var(--t2)">{{ l[0] }}</small><br><b>{{ l[1] }}</b></p> } }
+          <p style="color:var(--t2)">{{ filled().length }} days written so far</p>
         </article>
       } @else {
         <app-book-page [date]="date()" />
@@ -142,12 +142,12 @@ export class BookComponent {
   }
   private coverHtml() {
     const el = document.createElement('div');
-    el.innerHTML = `<article class="bk-page bk-cover"><div class="bk-brand" style="color:#5b3fb0">${this.year()} · PERSONAL GROWTH DIARY</div><h2>My Mind<br>&amp; Me</h2><div class="bk-sp">${sproutSvg('book')}</div><p style="color:#5b3fb0;font-weight:700;letter-spacing:2px">A YEAR OF BECOMING</p><p>${this.filled().length} days written</p></article>`;
+    el.innerHTML = `<article class="bk-page bk-cover"><div class="bk-brand" style="color:var(--t2)">${this.year()} · PERSONAL GROWTH DIARY</div><h2>My Mind<br>&amp; Me</h2><div class="bk-sp">${sproutSvg('book')}</div><p style="color:var(--t2);font-weight:700;letter-spacing:2px">A YEAR OF BECOMING</p><p>${this.filled().length} days written</p></article>`;
     return el.innerHTML;
   }
   private save(name: string, title: string, body: string) {
     const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
-<style>body{margin:0;padding:20px 12px;background:#f3eefb}.bk-page{margin:0 auto 24px}${BOOK_CSS}</style></head><body>${body}</body></html>`;
+<style>body{margin:0;padding:20px 12px;background:var(--t5)}.bk-page{margin:0 auto 24px}${BOOK_CSS}</style></head><body>${body}</body></html>`;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
     a.download = name;

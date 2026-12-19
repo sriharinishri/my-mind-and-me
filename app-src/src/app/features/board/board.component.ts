@@ -42,7 +42,7 @@ async function readImage(file: File): Promise<string> {
           <button type="button" class="pin" [class.isdone]="p.type === 'goal' && p.done" (click)="view.set(p)" [attr.aria-label]="'Open ' + p.type + ' pin'">
             @switch (p.type) {
               @case ('photo') { @if (src(p)) { <img [src]="src(p)" [alt]="p.title || 'Photo pin'"> } @if (p.title || p.area) { <div class="cap">{{ p.title }}@if (p.area) { <small>{{ p.area }}</small> }</div> } }
-              @case ('quote') { <div class="q" [style.background]="p.color || '#e8def7'">“{{ p.text }}”@if (p.title) { <small>{{ p.title }}</small> }</div> }
+              @case ('quote') { <div class="q" [style.background]="p.color || 'var(--t5)'">“{{ p.text }}”@if (p.title) { <small>{{ p.title }}</small> }</div> }
               @case ('color') { <div class="sw" [style.background]="p.color"></div><div class="cap"><b>{{ p.title || 'Colour' }}</b> · {{ p.color }}</div> }
               @default { <div class="goal"><span class="ck">{{ p.done ? '✓' : '' }}</span><div><div class="gt">{{ p.text }}</div>@if (p.by || p.area) { <small>{{ p.area }}@if (p.by) { · by {{ fShort(p.by) }} }</small> }</div></div> }
             }
@@ -117,7 +117,7 @@ export class BoardComponent {
   list = computed(() => { const f = this.filter(); return f === 'all' ? this.all() : this.all().filter(p => p.type === f || p.area === f); });
 
   ptype = signal<PinType>('photo');
-  f = signal({ title: '', text: '', color: '#e8def7', by: '', area: '' });
+  f = signal({ title: '', text: '', color: 'var(--t5)', by: '', area: '' });
   err = signal('');
   busy = signal(false);
   view = signal<(Pin & { id: string }) | null>(null);
@@ -126,7 +126,7 @@ export class BoardComponent {
   typeName(t: string) { return ({ photo: 'Photo', quote: 'Quote', color: 'Colour', goal: 'Goal' } as any)[t] || 'Pin'; }
   pinned(p: Pin) { return fShort(new Date(p.created || Date.now()).toLocaleDateString('en-CA')); }
   set(k: string, e: Event) { const v = (e.target as HTMLInputElement).value; this.f.update(o => ({ ...o, [k]: v })); }
-  openAdd() { this.f.set({ title: '', text: '', color: this.ptype() === 'color' ? '#a2becc' : '#e8def7', by: '', area: '' }); this.addDlg().nativeElement.showModal(); }
+  openAdd() { this.f.set({ title: '', text: '', color: this.ptype() === 'color' ? 'var(--t4)' : 'var(--t5)', by: '', area: '' }); this.addDlg().nativeElement.showModal(); }
 
   async add() {
     const t = this.ptype(), f = this.f();
