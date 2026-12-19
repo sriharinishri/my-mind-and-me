@@ -24,7 +24,7 @@ import { DOW } from '../core/data/constants';
       </button>
     }
     <main id="main">
-      @if (!isHome() && !isLogin()) {
+      @if (!isLogin()) {
         @for (r of events.due(); track r.key) {
           <div class="remind ev">
             <app-sprout pose="bell" size="xs" />
@@ -71,7 +71,6 @@ export class ShellComponent {
   private url = toSignal(this.router.events.pipe(filter(e => e instanceof NavigationEnd), map(() => this.router.url)), { initialValue: this.router.url });
   isLogin = computed(() => this.url().startsWith('/login'));
 
-  isHome = computed(() => this.nav.current() === '');
   sizesDue = computed(() => { this.store.docs(); return this.fit.sizesDue(); });
   dayName = computed(() => DOW[this.fit.reminderDay()]);
 
